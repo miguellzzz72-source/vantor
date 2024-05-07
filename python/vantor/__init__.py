@@ -1,5 +1,5 @@
 # pylint: disable=no-name-in-module
 
-from .profiler import Profiler
+from .vantor import Vantor
 
-__all__ = ["Profiler"]
+__all__ = ["Vantor"]
