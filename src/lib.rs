@@ -3,11 +3,10 @@ mod math;
 mod vantor;
 mod types;
 use pyo3::prelude::*;
-use vantor::_vantor::Vantor;
+use vantor::_vantor::RustVantor;
 
-/// Python implementation for the Rusty Logger
 #[pymodule]
-fn _vantor(_py: Python, m: &PyModule) -> PyResult<()> {
-    m.add_class::<Vantor>()?;
+fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<RustVantor>()?;
     Ok(())
 }
