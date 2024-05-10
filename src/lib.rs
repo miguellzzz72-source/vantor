@@ -1,5 +1,5 @@
 mod logging;
-mod math;
+pub mod math;
 mod vantor;
 mod types;
 use pyo3::prelude::*;
