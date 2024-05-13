@@ -4,6 +4,7 @@ ignore:
   - "tests"
   - "python/vantor/version.py"
   - "python/vantor/utils/comparison/*"
+  - "python/vantor/version.py"
 
 coverage:
   range: "70...100"
