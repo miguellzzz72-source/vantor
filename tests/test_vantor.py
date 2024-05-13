@@ -1,14 +1,52 @@
 from vantor import Vantor
-import numpy as np
+
+import polars as pl
+import pandas as pd
+from numpy.typing import NDArray
+import pytest
+from vantor._vantor import MonitorProfile
 
 
-def test_vantor():
-    array = np.random.rand(4_000_000, 200)
-    features = [f"feat{i}" for i in range(200)]
+def test_vantor_f64(array: NDArray):
+    vantor = Vantor()
+    profile: MonitorProfile = vantor.create_monitoring_profile(array)
 
-    vantor = Vantor(features=features)
-    profile = vantor.create_monitoring_profile(array)
+    # assert features are relatively centered
+    assert profile.features["feature_0"].center == pytest.approx(1.5, 0.1)
+    assert profile.features["feature_1"].center == pytest.approx(2.5, 0.1)
+    assert profile.features["feature_2"].center == pytest.approx(3.5, 0.1)
 
 
-if __name__ == "__main__":
-    test_vantor()
+def test_vantor_f32(array: NDArray):
+    # convert to float32
+    array = array.astype("float32")
+
+    vantor = Vantor()
+    profile: MonitorProfile = vantor.create_monitoring_profile(array)
+
+    # assert features are relatively centered
+    assert profile.features["feature_0"].center == pytest.approx(1.5, 0.1)
+    assert profile.features["feature_1"].center == pytest.approx(2.5, 0.1)
+    assert profile.features["feature_2"].center == pytest.approx(3.5, 0.1)
+
+
+def test_polars(array: NDArray):
+    df = pl.from_numpy(array)
+    vantor = Vantor()
+    profile: MonitorProfile = vantor.create_monitoring_profile(df)
+
+    # assert features are relatively centered
+    assert profile.features["column_0"].center == pytest.approx(1.5, 0.1)
+    assert profile.features["column_1"].center == pytest.approx(2.5, 0.1)
+    assert profile.features["column_2"].center == pytest.approx(3.5, 0.1)
+
+
+def test_pandas(array: NDArray):
+    df = pd.DataFrame(array)
+    vantor = Vantor()
+    profile: MonitorProfile = vantor.create_monitoring_profile(df)
+
+    # assert features are relatively centered
+    assert profile.features["0"].center == pytest.approx(1.5, 0.1)
+    assert profile.features["1"].center == pytest.approx(2.5, 0.1)
+    assert profile.features["2"].center == pytest.approx(3.5, 0.1)
