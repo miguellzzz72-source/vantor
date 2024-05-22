@@ -1,12 +1,17 @@
-from typing import Union, Optional, List
 from enum import Enum
-from numpy.typing import NDArray
-import polars as pl
+from typing import List, Optional, Union
+
 import pandas as pd
+import polars as pl
+from numpy.typing import NDArray
 from vantor.utils.logger import VantorLogger
 
-from ._vantor import RustVantor, MonitorProfile, DataProfile, DriftMap  # pylint: disable=no-name-in-module
-
+from ._vantor import (  # pylint: disable=no-name-in-module
+    DataProfile,
+    DriftMap,
+    MonitorProfile,
+    RustVantor,
+)
 
 logger = VantorLogger.get_logger()
 

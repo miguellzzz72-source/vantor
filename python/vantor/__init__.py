@@ -1,13 +1,13 @@
 # pylint: disable=no-name-in-module
 
+from ._vantor import (
+    DataProfile,
+    FeatureDataProfile,
+    FeatureMonitorProfile,
+    MonitorProfile,
+)
 from .vantor import Vantor
 from .version import __version__
-from ._vantor import (
-    MonitorProfile,
-    FeatureMonitorProfile,
-    FeatureDataProfile,
-    DataProfile,
-)
 
 __all__ = [
     "Vantor",
