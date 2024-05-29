@@ -90,7 +90,7 @@ exclude = [
 
 
 [project]
-name = "vantor"
+name = "vantor-ml"
 requires-python = ">=3.8"
 classifiers = [
     "Programming Language :: Rust",

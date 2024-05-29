@@ -241,7 +241,7 @@ jobs:
           merge-multiple: true
           path: dist
 
-      - run: python3 -m pip install vantor --no-deps --no-index --force-reinstall --find-links dist
+      - run: python3 -m pip install vantor-ml --no-deps --no-index --force-reinstall --find-links dist
       - run: pip install -r tests/requirements.txt
       - run: pytest
 
