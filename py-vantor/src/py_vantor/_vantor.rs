@@ -1,8 +1,8 @@
 use core::f32;
 
-use crate::math::monitor::Monitor;
-use crate::math::profiler::Profiler;
-use crate::types::_types::{DataProfile, DriftConfig, DriftMap, MonitorConfig, MonitorProfile};
+use vantor::math::monitor::Monitor;
+use vantor::math::profiler::Profiler;
+use vantor::types::_types::{DataProfile, DriftConfig, DriftMap, MonitorConfig, MonitorProfile};
 
 use numpy::PyReadonlyArray2;
 use pyo3::exceptions::PyValueError;

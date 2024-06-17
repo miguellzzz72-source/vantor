@@ -1,9 +1,7 @@
-pub mod math;
-mod vantor;
-mod types;
+mod py_vantor;
+use py_vantor::_vantor::RustVantor;
 use pyo3::prelude::*;
-use vantor::_vantor::RustVantor;
-use types::_types::{
+use vantor::types::_types::{
     Alert, AlertRules, AlertType, AlertZone, DataProfile, Distinct, DriftConfig, DriftMap,
     FeatureDataProfile, FeatureDrift, FeatureMonitorProfile, Histogram, MonitorConfig,
     MonitorProfile,
