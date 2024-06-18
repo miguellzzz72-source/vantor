@@ -5,7 +5,7 @@ import pandas as pd
 from numpy.typing import NDArray
 import pytest
 import numpy as np
-from vantor._vantor import MonitorProfile, DriftMap
+from vantor._vantor import MonitorProfile, DriftMap, AlertRules
 from vantor import DataProfile
 from pathlib import Path
 import time

@@ -5,7 +5,9 @@ from ._vantor import (
     FeatureDataProfile,
     FeatureMonitorProfile,
     MonitorProfile,
+    Alert,
 )
+from vantor.utils.types import AlertType, AlertRules, AlertZone
 from .vantor import Vantor
 from .version import __version__
 
@@ -16,4 +18,8 @@ __all__ = [
     "MonitorProfile",
     "FeatureMonitorProfile",
     "FeatureDataProfile",
+    "Alert",
+    "AlertType",
+    "AlertRules",
+    "AlertZone",
 ]
