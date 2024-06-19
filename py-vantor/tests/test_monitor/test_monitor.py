@@ -58,7 +58,7 @@ def test_monitor_pandas(array: NDArray, monitor_config: MonitorConfig):
 def test_fail(array: NDArray, monitor_config: MonitorConfig):
     vantor = Vantor()
     with pytest.raises(ValueError):
-        vantor.create_monitoring_profile(data="fail", monitor_config=monitor_config)
+        vantor.create_monitoring_profile(data="fail", monitor_config=monitor_config)  # type: ignore
 
     with pytest.raises(ValueError):
         vantor.create_monitoring_profile(
@@ -66,12 +66,12 @@ def test_fail(array: NDArray, monitor_config: MonitorConfig):
         )
 
 
-def test_int(array: NDArray):
+def test_int(array: NDArray, monitor_config: MonitorConfig):
     # convert to int32
     array = array.astype("int32")
 
     vantor = Vantor()
-    profile: MonitorProfile = vantor.create_monitoring_profile(array)
+    profile: MonitorProfile = vantor.create_monitoring_profile(array, monitor_config)
 
     # assert features are relatively centered
     assert profile.features["feature_0"].center == pytest.approx(1.0, 0.1)
