@@ -5,7 +5,7 @@ import pandas as pd
 from numpy.typing import NDArray
 import pytest
 
-from vantor._vantor import MonitorProfile
+from vantor._vantor import MonitorProfile, MonitorConfig
 
 
 def test_monitor_f64(array: NDArray):
