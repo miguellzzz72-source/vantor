@@ -235,8 +235,16 @@ class DriftMap:
         """
 
     @property
-    def service_name(self) -> Optional[str]:
-        """Optional service name to associate with drift map"""
+    def name(self) -> str:
+        """name to associate with drift map"""
+
+    @property
+    def repository(self) -> str:
+        """Repository to associate with drift map"""
+
+    @property
+    def version(self) -> str:
+        """Version to associate with drift map"""
 
     @property
     def features(self) -> Dict[str, FeatureDrift]:
@@ -295,9 +303,10 @@ class DriftConfig:
     def __str__(self) -> str:
         """Return string representation of drift config"""
 
-class RustVantor:
+class VantorProfiler:
     def __init__(self) -> None:
-        """Instantiate RustVantor"""
+        """Instantiate Rust VantorProfiler class that is
+        used to profile data"""
 
     def create_data_profile_f32(
         self,
@@ -337,6 +346,13 @@ class RustVantor:
         Returns:
             Monitoring profile.
         """
+
+class VantorMonitor:
+    def __init__(self) -> None:
+        """Instantiate Rust VantorMonitor class that is
+        used to create monitoring profiles and compute drifts.
+        """
+
     def create_monitor_profile_f32(
         self,
         features: List[str],

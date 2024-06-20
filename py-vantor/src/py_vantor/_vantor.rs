@@ -10,18 +10,16 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 
 #[pyclass]
-pub struct RustVantor {
-    monitor: Monitor,
+pub struct VantorProfiler {
     profiler: Profiler,
 }
 
 #[pymethods]
 #[allow(clippy::new_without_default)]
-impl RustVantor {
+impl VantorProfiler {
     #[new]
     pub fn new() -> Self {
         Self {
-            monitor: Monitor::new(),
             profiler: Profiler::default(),
         }
     }
@@ -65,7 +63,16 @@ impl RustVantor {
 
         Ok(profile)
     }
+}
 
+#[pyclass]
+pub struct VantorMonitor {
+    monitor: Monitor,
+}
+
+#[pymethods]
+#[allow(clippy::new_without_default)]
+impl VantorMonitor {
     pub fn create_monitor_profile_f32(
         &mut self,
         features: Vec<String>,
