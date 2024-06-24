@@ -3,7 +3,8 @@ use py_vantor::_vantor::{VantorDrifter, VantorProfiler};
 use pyo3::prelude::*;
 use vantor::types::_types::{
     Alert, AlertRules, AlertType, AlertZone, DataProfile, Distinct, DriftConfig, DriftMap,
-    DriftProfile, FeatureDataProfile, FeatureDrift, FeatureDriftProfile, Histogram, MonitorConfig,
+    DriftProfile, FeatureAlert, FeatureAlerts, FeatureDataProfile, FeatureDrift,
+    FeatureDriftProfile, Histogram, MonitorConfig,
 };
 
 #[pymodule]
@@ -24,5 +25,7 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<AlertZone>()?;
     m.add_class::<Alert>()?;
     m.add_class::<MonitorConfig>()?;
+    m.add_class::<FeatureAlerts>()?;
+    m.add_class::<FeatureAlert>()?;
     Ok(())
 }

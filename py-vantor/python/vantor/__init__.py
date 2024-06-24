@@ -6,6 +6,7 @@ from ._vantor import (
     FeatureDriftProfile,
     DriftProfile,
     Alert,
+    FeatureAlerts,
 )
 from vantor.utils.types import AlertType, AlertRules, AlertZone
 from .vantor import Profiler, Drifter
@@ -23,4 +24,5 @@ __all__ = [
     "AlertType",
     "AlertRules",
     "AlertZone",
+    "FeatureAlerts",
 ]
