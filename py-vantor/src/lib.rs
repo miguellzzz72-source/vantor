@@ -1,18 +1,17 @@
 mod py_vantor;
-use py_vantor::_vantor::{VantorMonitor, VantorProfiler};
+use py_vantor::_vantor::{VantorDrifter, VantorProfiler};
 use pyo3::prelude::*;
 use vantor::types::_types::{
     Alert, AlertRules, AlertType, AlertZone, DataProfile, Distinct, DriftConfig, DriftMap,
-    FeatureDataProfile, FeatureDrift, FeatureMonitorProfile, Histogram, MonitorConfig,
-    MonitorProfile,
+    DriftProfile, FeatureDataProfile, FeatureDrift, FeatureDriftProfile, Histogram, MonitorConfig,
 };
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<VantorMonitor>()?;
+    m.add_class::<VantorDrifter>()?;
     m.add_class::<VantorProfiler>()?;
-    m.add_class::<MonitorProfile>()?;
-    m.add_class::<FeatureMonitorProfile>()?;
+    m.add_class::<DriftProfile>()?;
+    m.add_class::<FeatureDriftProfile>()?;
     m.add_class::<DataProfile>()?;
     m.add_class::<FeatureDataProfile>()?;
     m.add_class::<Distinct>()?;

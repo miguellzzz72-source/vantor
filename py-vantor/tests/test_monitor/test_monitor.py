@@ -1,16 +1,16 @@
-from vantor import Vantor
+from vantor import Drifter
 
 import polars as pl
 import pandas as pd
 from numpy.typing import NDArray
 import pytest
 
-from vantor._vantor import MonitorProfile, MonitorConfig
+from vantor._vantor import DriftProfile, MonitorConfig
 
 
 def test_monitor_f64(array: NDArray, monitor_config: MonitorConfig):
-    vantor = Vantor()
-    profile: MonitorProfile = vantor.create_monitoring_profile(array, monitor_config)
+    vantor = Drifter()
+    profile: DriftProfile = vantor.create_drift_profile(array, monitor_config)
 
     # assert features are relatively centered
     assert profile.features["feature_0"].center == pytest.approx(1.5, 0.1)
@@ -22,9 +22,8 @@ def test_monitor_f32(array: NDArray, monitor_config: MonitorConfig):
     # convert to float32
     array = array.astype("float32")
 
-    vantor = Vantor()
-
-    profile: MonitorProfile = vantor.create_monitoring_profile(array, monitor_config)
+    vantor = Drifter()
+    profile: DriftProfile = vantor.create_drift_profile(array, monitor_config)
 
     # assert features are relatively centered
     assert profile.features["feature_0"].center == pytest.approx(1.5, 0.1)
@@ -34,9 +33,8 @@ def test_monitor_f32(array: NDArray, monitor_config: MonitorConfig):
 
 def test_monitor_polars(array: NDArray, monitor_config: MonitorConfig):
     df = pl.from_numpy(array)
-    vantor = Vantor()
-
-    profile: MonitorProfile = vantor.create_monitoring_profile(df, monitor_config)
+    vantor = Drifter()
+    profile: DriftProfile = vantor.create_drift_profile(df, monitor_config)
 
     # assert features are relatively centered
     assert profile.features["column_0"].center == pytest.approx(1.5, 0.1)
@@ -46,8 +44,8 @@ def test_monitor_polars(array: NDArray, monitor_config: MonitorConfig):
 
 def test_monitor_pandas(array: NDArray, monitor_config: MonitorConfig):
     df = pd.DataFrame(array)
-    vantor = Vantor()
-    profile: MonitorProfile = vantor.create_monitoring_profile(df, monitor_config)
+    vantor = Drifter()
+    profile: DriftProfile = vantor.create_drift_profile(df, monitor_config)
 
     # assert features are relatively centered
     assert profile.features["0"].center == pytest.approx(1.5, 0.1)
@@ -56,22 +54,21 @@ def test_monitor_pandas(array: NDArray, monitor_config: MonitorConfig):
 
 
 def test_fail(array: NDArray, monitor_config: MonitorConfig):
-    vantor = Vantor()
-    with pytest.raises(ValueError):
-        vantor.create_monitoring_profile(data="fail", monitor_config=monitor_config)  # type: ignore
+    vantor = Drifter()
 
     with pytest.raises(ValueError):
-        vantor.create_monitoring_profile(
-            array.astype("str"), monitor_config=monitor_config
-        )
+        vantor.create_drift_profile(array, monitor_config)  # type: ignore
+
+    with pytest.raises(ValueError):
+        vantor.create_drift_profile(array.astype("str"), monitor_config=monitor_config)
 
 
 def test_int(array: NDArray, monitor_config: MonitorConfig):
     # convert to int32
     array = array.astype("int32")
 
-    vantor = Vantor()
-    profile: MonitorProfile = vantor.create_monitoring_profile(array, monitor_config)
+    vantor = Drifter()
+    profile: DriftProfile = vantor.create_drift_profile(array, monitor_config)
 
     # assert features are relatively centered
     assert profile.features["feature_0"].center == pytest.approx(1.0, 0.1)
