@@ -15,8 +15,7 @@ from ._vantor import (  # pylint: disable=no-name-in-module
     VantorProfiler,
     MonitorConfig,
     FeatureAlerts,
-    ControlAlertRule,
-    PercentageAlertRule,
+    AlertRule,
 )
 
 logger = VantorLogger.get_logger()
@@ -238,7 +237,7 @@ class Drifter(VantorBase):
         self,
         drift_array: NDArray,
         features: List[str],
-        alert_rule: Union[ControlAlertRule, PercentageAlertRule],
+        alert_rule: AlertRule,
     ) -> FeatureAlerts:
         """Generate alerts from a drift array and features.
 
