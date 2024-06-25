@@ -7,8 +7,9 @@ from ._vantor import (
     DriftProfile,
     Alert,
     FeatureAlerts,
+    AlertRules,
 )
-from vantor.utils.types import AlertType, AlertRules, AlertZone
+from vantor.utils.types import AlertType, AlertZone
 from .vantor import Profiler, Drifter
 from .version import __version__
 

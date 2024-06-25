@@ -2,7 +2,9 @@ use core::f32;
 use vantor::core::alert::generate_alerts;
 use vantor::core::monitor::Monitor;
 use vantor::core::profiler::Profiler;
-use vantor::types::_types::{DataProfile, DriftMap, DriftProfile, FeatureAlerts, MonitorConfig};
+use vantor::types::_types::{
+    AlertRules, DataProfile, DriftMap, DriftProfile, FeatureAlerts, MonitorConfig,
+};
 
 use numpy::PyReadonlyArray2;
 use pyo3::exceptions::PyValueError;
@@ -168,7 +170,7 @@ impl VantorDrifter {
         &mut self,
         drift_array: PyReadonlyArray2<f64>,
         features: Vec<String>,
-        alert_rule: String,
+        alert_rule: AlertRules,
     ) -> PyResult<FeatureAlerts> {
         let array = drift_array.as_array();
 
