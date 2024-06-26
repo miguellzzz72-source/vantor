@@ -7,10 +7,9 @@ comment:                  # this is a top-level key
   hide_project_coverage: false # [true :: only show coverage on the git diff]
 
 ignore:
-  - "tests"
-  - "python/vantor/version.py"
-  - "python/vantor/utils/comparison/*"
-  - "python/vantor/version.py"
+  - "py-vantor/tests"
+  - "py-vantor/vantor/version.py"
+  - "py-vantor/vantor/utils/comparison/*"
 
 coverage:
   range: "70...100"
