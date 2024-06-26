@@ -1,13 +1,13 @@
 mod py_vantor;
 use py_vantor::_vantor::{VantorDrifter, VantorProfiler};
 use pyo3::prelude::*;
+use vantor::utils::cron::{
+    CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
+};
 use vantor::utils::types::{
     Alert, AlertRule, AlertType, AlertZone, DataProfile, Distinct, DriftConfig, DriftMap,
     DriftProfile, FeatureAlert, FeatureAlerts, FeatureDataProfile, FeatureDrift,
     FeatureDriftProfile, Histogram, MonitorConfig, PercentageAlertRule, ProcessAlertRule,
-};
-use vantor::utils::utils::{
-    CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 
 #[pymodule]
