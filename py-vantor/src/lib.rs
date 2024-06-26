@@ -1,10 +1,13 @@
 mod py_vantor;
 use py_vantor::_vantor::{VantorDrifter, VantorProfiler};
 use pyo3::prelude::*;
-use vantor::types::_types::{
+use vantor::utils::types::{
     Alert, AlertRule, AlertType, AlertZone, DataProfile, Distinct, DriftConfig, DriftMap,
     DriftProfile, FeatureAlert, FeatureAlerts, FeatureDataProfile, FeatureDrift,
     FeatureDriftProfile, Histogram, MonitorConfig, PercentageAlertRule, ProcessAlertRule,
+};
+use vantor::utils::utils::{
+    CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 
 #[pymodule]
@@ -29,5 +32,12 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<FeatureAlert>()?;
     m.add_class::<ProcessAlertRule>()?;
     m.add_class::<PercentageAlertRule>()?;
+    m.add_class::<Every30Minutes>()?;
+    m.add_class::<EveryHour>()?;
+    m.add_class::<Every6Hours>()?;
+    m.add_class::<Every12Hours>()?;
+    m.add_class::<EveryDay>()?;
+    m.add_class::<EveryWeek>()?;
+    m.add_class::<CommonCron>()?;
     Ok(())
 }

@@ -2,7 +2,7 @@ use core::f32;
 use vantor::core::alert::generate_alerts;
 use vantor::core::monitor::Monitor;
 use vantor::core::profiler::Profiler;
-use vantor::types::_types::{
+use vantor::utils::types::{
     AlertRule, DataProfile, DriftMap, DriftProfile, FeatureAlerts, MonitorConfig,
 };
 
