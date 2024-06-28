@@ -48,5 +48,7 @@ poetry.sub.pre.tag:
 prep.pre.patch: poetry.pre.patch poetry.sub.pre.tag
 
 publish.docs:
+	setup.project
 	poetry run pdoc -t docs/docs/api ./python/vantor -o docs/docs/api --docformat google
+	rm -f ./python/vantor/_vantor.cpython-*.so
 	cd docs && poetry run mkdocs gh-deploy --force
