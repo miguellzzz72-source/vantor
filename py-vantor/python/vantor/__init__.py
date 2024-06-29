@@ -22,7 +22,7 @@ from ._vantor import (
     PercentageAlertRule,
     ProcessAlertRule,
 )
-from .vantor import Drifter, Profiler, CommonCrons
+from .vantor import CommonCrons, Drifter, Profiler, MonitorQueue
 from .version import __version__
 
 __all__ = [
@@ -49,4 +49,5 @@ __all__ = [
     "DriftConfig",
     "DriftMap",
     "CommonCrons",
+    "MonitorQueue",
 ]
