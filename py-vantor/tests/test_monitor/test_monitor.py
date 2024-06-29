@@ -5,7 +5,7 @@ import pandas as pd
 from numpy.typing import NDArray
 import pytest
 
-from vantor._vantor import DriftProfile, DriftConfig, Mon
+from vantor._vantor import DriftProfile, DriftConfig
 
 
 def test_monitor_f64(array: NDArray, monitor_config: DriftConfig):
