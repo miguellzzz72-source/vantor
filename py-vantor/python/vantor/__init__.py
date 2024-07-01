@@ -23,6 +23,7 @@ from ._vantor import (
     ProcessAlertRule,
     DriftServerRecord,
 )
+from vantor.integrations.kafka import KafkaConfig, KafkaProducer
 from .vantor import CommonCrons, Drifter, Profiler, MonitorQueue
 from .version import __version__
 
@@ -52,4 +53,6 @@ __all__ = [
     "CommonCrons",
     "MonitorQueue",
     "DriftServerRecord",
+    "KafkaConfig",
+    "KafkaProducer",
 ]
