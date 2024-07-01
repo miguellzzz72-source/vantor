@@ -24,6 +24,7 @@ from ._vantor import (
     DriftServerRecord,
 )
 from vantor.integrations.kafka import KafkaConfig, KafkaProducer
+from vantor.integrations.http import HTTPConfig, HTTPProducer
 from .vantor import CommonCrons, Drifter, Profiler, MonitorQueue
 from .version import __version__
 
@@ -55,4 +56,6 @@ __all__ = [
     "DriftServerRecord",
     "KafkaConfig",
     "KafkaProducer",
+    "HTTPConfig",
+    "HTTPProducer",
 ]
