@@ -1,8 +1,9 @@
 # pylint: disable=no-name-in-module
 
-
+# Integrations
 from vantor.integrations.http import HTTPConfig, HTTPProducer
 from vantor.integrations.kafka import KafkaConfig, KafkaProducer
+from vantor.integrations.producer import DriftRecordProducer
 from vantor.utils.types import AlertType, AlertZone
 
 from ._vantor import (
@@ -58,4 +59,5 @@ __all__ = [
     "KafkaProducer",
     "HTTPConfig",
     "HTTPProducer",
+    "DriftRecordProducer",
 ]

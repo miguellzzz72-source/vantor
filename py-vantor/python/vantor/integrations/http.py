@@ -3,11 +3,12 @@ from typing import Any, Dict, cast
 
 import httpx
 from pydantic import BaseModel
-from vantor import DriftServerRecord
 from vantor.integrations.base import BaseProducer
 from vantor.utils.logger import VantorLogger
 from vantor.utils.types import ProducerTypes
 from tenacity import retry, stop_after_attempt
+
+from .._vantor import DriftServerRecord
 
 logger = VantorLogger.get_logger()
 MESSAGE_MAX_BYTES_DEFAULT = 2097164

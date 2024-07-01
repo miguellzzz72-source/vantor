@@ -3,11 +3,12 @@ from typing import Any, Dict, Literal, Optional
 
 import tenacity
 from pydantic import BaseModel, field_validator, model_validator
-from vantor import DriftServerRecord
 from vantor.integrations.base import BaseProducer
 from vantor.utils.logger import VantorLogger
 from vantor.utils.types import ProducerTypes
 from typing_extensions import Self
+
+from .._vantor import DriftServerRecord
 
 logger = VantorLogger.get_logger()
 MESSAGE_MAX_BYTES_DEFAULT = 2097164

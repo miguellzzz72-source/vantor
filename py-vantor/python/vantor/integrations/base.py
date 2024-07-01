@@ -1,4 +1,4 @@
-from vantor import DriftServerRecord
+from .._vantor import DriftServerRecord
 
 
 class BaseProducer:
