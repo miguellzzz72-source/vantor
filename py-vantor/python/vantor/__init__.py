@@ -1,6 +1,9 @@
 # pylint: disable=no-name-in-module
 
-
+# Integrations
+from vantor.integrations.http import HTTPConfig, HTTPProducer
+from vantor.integrations.kafka import KafkaConfig, KafkaProducer
+from vantor.integrations.producer import DriftRecordProducer
 from vantor.utils.types import AlertType, AlertZone
 
 from ._vantor import (
@@ -10,6 +13,7 @@ from ._vantor import (
     DriftConfig,
     DriftMap,
     DriftProfile,
+    DriftServerRecord,
     Every6Hours,
     Every12Hours,
     Every30Minutes,
@@ -22,7 +26,7 @@ from ._vantor import (
     PercentageAlertRule,
     ProcessAlertRule,
 )
-from .vantor import Drifter, Profiler, CommonCrons
+from .vantor import CommonCrons, Drifter, MonitorQueue, Profiler
 from .version import __version__
 
 __all__ = [
@@ -49,4 +53,11 @@ __all__ = [
     "DriftConfig",
     "DriftMap",
     "CommonCrons",
+    "MonitorQueue",
+    "DriftServerRecord",
+    "KafkaConfig",
+    "KafkaProducer",
+    "HTTPConfig",
+    "HTTPProducer",
+    "DriftRecordProducer",
 ]
