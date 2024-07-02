@@ -9,3 +9,7 @@ git_tag_enable = false
 [[package]] # the double square brackets define a TOML table array
 name = "vantor"
 publish = true 
+
+[[package]]
+name = "py-vantor"
+publish = false
