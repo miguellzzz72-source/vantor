@@ -145,25 +145,6 @@ config = DriftConfig(
 ```
 
 
-::: vantor._vantor.AlertRule
-    options:
-        show_root_heading: true
-        heading_level: 3
-
-
-::: vantor._vantor.ProcessAlertRule
-    options:
-        show_root_heading: true
-        heading_level: 3
-
-
-::: vantor._vantor.PercentageAlertRule
-    options:
-        show_root_heading: true
-        heading_level: 3
-
-
-
 ### Percentage Alerting
 
 In addition to the 8 digit rule, `Vantor` also provides the ability to alert on percentage drift. This is useful when you want to know if a feature has drifted by a certain percentage. The default percentage rule is .10 (10%).
