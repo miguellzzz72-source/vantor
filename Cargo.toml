@@ -17,7 +17,7 @@ repository = "https://github.com/vantor/vantor"
 
 
 [workspace.dependencies]
-pyo3 = { version = "0.21", features = ["chrono"] }
+pyo3 = { version = "0.21", features = ["chrono", "anyhow"] }
 numpy = "0.21.0"
 vantor = { path = "crates/vantor" }
 
