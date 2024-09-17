@@ -602,8 +602,12 @@ pub struct DriftProfile {
 #[pymethods]
 impl DriftProfile {
     #[new]
-    pub fn new(features: BTreeMap<String, FeatureDriftProfile>, config: DriftConfig) -> Self {
-        let vantor_version = env!("CARGO_PKG_VERSION").to_string();
+    pub fn new(
+        features: BTreeMap<String, FeatureDriftProfile>,
+        config: DriftConfig,
+        vantor_version: Option<String>,
+    ) -> Self {
+        let vantor_version = vantor_version.unwrap_or(env!("CARGO_PKG_VERSION").to_string());
         Self {
             features,
             config,
