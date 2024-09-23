@@ -1,6 +1,7 @@
 mod py_vantor;
 use py_vantor::_vantor::{VantorDrifter, VantorProfiler};
 use pyo3::prelude::*;
+use vantor::queue::config::KafkaConfig;
 use vantor::utils::cron::{
     CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
@@ -45,5 +46,6 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<AlertDispatchType>()?;
     m.add_class::<AlertRule>()?;
     m.add_class::<FeatureMap>()?;
+    m.add_class::<KafkaConfig>()?;
     Ok(())
 }
