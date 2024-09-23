@@ -2,7 +2,7 @@
 
 # Integrations
 from vantor.integrations.http import HTTPConfig, HTTPProducer
-from vantor.integrations.kafka import KafkaProducer
+from vantor.integrations.kafka import KafkaConfig, KafkaProducer
 from vantor.integrations.producer import DriftRecordProducer
 from vantor.utils.types import AlertType, AlertZone
 
@@ -25,7 +25,6 @@ from ._vantor import (
     FeatureAlerts,
     FeatureDriftProfile,
     FeatureProfile,
-    KafkaConfig,
     PercentageAlertRule,
     ProcessAlertRule,
 )
