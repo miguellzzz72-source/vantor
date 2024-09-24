@@ -7,9 +7,7 @@ from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 
 try:
-    from fastapi import APIRouter, BackgroundTasks
-    from fastapi import FastAPI as _FastAPI
-    from fastapi import Request
+    from fastapi import APIRouter, BackgroundTasks, Request
     from fastapi.responses import JSONResponse
 except ImportError as exc:
     raise ImportError(
@@ -70,16 +68,4 @@ class VantorRouter(VantorMixin, APIRouter):
         **kwargs: Any,
     ) -> None:
         APIRouter.__init__(self, *args, **kwargs)
-        VantorMixin.__init__(self, drift_profile, config)
-
-
-class FastAPI(VantorMixin, _FastAPI):
-    def __init__(
-        self,
-        drift_profile: DriftProfile,
-        config: Union[KafkaConfig, HTTPConfig],
-        *args: Any,
-        **kwargs: Any,
-    ) -> None:
-        _FastAPI.__init__(self, *args, **kwargs)
         VantorMixin.__init__(self, drift_profile, config)
