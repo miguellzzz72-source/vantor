@@ -1,10 +1,10 @@
-use anyhow::Context;
 use numpy::PyArray2;
 use numpy::PyReadonlyArray2;
 use numpy::ToPyArray;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use vantor::core::alert::generate_alerts;
+use vantor::core::error::VantorError;
 use vantor::core::monitor::Monitor;
 use vantor::core::num_profiler::NumProfiler;
 use vantor::core::string_profiler::StringProfiler;
@@ -17,11 +17,11 @@ use std::collections::BTreeMap;
 fn create_string_profile(
     string_array: Vec<Vec<String>>,
     string_features: Vec<String>,
-) -> Result<Vec<FeatureProfile>, anyhow::Error> {
+) -> Result<Vec<FeatureProfile>, VantorError> {
     let string_profiler = StringProfiler::new();
     let string_profile = string_profiler
         .compute_2d_stats(&string_array, &string_features)
-        .with_context(|| "Failed to create feature data profile")?;
+        .map_err(|_e| VantorError::StringProfileError(_e.to_string()))?;
 
     Ok(string_profile)
 }
@@ -182,7 +182,7 @@ impl VantorDrifter {
             &drift_profile
                 .config
                 .feature_map
-                .with_context(|| "Failed to convert strings to ndarray")
+                .ok_or(VantorError::MissingFeatureMapError)
                 .unwrap(),
         ) {
             Ok(array) => array,
@@ -209,7 +209,7 @@ impl VantorDrifter {
             &drift_profile
                 .config
                 .feature_map
-                .with_context(|| "Failed to get feature map")
+                .ok_or(VantorError::MissingFeatureMapError)
                 .unwrap(),
         ) {
             Ok(array) => array,

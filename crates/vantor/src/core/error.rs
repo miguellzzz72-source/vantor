@@ -68,7 +68,7 @@ impl From<FeatureQueueError> for PyErr {
 }
 
 #[derive(Error, Debug, Deserialize)]
-pub enum VantorTypeError {
+pub enum VantorError {
     #[error("Failed to serialize string")]
     SerializeError,
 
@@ -92,12 +92,18 @@ pub enum VantorTypeError {
 
     #[error("Type error for {0}")]
     TypeError(String),
+
+    #[error("Missing feature map")]
+    MissingFeatureMapError,
+
+    #[error("Failed to create string profile: {0}")]
+    StringProfileError(String),
 }
 
 // impl From for PyErr
 
-impl From<VantorTypeError> for PyErr {
-    fn from(err: VantorTypeError) -> PyErr {
+impl From<VantorError> for PyErr {
+    fn from(err: VantorError) -> PyErr {
         PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(err.to_string())
     }
 }

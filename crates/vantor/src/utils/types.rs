@@ -1,4 +1,4 @@
-use crate::core::error::VantorTypeError;
+use crate::core::error::VantorError;
 use crate::utils::cron::EveryDay;
 use colored_json::{Color, ColorMode, ColoredFormatter, PrettyFormatter, Styler};
 use core::fmt::Debug;
@@ -332,33 +332,27 @@ impl ProfileFuncs {
         }
     }
 
-    fn save_to_json<T>(
-        model: T,
-        path: Option<PathBuf>,
-        filename: &str,
-    ) -> Result<(), VantorTypeError>
+    fn save_to_json<T>(model: T, path: Option<PathBuf>, filename: &str) -> Result<(), VantorError>
     where
         T: Serialize,
     {
         // serialize the struct to a string
         let json =
-            serde_json::to_string_pretty(&model).map_err(|_| VantorTypeError::SerializeError)?;
+            serde_json::to_string_pretty(&model).map_err(|_| VantorError::SerializeError)?;
 
         // check if path is provided
         let write_path = if path.is_some() {
-            let mut new_path = path.ok_or(VantorTypeError::CreatePathError)?;
+            let mut new_path = path.ok_or(VantorError::CreatePathError)?;
 
             // ensure .json extension
             new_path.set_extension("json");
 
             if !new_path.exists() {
                 // ensure path exists, create if not
-                let parent_path = new_path
-                    .parent()
-                    .ok_or(VantorTypeError::GetParentPathError)?;
+                let parent_path = new_path.parent().ok_or(VantorError::GetParentPathError)?;
 
                 std::fs::create_dir_all(parent_path)
-                    .map_err(|_| VantorTypeError::CreateDirectoryError)?;
+                    .map_err(|_| VantorError::CreateDirectoryError)?;
             }
 
             new_path
@@ -366,7 +360,7 @@ impl ProfileFuncs {
             PathBuf::from(filename)
         };
 
-        std::fs::write(write_path, json).map_err(|_| VantorTypeError::WriteError)?;
+        std::fs::write(write_path, json).map_err(|_| VantorError::WriteError)?;
 
         Ok(())
     }
@@ -467,7 +461,7 @@ impl DriftConfig {
         targets: Option<Vec<String>>,
         alert_config: Option<AlertConfig>,
         config_path: Option<PathBuf>,
-    ) -> Result<Self, VantorTypeError> {
+    ) -> Result<Self, VantorError> {
         if let Some(config_path) = config_path {
             let config = DriftConfig::load_from_json_file(config_path);
             return config;
@@ -503,12 +497,12 @@ impl DriftConfig {
     }
 
     #[staticmethod]
-    pub fn load_from_json_file(path: PathBuf) -> Result<DriftConfig, VantorTypeError> {
+    pub fn load_from_json_file(path: PathBuf) -> Result<DriftConfig, VantorError> {
         // deserialize the string to a struct
 
-        let file = std::fs::read_to_string(&path).map_err(|_| VantorTypeError::ReadError)?;
+        let file = std::fs::read_to_string(&path).map_err(|_| VantorError::ReadError)?;
 
-        serde_json::from_str(&file).map_err(|_| VantorTypeError::DeSerializeError)
+        serde_json::from_str(&file).map_err(|_| VantorError::DeSerializeError)
     }
 
     pub fn __str__(&self) -> String {
@@ -545,27 +539,27 @@ impl DriftConfig {
         feature_map: Option<FeatureMap>,
         targets: Option<Vec<String>>,
         alert_config: Option<AlertConfig>,
-    ) -> Result<(), VantorTypeError> {
+    ) -> Result<(), VantorError> {
         if name.is_some() {
-            self.name = name.ok_or(VantorTypeError::TypeError("name".to_string()))?;
+            self.name = name.ok_or(VantorError::TypeError("name".to_string()))?;
         }
 
         if repository.is_some() {
             self.repository =
-                repository.ok_or(VantorTypeError::TypeError("repository".to_string()))?;
+                repository.ok_or(VantorError::TypeError("repository".to_string()))?;
         }
 
         if version.is_some() {
-            self.version = version.ok_or(VantorTypeError::TypeError("version".to_string()))?;
+            self.version = version.ok_or(VantorError::TypeError("version".to_string()))?;
         }
 
         if sample.is_some() {
-            self.sample = sample.ok_or(VantorTypeError::TypeError("sample".to_string()))?;
+            self.sample = sample.ok_or(VantorError::TypeError("sample".to_string()))?;
         }
 
         if sample_size.is_some() {
             self.sample_size =
-                sample_size.ok_or(VantorTypeError::TypeError("sample size".to_string()))?;
+                sample_size.ok_or(VantorError::TypeError("sample size".to_string()))?;
         }
 
         if feature_map.is_some() {
@@ -573,12 +567,12 @@ impl DriftConfig {
         }
 
         if targets.is_some() {
-            self.targets = targets.ok_or(VantorTypeError::TypeError("targets".to_string()))?;
+            self.targets = targets.ok_or(VantorError::TypeError("targets".to_string()))?;
         }
 
         if alert_config.is_some() {
             self.alert_config =
-                alert_config.ok_or(VantorTypeError::TypeError("alert_config".to_string()))?;
+                alert_config.ok_or(VantorError::TypeError("alert_config".to_string()))?;
         }
 
         Ok(())
@@ -586,10 +580,10 @@ impl DriftConfig {
 }
 
 impl DriftConfig {
-    pub fn load_map_from_json(path: PathBuf) -> Result<HashMap<String, Value>, VantorTypeError> {
+    pub fn load_map_from_json(path: PathBuf) -> Result<HashMap<String, Value>, VantorError> {
         // deserialize the string to a struct
-        let file = std::fs::read_to_string(&path).map_err(|_| VantorTypeError::ReadError)?;
-        let config = serde_json::from_str(&file).map_err(|_| VantorTypeError::DeSerializeError)?;
+        let file = std::fs::read_to_string(&path).map_err(|_| VantorError::ReadError)?;
+        let config = serde_json::from_str(&file).map_err(|_| VantorError::DeSerializeError)?;
         Ok(config)
     }
 }
@@ -633,11 +627,10 @@ impl DriftProfile {
     }
 
     pub fn model_dump(&self, py: Python) -> PyResult<Py<PyDict>> {
-        let json_str =
-            serde_json::to_string(&self).map_err(|_| VantorTypeError::SerializeError)?;
+        let json_str = serde_json::to_string(&self).map_err(|_| VantorError::SerializeError)?;
 
         let json_value: Value =
-            serde_json::from_str(&json_str).map_err(|_| VantorTypeError::DeSerializeError)?;
+            serde_json::from_str(&json_str).map_err(|_| VantorError::DeSerializeError)?;
 
         // Create a new Python dictionary
         let dict = PyDict::new_bound(py);
@@ -664,7 +657,7 @@ impl DriftProfile {
     }
 
     // Convert python dict into a drift profile
-    pub fn save_to_json(&self, path: Option<PathBuf>) -> Result<(), VantorTypeError> {
+    pub fn save_to_json(&self, path: Option<PathBuf>) -> Result<(), VantorError> {
         ProfileFuncs::save_to_json(self, path, FileName::Profile.to_str())
     }
 
@@ -692,7 +685,7 @@ impl DriftProfile {
         feature_map: Option<FeatureMap>,
         targets: Option<Vec<String>>,
         alert_config: Option<AlertConfig>,
-    ) -> Result<(), VantorTypeError> {
+    ) -> Result<(), VantorError> {
         self.config.update_config_args(
             name,
             repository,
@@ -839,11 +832,11 @@ impl DataProfile {
     pub fn model_validate_json(json_string: String) -> DataProfile {
         // deserialize the string to a struct
         serde_json::from_str(&json_string)
-            .map_err(|_| VantorTypeError::DeSerializeError)
+            .map_err(|_| VantorError::DeSerializeError)
             .unwrap()
     }
 
-    pub fn save_to_json(&self, path: Option<PathBuf>) -> Result<(), VantorTypeError> {
+    pub fn save_to_json(&self, path: Option<PathBuf>) -> Result<(), VantorError> {
         ProfileFuncs::save_to_json(self, path, FileName::Profile.to_str())
     }
 }
@@ -1056,11 +1049,11 @@ impl DriftMap {
     pub fn model_validate_json(json_string: String) -> DriftMap {
         // deserialize the string to a struct
         serde_json::from_str(&json_string)
-            .map_err(|_| VantorTypeError::DeSerializeError)
+            .map_err(|_| VantorError::DeSerializeError)
             .unwrap()
     }
 
-    pub fn save_to_json(&self, path: Option<PathBuf>) -> Result<(), VantorTypeError> {
+    pub fn save_to_json(&self, path: Option<PathBuf>) -> Result<(), VantorError> {
         ProfileFuncs::save_to_json(self, path, FileName::Drift.to_str())
     }
 
@@ -1086,7 +1079,7 @@ impl DriftMap {
 type ArrayReturn = (Array2<f64>, Array2<f64>, Vec<String>);
 
 impl DriftMap {
-    pub fn to_array(&self) -> Result<ArrayReturn, anyhow::Error> {
+    pub fn to_array(&self) -> Result<ArrayReturn, VantorError> {
         let columns = self.features.len();
         let rows = self.features.values().next().unwrap().samples.len();
 
