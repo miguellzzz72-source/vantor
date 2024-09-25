@@ -4,6 +4,7 @@
 from vantor.integrations.http import HTTPConfig, HTTPProducer
 from vantor.integrations.kafka import KafkaConfig, KafkaProducer
 from vantor.integrations.producer import DriftRecordProducer
+from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
 from vantor.utils.types import AlertType, AlertZone
 
 from ._vantor import (
@@ -70,4 +71,6 @@ __all__ = [
     "AlertDispatchType",
     "FeatureQueue",
     "DriftServerRecords",
+    "RabbitMQConfig",
+    "RabbitMQProducer",
 ]

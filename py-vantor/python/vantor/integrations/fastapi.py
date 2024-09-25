@@ -5,6 +5,9 @@ from pydantic import BaseModel
 from vantor import DriftProfile, MonitorQueue
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
+from vantor.utils.logger import VantorLogger
+
+logger = VantorLogger.get_logger()
 
 try:
     from fastapi import APIRouter, BackgroundTasks, Request
