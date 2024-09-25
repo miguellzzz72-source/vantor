@@ -4,6 +4,7 @@
 from vantor.integrations.http import HTTPConfig, HTTPProducer
 from vantor.integrations.kafka import KafkaConfig, KafkaProducer
 from vantor.integrations.producer import DriftRecordProducer
+from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
 from vantor.utils.types import AlertType, AlertZone
 
 from ._vantor import (
@@ -16,6 +17,7 @@ from ._vantor import (
     DriftMap,
     DriftProfile,
     DriftServerRecord,
+    DriftServerRecords,
     Every6Hours,
     Every12Hours,
     Every30Minutes,
@@ -25,6 +27,7 @@ from ._vantor import (
     FeatureAlerts,
     FeatureDriftProfile,
     FeatureProfile,
+    FeatureQueue,
     PercentageAlertRule,
     ProcessAlertRule,
 )
@@ -66,4 +69,8 @@ __all__ = [
     "DriftRecordProducer",
     "AlertConfig",
     "AlertDispatchType",
+    "FeatureQueue",
+    "DriftServerRecords",
+    "RabbitMQConfig",
+    "RabbitMQProducer",
 ]

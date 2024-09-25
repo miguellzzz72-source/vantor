@@ -1,14 +1,15 @@
 mod py_vantor;
 use py_vantor::_vantor::{VantorDrifter, VantorProfiler};
 use pyo3::prelude::*;
+use vantor::queue::feature_queue::FeatureQueue;
 use vantor::utils::cron::{
     CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 use vantor::utils::types::{
     Alert, AlertConfig, AlertDispatchType, AlertRule, AlertType, AlertZone, DataProfile, Distinct,
-    DriftConfig, DriftMap, DriftProfile, DriftServerRecord, FeatureAlert, FeatureAlerts,
-    FeatureDrift, FeatureDriftProfile, FeatureMap, FeatureProfile, Histogram, PercentageAlertRule,
-    ProcessAlertRule,
+    DriftConfig, DriftMap, DriftProfile, DriftServerRecord, DriftServerRecords, FeatureAlert,
+    FeatureAlerts, FeatureDrift, FeatureDriftProfile, FeatureMap, FeatureProfile, Histogram,
+    PercentageAlertRule, ProcessAlertRule,
 };
 
 #[pymodule]
@@ -40,9 +41,11 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<EveryWeek>()?;
     m.add_class::<CommonCron>()?;
     m.add_class::<DriftServerRecord>()?;
+    m.add_class::<DriftServerRecords>()?;
     m.add_class::<AlertConfig>()?;
     m.add_class::<AlertDispatchType>()?;
     m.add_class::<AlertRule>()?;
     m.add_class::<FeatureMap>()?;
+    m.add_class::<FeatureQueue>()?;
     Ok(())
 }
