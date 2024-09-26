@@ -7,7 +7,7 @@ from vantor._vantor import DriftConfig, AlertRule, PercentageAlertRule, AlertCon
 from unittest.mock import patch
 from httpx import Response
 from fastapi import FastAPI, Request
-from vantor.integrations.fastapi import VantorRouter
+from vantor.integrations.fastapi import VantorRouter, Observer
 from vantor import Drifter, DriftProfile, KafkaConfig, HTTPConfig
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
@@ -304,5 +304,6 @@ def client_insert(
         return TestResponse(message="success")
 
     app.include_router(vantor_router)
+    Observer.add_middleware(app)
 
     return TestClient(app)
