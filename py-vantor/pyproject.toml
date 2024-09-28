@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "vantor"
-version = "0.3.0-rc.5"
+version = "0.3.0-rc.6"
 description = ""
 authors = ["João <support@vantor.dev>"]
 readme = "README.md"
