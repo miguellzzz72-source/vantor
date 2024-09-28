@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from typing import Any, AsyncGenerator, Awaitable, Callable, Union
 
 from pydantic import BaseModel
-from vantor import DriftProfile, MonitorQueue
+from vantor import MonitorQueue, SpcDriftProfile
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.utils.logger import VantorLogger
@@ -21,7 +21,11 @@ except ImportError as exc:
 
 
 class VantorMixin:
-    def __init__(self, drift_profile: DriftProfile, config: Union[KafkaConfig, HTTPConfig]) -> None:
+    def __init__(
+        self,
+        drift_profile: Union[SpcDriftProfile],
+        config: Union[KafkaConfig, HTTPConfig],
+    ) -> None:
         self._queue = MonitorQueue(drift_profile, config)
 
     def add_api_route(self, path: str, endpoint: Callable[..., Awaitable[Any]], **kwargs: Any) -> None:
@@ -50,7 +54,7 @@ class VantorMixin:
 class VantorRouter(VantorMixin, APIRouter):
     def __init__(
         self,
-        drift_profile: DriftProfile,
+        drift_profile: Union[SpcDriftProfile],
         config: Union[KafkaConfig, HTTPConfig],
         *args: Any,
         **kwargs: Any,
