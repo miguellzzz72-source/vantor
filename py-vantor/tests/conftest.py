@@ -8,7 +8,7 @@ from unittest.mock import patch
 from httpx import Response
 from fastapi import FastAPI, Request
 from vantor.integrations.fastapi import VantorRouter
-from vantor import Drifter, SpcDriftProfile, KafkaConfig, HTTPConfig, DriftType
+from vantor import Drifter, SpcDriftProfile, KafkaConfig, HTTPConfig
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
 
