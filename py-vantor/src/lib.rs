@@ -4,6 +4,7 @@ use pyo3::prelude::*;
 use vantor::core::cron::{
     CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
+use vantor::core::observe::observer::Observer;
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
 use vantor::core::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::spc::types::{
