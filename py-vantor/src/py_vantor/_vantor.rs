@@ -3,16 +3,16 @@ use numpy::PyReadonlyArray2;
 use numpy::ToPyArray;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use vantor::core::drift::spc::alert::generate_alerts;
+use vantor::core::drift::spc::monitor::SpcMonitor;
+use vantor::core::drift::spc::types::{
+    SpcAlertRule, SpcDriftConfig, SpcDriftMap, SpcDriftProfile, SpcDriftServerRecords,
+    SpcFeatureAlerts,
+};
 use vantor::core::error::VantorError;
 use vantor::core::profile::num_profiler::NumProfiler;
 use vantor::core::profile::string_profiler::StringProfiler;
 use vantor::core::profile::types::{DataProfile, FeatureProfile};
-use vantor::core::spc::alert::generate_alerts;
-use vantor::core::spc::monitor::SpcMonitor;
-use vantor::core::spc::types::{
-    SpcAlertRule, SpcDriftConfig, SpcDriftMap, SpcDriftProfile, SpcDriftServerRecords,
-    SpcFeatureAlerts,
-};
 use std::collections::BTreeMap;
 
 fn create_string_profile(
