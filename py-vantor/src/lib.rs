@@ -6,12 +6,12 @@ use vantor::core::cron::{
 };
 use vantor::core::dispatch::types::AlertDispatchType;
 use vantor::core::drift::base::DriftType;
-use vantor::core::drift::base::{RecordType, ServerRecords, SpcServerRecord};
+use vantor::core::drift::base::{RecordType, ServerRecord, ServerRecords};
 use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::drift::spc::types::{
     AlertZone, FeatureMap, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig,
     SpcDriftMap, SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift,
-    SpcFeatureDriftProfile,
+    SpcFeatureDriftProfile, SpcServerRecord,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
 
@@ -50,5 +50,7 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<RecordType>()?;
     m.add_class::<ServerRecords>()?;
     m.add_class::<SpcServerRecord>()?;
+    m.add_class::<ServerRecord>()?;
+
     Ok(())
 }
