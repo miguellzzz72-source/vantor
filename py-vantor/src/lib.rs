@@ -5,11 +5,12 @@ use vantor::core::cron::{
     CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 use vantor::core::dispatch::types::AlertDispatchType;
+use vantor::core::drift::base::{RecordType, ServerRecords, SpcServerRecord};
 use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::drift::spc::types::{
     AlertZone, FeatureMap, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig,
-    SpcDriftMap, SpcDriftProfile, SpcDriftServerRecord, SpcDriftServerRecords, SpcFeatureAlert,
-    SpcFeatureAlerts, SpcFeatureDrift, SpcFeatureDriftProfile,
+    SpcDriftMap, SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift,
+    SpcFeatureDriftProfile,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
 use vantor::core::utils::DriftType;
@@ -41,12 +42,13 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<EveryDay>()?;
     m.add_class::<EveryWeek>()?;
     m.add_class::<CommonCron>()?;
-    m.add_class::<SpcDriftServerRecord>()?;
-    m.add_class::<SpcDriftServerRecords>()?;
     m.add_class::<SpcAlertConfig>()?;
     m.add_class::<AlertDispatchType>()?;
     m.add_class::<FeatureMap>()?;
     m.add_class::<SpcFeatureQueue>()?;
     m.add_class::<DriftType>()?;
+    m.add_class::<RecordType>()?;
+    m.add_class::<ServerRecords>()?;
+    m.add_class::<SpcServerRecord>()?;
     Ok(())
 }
