@@ -5,6 +5,7 @@ use vantor::core::cron::{
     CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 use vantor::core::dispatch::types::AlertDispatchType;
+use vantor::core::drift::base::DriftType;
 use vantor::core::drift::base::{RecordType, ServerRecords, SpcServerRecord};
 use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::drift::spc::types::{
@@ -13,7 +14,6 @@ use vantor::core::drift::spc::types::{
     SpcFeatureDriftProfile,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
-use vantor::core::utils::DriftType;
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
