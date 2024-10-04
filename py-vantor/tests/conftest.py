@@ -11,6 +11,7 @@ from vantor.integrations.fastapi import VantorRouter
 from vantor import Drifter, SpcDriftProfile, KafkaConfig, HTTPConfig
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
+from vantor import VantorObserver
 
 T = TypeVar("T")
 YieldFixture = Generator[T, None, None]
@@ -288,6 +289,29 @@ def client_insert(
         return TestResponse(message="success")
 
     app.include_router(vantor_router)
-    Observer.add_middleware(app)
+    # Observer.add_middleware(app)
 
     return TestClient(app)
+
+
+@pytest.fixture
+def kafka_config():
+    return KafkaConfig(
+        topic="test-topic",
+        brokers="localhost:9092",
+        raise_on_err=True,
+    )
+
+
+@pytest.fixture
+def vantor_observer(kafka_config: KafkaConfig):
+    with patch("vantor.Observer") as MockObserver:
+        mock_observer = MockObserver.return_value
+        vantor_observer = VantorObserver(
+            "repo",
+            "name",
+            "version",
+            kafka_config,
+        )
+        yield vantor_observer, mock_observer
+        vantor_observer.stop()
