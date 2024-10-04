@@ -4,11 +4,10 @@ from contextlib import asynccontextmanager
 from typing import Any, AsyncGenerator, Awaitable, Callable, Union
 
 from pydantic import BaseModel
-from vantor import MonitorQueue, SpcDriftProfile, VantorObserver
+from vantor import MonitorQueue, VantorObserver, SpcDriftProfile
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.utils.logger import VantorLogger
-
 
 logger = VantorLogger.get_logger()
 
@@ -31,9 +30,7 @@ class VantorMixin:
     ) -> None:
         self._queue = MonitorQueue(drift_profile, config)
 
-    def add_api_route(
-        self, path: str, endpoint: Callable[..., Awaitable[Any]], **kwargs: Any
-    ) -> None:
+    def add_api_route(self, path: str, endpoint: Callable[..., Awaitable[Any]], **kwargs: Any) -> None:
         if "request" not in endpoint.__code__.co_varnames:
             raise ValueError("Request object must be passed to the endpoint function")
 
