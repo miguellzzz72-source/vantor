@@ -64,11 +64,11 @@ The default value is `0 0 0 * * *` which means to run every day at midnight (UTC
 - `EveryWeek`
 
 ```python
-from vantor import DriftConfig, EveryDay, CommonCrons
+from vantor import SpcDriftConfig, EveryDay, CommonCrons
 
 
 # Recommended way to set the schedule
-config = DriftConfig(
+config = SpcDriftConfig(
     name="model",
     repository="vantor",
     version="0.1.0",
@@ -76,7 +76,7 @@ config = DriftConfig(
 )
 
 # This will also work
-config = DriftConfig(
+config = SpcDriftConfig(
     name="model",
     repository="vantor",
     version="0.1.0",
@@ -85,7 +85,7 @@ config = DriftConfig(
 
 
 # or your own
-config = DriftConfig(
+config = SpcDriftConfig(
     name="model",
     repository="vantor",
     version="0.1.0",
@@ -94,7 +94,7 @@ config = DriftConfig(
 ```
 
 
-::: vantor._vantor.DriftConfig
+::: vantor._vantor.SpcDriftConfig
     options:
         show_root_heading: true
         heading_level: 3
