@@ -11,7 +11,7 @@ from vantor.integrations.fastapi import VantorRouter
 from vantor import Drifter, SpcDriftProfile, KafkaConfig, HTTPConfig
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
-from vantor import VantorObserver
+from vantor.observability.observer import VantorObserver
 
 T = TypeVar("T")
 YieldFixture = Generator[T, None, None]

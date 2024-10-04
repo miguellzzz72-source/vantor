@@ -5,15 +5,15 @@ import time
 
 def test_add_request(vantor_observer, mock_kafka_producer):
     vantor, mock_observer = vantor_observer
-    vantor.add_request_metrics("route", 0.1, "OK", 200)
+    vantor.add_request_metrics("route", 0.1, 200)
     assert not vantor._queue.empty()
     request = vantor._queue.get()
-    assert request == ("route", 0.1, "OK", 200)
+    assert request == ("route", 0.1, 200)
 
 
 def test_process_queue(vantor_observer, mock_kafka_producer) -> None:
     vantor_observer, mock_observer = vantor_observer
-    vantor_observer.add_request_metrics("route", 0.1, "OK", 200)
+    vantor_observer.add_request_metrics("route", 0.1, 200)
     time.sleep(0.1)
     metrics: ServerRecords = vantor_observer._observer.collect_metrics()
     record = metrics.records[0].record
@@ -28,7 +28,7 @@ def test_collect_and_reset_metrics(
     mock_time, vantor_observer, mock_kafka_producer
 ) -> None:
     vantor_observer, mock_observer = vantor_observer
-    vantor_observer.add_request_metrics("route", 0.1, "OK", 200)
+    vantor_observer.add_request_metrics("route", 0.1, 200)
     time.sleep(0.1)  # Give some time for the background thread to process the queue
     metrics = vantor_observer._observer.collect_metrics()
 
