@@ -18,6 +18,8 @@ from ._vantor import (
     EveryHour,
     EveryWeek,
     FeatureProfile,
+    ObservabilityMetrics,
+    Observer,
     RecordType,
     ServerRecord,
     ServerRecords,
@@ -34,6 +36,7 @@ from ._vantor import (
 )
 from .drift.drift import CommonCrons, Drifter
 from .monitor.monitor import MonitorQueue
+from .observability.observer import VantorObserver
 from .profile.profile import Profiler
 from .version import __version__
 
@@ -75,4 +78,7 @@ __all__ = [
     "RabbitMQConfig",
     "RabbitMQProducer",
     "RecordType",
+    "Observer",
+    "ObservabilityMetrics",
+    "VantorObserver",
 ]

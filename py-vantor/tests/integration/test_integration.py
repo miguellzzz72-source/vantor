@@ -5,6 +5,7 @@ from vantor import (
     Drifter,
     KafkaConfig,
     ServerRecords,
+    DriftType,
 )
 import pandas as pd
 from typing import Optional
@@ -14,7 +15,7 @@ def test_monitor_pandas(
     pandas_dataframe: pd.DataFrame,
     drift_config: SpcDriftConfig,
 ):
-    vantor = Drifter()
+    vantor = Drifter(DriftType.SPC)
     profile: SpcDriftProfile = vantor.create_drift_profile(
         pandas_dataframe, drift_config
     )

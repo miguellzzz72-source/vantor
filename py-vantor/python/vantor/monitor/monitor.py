@@ -7,6 +7,7 @@ from vantor.integrations.base import BaseProducer
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.integrations.producer import DriftRecordProducer
+from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.utils.logger import VantorLogger
 
 from .._vantor import (  # pylint: disable=no-name-in-module
@@ -40,7 +41,7 @@ class MonitorQueue:
     def __init__(
         self,
         drift_profile: Union[SpcDriftProfile],
-        config: Union[KafkaConfig, HTTPConfig],
+        config: Union[KafkaConfig, HTTPConfig, RabbitMQConfig],
     ) -> None:
         """Instantiate a monitoring queue to monitor data drift.
 
@@ -60,7 +61,7 @@ class MonitorQueue:
         self._producer = self._get_producer(config)
         logger.info("Queue and producer initialized")
 
-    def _get_producer(self, config: Union[KafkaConfig, HTTPConfig]) -> BaseProducer:
+    def _get_producer(self, config: Union[KafkaConfig, HTTPConfig, RabbitMQConfig]) -> BaseProducer:
         """Get the producer based on the configuration."""
         return DriftRecordProducer.get_producer(config)
 

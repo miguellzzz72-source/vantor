@@ -1,9 +1,10 @@
 import functools
+import time
 from contextlib import asynccontextmanager
 from typing import Any, AsyncGenerator, Awaitable, Callable, Union
 
 from pydantic import BaseModel
-from vantor import MonitorQueue, SpcDriftProfile
+from vantor import MonitorQueue, VantorObserver, SpcDriftProfile
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.utils.logger import VantorLogger
@@ -11,8 +12,9 @@ from vantor.utils.logger import VantorLogger
 logger = VantorLogger.get_logger()
 
 try:
-    from fastapi import APIRouter, BackgroundTasks, FastAPI, Request
+    from fastapi import APIRouter, BackgroundTasks, FastAPI, Request, Response
     from fastapi.responses import JSONResponse
+    from starlette.middleware.base import BaseHTTPMiddleware
 except ImportError as exc:
     raise ImportError(
         """FastAPI is not installed as a vantor extra. 
@@ -72,9 +74,70 @@ class VantorRouter(VantorMixin, APIRouter):
             Yields:
                 None
             """
+            print("Starting vantor queue.")
             yield
             logger.info("Flushing vantor queue.")
             self._queue.flush()
 
         kwargs["lifespan"] = lifespan
         APIRouter.__init__(self, *args, **kwargs)
+
+
+class _VantorMiddleware:
+    def __init__(self, observer: VantorObserver):
+        self.observer = observer
+
+    async def __call__(self, request: Request, call_next: Callable):
+        start_time = time.time()
+        response: Response = await call_next(request)
+        process_time = time.time() - start_time
+
+        self.observer.add_request_metrics(
+            route=request.url.path,
+            latency=process_time,
+            status_code=response.status_code,
+        )
+
+        return response
+
+
+class FastAPIVantorObserver:
+    def __init__(
+        self,
+        drift_profile: Union[SpcDriftProfile],
+        config: Union[KafkaConfig, HTTPConfig],
+    ) -> None:
+        self._observer = VantorObserver(
+            repository=drift_profile.config.repository,
+            name=drift_profile.config.name,
+            version=drift_profile.config.version,
+            config=config,
+        )
+
+    def observe(self, app: FastAPI) -> None:
+        app.add_middleware(
+            BaseHTTPMiddleware,
+            dispatch=_VantorMiddleware(self._observer),
+        )
+
+        @asynccontextmanager
+        async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+            # Code to run when the application starts
+            print("Starting vantor observer.")
+            yield
+            # Code to run when the application shuts down
+            print("Shutting down vantor observer.")
+            self._observer.stop()
+
+        if app.router.lifespan_context:
+            original_lifespan = app.router.lifespan_context
+
+            @asynccontextmanager
+            async def combined_lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+                async with original_lifespan(app):
+                    async with lifespan(app):
+                        yield
+
+            app.router.lifespan_context = combined_lifespan
+        else:
+            app.router.lifespan_context = lifespan

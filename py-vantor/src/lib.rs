@@ -13,6 +13,9 @@ use vantor::core::drift::spc::types::{
     SpcDriftMap, SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift,
     SpcFeatureDriftProfile, SpcServerRecord,
 };
+use vantor::core::observe::observer::{
+    LatencyMetrics, ObservabilityMetrics, Observer, RouteMetrics,
+};
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
 
 #[pymodule]
@@ -51,6 +54,10 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<ServerRecords>()?;
     m.add_class::<SpcServerRecord>()?;
     m.add_class::<ServerRecord>()?;
+    m.add_class::<Observer>()?;
+    m.add_class::<RouteMetrics>()?;
+    m.add_class::<LatencyMetrics>()?;
+    m.add_class::<ObservabilityMetrics>()?;
 
     Ok(())
 }
