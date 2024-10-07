@@ -74,9 +74,9 @@ class VantorRouter(VantorMixin, APIRouter):
             Yields:
                 None
             """
-            print("Starting vantor queue.")
+            logger.info("Starting vantor queue")
             yield
-            logger.info("Flushing vantor queue.")
+            logger.info("Flushing vantor queue")
             self._queue.flush()
 
         kwargs["lifespan"] = lifespan
@@ -123,10 +123,10 @@ class FastAPIVantorObserver:
         @asynccontextmanager
         async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
             # Code to run when the application starts
-            print("Starting vantor observer.")
+            logger.info("Starting vantor observer.")
             yield
             # Code to run when the application shuts down
-            print("Shutting down vantor observer.")
+            logger.info("Shutting down vantor observer.")
             self._observer.stop()
 
         if app.router.lifespan_context:
