@@ -20,6 +20,8 @@ use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histog
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    tracing_subscriber::fmt::init();
+
     m.add_class::<SpcDrifter>()?;
     m.add_class::<VantorProfiler>()?;
     m.add_class::<SpcDriftProfile>()?;
