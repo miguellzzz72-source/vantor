@@ -7,6 +7,7 @@ use vantor::core::cron::{
 use vantor::core::dispatch::types::AlertDispatchType;
 use vantor::core::drift::base::DriftType;
 use vantor::core::drift::base::{RecordType, ServerRecord, ServerRecords};
+use vantor::core::drift::psi::types::{PsiAlertConfig, PsiDriftConfig, Bin, PsiFeatureDriftProfile, PsiDriftProfile, PsiDriftMap};
 use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::drift::spc::types::{
     AlertZone, FeatureMap, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig,
@@ -17,6 +18,7 @@ use vantor::core::observe::observer::{
     LatencyMetrics, ObservabilityMetrics, Observer, RouteMetrics,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
+use crate::py_vantor::_vantor::PsiDrifter;
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
@@ -34,7 +36,7 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<SpcAlertType>()?;
     m.add_class::<AlertZone>()?;
     m.add_class::<SpcAlert>()?;
-    m.add_class::<SpcDriftConfig>()?;
+    m.add_class::<PsiDriftConfig>()?;
     m.add_class::<SpcFeatureAlerts>()?;
     m.add_class::<SpcFeatureAlert>()?;
     m.add_class::<SpcAlertRule>()?;
@@ -58,6 +60,11 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<RouteMetrics>()?;
     m.add_class::<LatencyMetrics>()?;
     m.add_class::<ObservabilityMetrics>()?;
-
+    m.add_class::<PsiAlertConfig>()?;
+    m.add_class::<Bin>()?;
+    m.add_class::<PsiFeatureDriftProfile>()?;
+    m.add_class::<PsiDriftProfile>()?;
+    m.add_class::<PsiDriftMap>()?;
+    m.add_class::<PsiDrifter>()?;
     Ok(())
 }
