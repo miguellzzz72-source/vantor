@@ -10,14 +10,15 @@ use vantor::core::drift::base::DriftType;
 use vantor::core::drift::base::{RecordType, ServerRecord, ServerRecords};
 use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::drift::spc::types::{
-    AlertZone, FeatureMap, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig,
-    SpcDriftMap, SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift,
-    SpcFeatureDriftProfile, SpcServerRecord,
+    AlertZone, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig, SpcDriftMap,
+    SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift, SpcFeatureDriftProfile,
+    SpcServerRecord,
 };
 use vantor::core::observe::observer::{
     LatencyMetrics, ObservabilityMetrics, Observer, RouteMetrics,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
+use vantor::core::utils::FeatureMap;
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
