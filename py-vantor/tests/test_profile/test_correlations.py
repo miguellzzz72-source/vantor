@@ -11,4 +11,7 @@ from pathlib import Path
 
 def test_data_profile_f64(array: NDArray):
     vantor = Profiler()
-    profile: DataProfile = vantor.create_data_profile(array)
+    profile: DataProfile = vantor.create_data_profile(array, compute_correlations=True)
+
+    print(profile)
+    a
