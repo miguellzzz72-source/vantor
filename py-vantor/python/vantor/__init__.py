@@ -43,7 +43,7 @@ from ._vantor import (
     SpcFeatureQueue,
     SpcServerRecord,
 )
-from .drift.drift import CommonCrons, Drifter
+from .drift.drifter import CommonCrons, Drifter
 from .monitor.monitor import MonitorQueue
 from .observability.observer import VantorObserver
 from .profile.profile import Profiler
