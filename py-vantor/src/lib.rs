@@ -1,26 +1,32 @@
 mod py_vantor;
+use crate::py_vantor::_vantor::PsiDrifter;
 use py_vantor::_vantor::{VantorProfiler, SpcDrifter};
 use pyo3::prelude::*;
 use vantor::core::cron::{
-    CommonCron, Every12Hours, Every30Minutes, Every6Hours, EveryDay, EveryHour, EveryWeek,
+    CommonCron, Every12Hours, Every15Minutes, Every1Minute, Every30Minutes, Every5Minutes,
+    Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 use vantor::core::dispatch::types::AlertDispatchType;
-use vantor::core::drift::base::{RecordType, ServerRecord, ServerRecords, DriftType, FeatureMap};
-use vantor::core::drift::psi::types::{PsiAlertConfig, PsiDriftConfig, Bin, PsiFeatureDriftProfile, PsiDriftProfile, PsiDriftMap};
+use vantor::core::drift::base::{DriftType, FeatureMap, RecordType, ServerRecord, ServerRecords};
+use vantor::core::drift::psi::types::{
+    Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
+};
 use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::drift::spc::types::{
-    AlertZone, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig,
-    SpcDriftMap, SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift,
-    SpcFeatureDriftProfile, SpcServerRecord,
+    AlertZone, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig, SpcDriftMap,
+    SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift, SpcFeatureDriftProfile,
+    SpcServerRecord,
 };
 use vantor::core::observe::observer::{
     LatencyMetrics, ObservabilityMetrics, Observer, RouteMetrics,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
-use crate::py_vantor::_vantor::PsiDrifter;
+use vantor::core::utils::FeatureMap;
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    tracing_subscriber::fmt::init();
+
     m.add_class::<SpcDrifter>()?;
     m.add_class::<VantorProfiler>()?;
     m.add_class::<SpcDriftProfile>()?;
@@ -39,6 +45,9 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<SpcFeatureAlerts>()?;
     m.add_class::<SpcFeatureAlert>()?;
     m.add_class::<SpcAlertRule>()?;
+    m.add_class::<Every1Minute>()?;
+    m.add_class::<Every5Minutes>()?;
+    m.add_class::<Every15Minutes>()?;
     m.add_class::<Every30Minutes>()?;
     m.add_class::<EveryHour>()?;
     m.add_class::<Every6Hours>()?;
