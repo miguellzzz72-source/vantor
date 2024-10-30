@@ -7,7 +7,7 @@ use numpy::PyReadonlyArray2;
 use numpy::ToPyArray;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use vantor::core::drift::base::{CategoricalFeatureHelpers, ServerRecords};
+use vantor::core::drift::base::ServerRecords;
 use vantor::core::drift::psi::monitor::PsiMonitor;
 use vantor::core::drift::psi::types::{PsiDriftConfig, PsiDriftMap, PsiDriftProfile};
 use vantor::core::drift::spc::alert::generate_alerts;
@@ -21,7 +21,8 @@ use vantor::core::profile::num_profiler::NumProfiler;
 use vantor::core::profile::string_profiler::StringProfiler;
 use vantor::core::profile::types::{DataProfile, FeatureProfile};
 use vantor::core::stats::compute_feature_correlations;
-use vantor::core::utils::{create_feature_map, FeatureMap};
+use vantor::core::utils::create_feature_map;
+use vantor::core::utils::CategoricalFeatureHelpers;
 use std::collections::BTreeMap;
 use std::collections::HashMap;
 
@@ -347,7 +348,7 @@ impl SpcDrifter {
             }
         };
 
-        drift_config.update_feature_map(feature_map);
+        drift_config.update_feature_map(feature_map.clone());
 
         let array =
             match self

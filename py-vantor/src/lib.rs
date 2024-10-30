@@ -7,7 +7,7 @@ use vantor::core::cron::{
     Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 use vantor::core::dispatch::types::AlertDispatchType;
-use vantor::core::drift::base::{DriftType, FeatureMap, RecordType, ServerRecord, ServerRecords};
+use vantor::core::drift::base::{DriftType, RecordType, ServerRecord, ServerRecords};
 use vantor::core::drift::psi::types::{
     Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
 };
@@ -21,6 +21,7 @@ use vantor::core::observe::observer::{
     LatencyMetrics, ObservabilityMetrics, Observer, RouteMetrics,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
+use vantor::core::utils::FeatureMap;
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
