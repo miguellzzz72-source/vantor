@@ -21,7 +21,7 @@ use vantor::core::profile::num_profiler::NumProfiler;
 use vantor::core::profile::string_profiler::StringProfiler;
 use vantor::core::profile::types::{DataProfile, FeatureProfile};
 use vantor::core::stats::compute_feature_correlations;
-use vantor::core::utils::create_feature_map;
+use vantor::core::utils::{create_feature_map, FeatureMap};
 use std::collections::BTreeMap;
 use std::collections::HashMap;
 

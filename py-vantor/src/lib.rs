@@ -21,7 +21,6 @@ use vantor::core::observe::observer::{
     LatencyMetrics, ObservabilityMetrics, Observer, RouteMetrics,
 };
 use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
-use vantor::core::utils::FeatureMap;
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
