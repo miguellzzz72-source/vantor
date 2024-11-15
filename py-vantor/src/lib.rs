@@ -10,7 +10,8 @@ use vantor::core::dispatch::types::AlertDispatchType;
 use vantor::core::drift::base::{DriftType, RecordType, ServerRecord, ServerRecords};
 use vantor::core::drift::psi::feature_queue::PsiFeatureQueue;
 use vantor::core::drift::psi::types::{
-    Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile, PsiServerRecord
+    Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
+    PsiServerRecord,
 };
 use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
 use vantor::core::drift::spc::types::{
