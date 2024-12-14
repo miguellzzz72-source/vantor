@@ -8,8 +8,15 @@ from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
 from vantor.utils.types import AlertZone, SpcAlertType
 
 from ._vantor import (
+    AlertCondition,
     AlertDispatchType,
     Bin,
+    CustomComparisonMetric,
+    CustomDriftProfile,
+    CustomComparisonMetricAlertConfig,
+    CustomMetricDriftConfig,
+    CustomMetricEntry,
+    CustomThresholdMetric,
     DataProfile,
     DriftType,
     Every1Minute,
@@ -43,7 +50,7 @@ from ._vantor import (
     SpcFeatureAlerts,
     SpcFeatureDriftProfile,
     SpcFeatureQueue,
-    SpcServerRecord,
+    SpcServerRecord, CustomMetricBaseAlertConfig, CustomThresholdMetricAlertConfig,
 )
 from .drift.drifter import CommonCrons, Drifter
 from .monitor.monitor import MonitorQueue
@@ -103,4 +110,13 @@ __all__ = [
     "PsiFeatureDriftProfile",
     "PsiDriftProfile",
     "PsiDriftMap",
+    "CustomMetricBaseAlertConfig",
+    "CustomThresholdMetricAlertConfig",
+    "CustomComparisonMetricAlertConfig",
+    "CustomMetricDriftConfig",
+    "CustomMetricEntry",
+    "CustomThresholdMetric",
+    "CustomComparisonMetric",
+    "AlertCondition",
+    "CustomDriftProfile",
 ]
