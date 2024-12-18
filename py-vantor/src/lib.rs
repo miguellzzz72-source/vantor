@@ -8,7 +8,7 @@ use vantor::core::cron::{
 };
 use vantor::core::dispatch::types::AlertDispatchType;
 use vantor::core::drift::base::{DriftType, RecordType, ServerRecord, ServerRecords};
-use vantor::core::drift::custom::types::{AlertCondition, CustomComparisonMetric, CustomComparisonMetricAlertConfig, CustomDriftProfile, CustomMetricBaseAlertConfig, CustomMetricDriftConfig, CustomMetricEntry, CustomThresholdMetric, CustomThresholdMetricAlertConfig};
+use vantor::core::drift::custom::types::{AlertCondition, CustomMetricAlertCondition, CustomMetricDriftConfig, CustomMetricAlertConfig, CustomMetric, CustomDriftProfile};
 use vantor::core::drift::psi::feature_queue::PsiFeatureQueue;
 use vantor::core::drift::psi::types::{
     Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
@@ -79,13 +79,10 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PsiDriftProfile>()?;
     m.add_class::<PsiDriftMap>()?;
     m.add_class::<PsiDrifter>()?;
-    m.add_class::<CustomComparisonMetricAlertConfig>()?;
-    m.add_class::<CustomThresholdMetricAlertConfig>()?;
-    m.add_class::<CustomMetricBaseAlertConfig>()?;
+    m.add_class::<CustomMetricAlertCondition>()?;
+    m.add_class::<CustomMetricAlertConfig>()?;
     m.add_class::<CustomMetricDriftConfig>()?;
-    m.add_class::<CustomMetricEntry>()?;
-    m.add_class::<CustomThresholdMetric>()?;
-    m.add_class::<CustomComparisonMetric>()?;
+    m.add_class::<CustomMetric>()?;
     m.add_class::<AlertCondition>()?;
     m.add_class::<CustomDriftProfile>()?;
     m.add_class::<CustomDrifter>()?;

@@ -25,7 +25,7 @@ use vantor::core::utils::create_feature_map;
 use vantor::core::utils::CategoricalFeatureHelpers;
 use std::collections::BTreeMap;
 use std::collections::HashMap;
-use vantor::core::drift::custom::types::{CustomComparisonMetric, CustomDriftProfile, CustomMetricDriftConfig, CustomThresholdMetric};
+use vantor::core::drift::custom::types::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig};
 
 #[pyclass]
 pub struct VantorProfiler {
@@ -711,10 +711,9 @@ impl CustomDrifter {
     pub fn create_drift_profile(
         &mut self,
         config: CustomMetricDriftConfig,
-        comparison_metrics: Option<Vec<CustomComparisonMetric>>,
-        threshold_metrics: Option<Vec<CustomThresholdMetric>>,
+        comparison_metrics: Vec<CustomMetric>,
         vantor_version: Option<String>,
     ) -> PyResult<CustomDriftProfile> {
-        Ok(CustomDriftProfile::new(config, comparison_metrics, threshold_metrics, vantor_version)?)
+        Ok(CustomDriftProfile::new(config, comparison_metrics, vantor_version)?)
     }
 }
