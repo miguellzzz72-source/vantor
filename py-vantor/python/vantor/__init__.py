@@ -16,6 +16,7 @@ from ._vantor import (
     CustomMetricAlertCondition,
     CustomMetricAlertConfig,
     CustomMetricDriftConfig,
+    CustomMetricServerRecord,
     DataProfile,
     DriftType,
     Every1Minute,
@@ -49,7 +50,7 @@ from ._vantor import (
     SpcFeatureAlerts,
     SpcFeatureDriftProfile,
     SpcFeatureQueue,
-    SpcServerRecord, CustomMetricServerRecord,
+    SpcServerRecord,
 )
 from .drift.drifter import CommonCrons, Drifter
 from .monitor.monitor import MonitorQueue
@@ -115,5 +116,5 @@ __all__ = [
     "CustomDriftProfile",
     "CustomMetricAlertCondition",
     "CustomMetricAlertConfig",
-    "CustomMetricServerRecord"
+    "CustomMetricServerRecord",
 ]
