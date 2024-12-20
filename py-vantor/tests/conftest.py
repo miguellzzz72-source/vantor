@@ -16,6 +16,9 @@ from vantor import (
     HTTPConfig,
     DriftType,
     PsiDriftConfig,
+    AlertDispatchType,
+    CustomMetricAlertConfig,
+    CustomMetricDriftConfig
 )
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
@@ -360,3 +363,13 @@ def vantor_observer(kafka_config: KafkaConfig):
         )
         yield vantor_observer, mock_observer
         vantor_observer.stop()
+
+@pytest.fixture(scope="function")
+def custom_metric_drift_config() -> YieldFixture[CustomMetricDriftConfig]:
+    config = CustomMetricDriftConfig(name="test",
+                                     repository="test",
+                                     alert_config=CustomMetricAlertConfig(
+                                         dispatch_type=AlertDispatchType.Slack,
+                                         schedule="0 0 * * * *")
+                                     )
+    yield config
