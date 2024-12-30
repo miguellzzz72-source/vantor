@@ -4,12 +4,7 @@ from contextlib import asynccontextmanager
 from typing import Any, AsyncGenerator, Awaitable, Callable, Union
 
 from pydantic import BaseModel
-from vantor import (
-    MonitorQueue,
-    PsiDriftProfile,
-    VantorObserver,
-    SpcDriftProfile,
-)
+from vantor import MonitorQueue, PsiDriftProfile, VantorObserver, SpcDriftProfile
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.utils.logger import VantorLogger

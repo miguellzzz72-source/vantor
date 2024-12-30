@@ -1,11 +1,9 @@
-from vantor import Drifter
-
-import polars as pl
 import pandas as pd
-from numpy.typing import NDArray
+import polars as pl
 import pytest
-
-from vantor._vantor import SpcDriftProfile, SpcDriftConfig
+from numpy.typing import NDArray
+from vantor import Drifter
+from vantor._vantor import SpcDriftConfig, SpcDriftProfile
 
 
 def test_monitor_f64(array: NDArray, drift_config: SpcDriftConfig):

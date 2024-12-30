@@ -1,8 +1,6 @@
-from vantor import Drifter
-
-from numpy.typing import NDArray
 import pytest
-
+from numpy.typing import NDArray
+from vantor import Drifter
 from vantor._vantor import SpcDriftProfile
 
 

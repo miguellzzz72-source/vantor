@@ -5,11 +5,11 @@ from vantor.integrations.http import HTTPConfig, HTTPProducer
 from vantor.integrations.kafka import KafkaConfig, KafkaProducer
 from vantor.integrations.producer import DriftRecordProducer
 from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
-from vantor.utils.types import AlertZone, SpcAlertType
 
 from ._vantor import (
     AlertDispatchType,
     AlertThreshold,
+    AlertZone,
     Bin,
     CustomDriftProfile,
     CustomMetric,
@@ -44,6 +44,7 @@ from ._vantor import (
     SpcAlert,
     SpcAlertConfig,
     SpcAlertRule,
+    SpcAlertType,
     SpcDriftConfig,
     SpcDriftMap,
     SpcDriftProfile,
