@@ -8,7 +8,7 @@ from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
 from vantor.utils.types import AlertZone, SpcAlertType
 
 from ._vantor import (
-    AlertCondition,
+    AlertThreshold,
     AlertDispatchType,
     Bin,
     CustomDriftProfile,
@@ -112,7 +112,7 @@ __all__ = [
     "PsiDriftMap",
     "CustomMetricDriftConfig",
     "CustomMetric",
-    "AlertCondition",
+    "AlertThreshold",
     "CustomDriftProfile",
     "CustomMetricAlertCondition",
     "CustomMetricAlertConfig",
