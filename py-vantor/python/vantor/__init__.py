@@ -8,8 +8,8 @@ from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
 from vantor.utils.types import AlertZone, SpcAlertType
 
 from ._vantor import (
-    AlertThreshold,
     AlertDispatchType,
+    AlertThreshold,
     Bin,
     CustomDriftProfile,
     CustomMetric,
