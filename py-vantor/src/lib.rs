@@ -1,5 +1,5 @@
 mod py_vantor;
-use crate::py_vantor::_vantor::PsiDrifter;
+use crate::py_vantor::_vantor::{CustomDrifter, PsiDrifter};
 use py_vantor::_vantor::{VantorProfiler, SpcDrifter};
 use pyo3::prelude::*;
 use vantor::core::cron::{
@@ -8,6 +8,10 @@ use vantor::core::cron::{
 };
 use vantor::core::dispatch::types::AlertDispatchType;
 use vantor::core::drift::base::{DriftType, RecordType, ServerRecord, ServerRecords};
+use vantor::core::drift::custom::types::{
+    AlertThreshold, CustomDriftProfile, CustomMetric, CustomMetricAlertCondition,
+    CustomMetricAlertConfig, CustomMetricDriftConfig, CustomMetricServerRecord,
+};
 use vantor::core::drift::psi::feature_queue::PsiFeatureQueue;
 use vantor::core::drift::psi::types::{
     Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
@@ -78,5 +82,13 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PsiDriftProfile>()?;
     m.add_class::<PsiDriftMap>()?;
     m.add_class::<PsiDrifter>()?;
+    m.add_class::<CustomMetricAlertCondition>()?;
+    m.add_class::<CustomMetricAlertConfig>()?;
+    m.add_class::<CustomMetricDriftConfig>()?;
+    m.add_class::<CustomMetric>()?;
+    m.add_class::<AlertThreshold>()?;
+    m.add_class::<CustomDriftProfile>()?;
+    m.add_class::<CustomDrifter>()?;
+    m.add_class::<CustomMetricServerRecord>()?;
     Ok(())
 }

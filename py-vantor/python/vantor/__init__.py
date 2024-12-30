@@ -5,11 +5,18 @@ from vantor.integrations.http import HTTPConfig, HTTPProducer
 from vantor.integrations.kafka import KafkaConfig, KafkaProducer
 from vantor.integrations.producer import DriftRecordProducer
 from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
-from vantor.utils.types import AlertZone, SpcAlertType
 
 from ._vantor import (
     AlertDispatchType,
+    AlertThreshold,
+    AlertZone,
     Bin,
+    CustomDriftProfile,
+    CustomMetric,
+    CustomMetricAlertCondition,
+    CustomMetricAlertConfig,
+    CustomMetricDriftConfig,
+    CustomMetricServerRecord,
     DataProfile,
     DriftType,
     Every1Minute,
@@ -37,6 +44,7 @@ from ._vantor import (
     SpcAlert,
     SpcAlertConfig,
     SpcAlertRule,
+    SpcAlertType,
     SpcDriftConfig,
     SpcDriftMap,
     SpcDriftProfile,
@@ -103,4 +111,11 @@ __all__ = [
     "PsiFeatureDriftProfile",
     "PsiDriftProfile",
     "PsiDriftMap",
+    "CustomMetricDriftConfig",
+    "CustomMetric",
+    "AlertThreshold",
+    "CustomDriftProfile",
+    "CustomMetricAlertCondition",
+    "CustomMetricAlertConfig",
+    "CustomMetricServerRecord",
 ]

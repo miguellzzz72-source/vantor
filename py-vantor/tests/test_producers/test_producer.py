@@ -1,6 +1,6 @@
+import pytest
 from vantor import DriftRecordProducer, HTTPConfig, KafkaConfig
 from vantor.utils.types import ProducerTypes
-import pytest
 
 
 def test_http_producer(mock_httpx_producer):

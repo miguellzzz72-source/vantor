@@ -1,24 +1,28 @@
-import pytest
 import shutil
-from typing import TypeVar, Generator
+from typing import Generator, TypeVar
+from unittest.mock import patch
+
 import numpy as np
 import pandas as pd
-from numpy.typing import NDArray
-from vantor._vantor import SpcDriftConfig
-from unittest.mock import patch
-from httpx import Response
+import pytest
 from fastapi import FastAPI, Request
-from vantor.integrations.fastapi import VantorRouter, FastAPIVantorObserver
-from vantor import (
-    Drifter,
-    SpcDriftProfile,
-    KafkaConfig,
-    HTTPConfig,
-    DriftType,
-    PsiDriftConfig,
-)
 from fastapi.testclient import TestClient
+from httpx import Response
+from numpy.typing import NDArray
 from pydantic import BaseModel
+from vantor import (
+    AlertDispatchType,
+    CustomMetricAlertConfig,
+    CustomMetricDriftConfig,
+    Drifter,
+    DriftType,
+    HTTPConfig,
+    KafkaConfig,
+    PsiDriftConfig,
+    SpcDriftProfile,
+)
+from vantor._vantor import SpcDriftConfig
+from vantor.integrations.fastapi import FastAPIVantorObserver, VantorRouter
 from vantor.observability.observer import VantorObserver
 
 T = TypeVar("T")
@@ -308,7 +312,7 @@ def drift_profile():
     config = SpcDriftConfig(repository="vantor", name="model", version="0.1.0")
 
     # create drifter
-    drifter = Drifter(DriftType.SPC)
+    drifter = Drifter(DriftType.Spc)
 
     # create drift profile
     profile = drifter.create_drift_profile(data, config)
@@ -360,3 +364,13 @@ def vantor_observer(kafka_config: KafkaConfig):
         )
         yield vantor_observer, mock_observer
         vantor_observer.stop()
+
+
+@pytest.fixture(scope="function")
+def custom_metric_drift_config() -> YieldFixture[CustomMetricDriftConfig]:
+    config = CustomMetricDriftConfig(
+        name="test",
+        repository="test",
+        alert_config=CustomMetricAlertConfig(dispatch_type=AlertDispatchType.Slack, schedule="0 0 * * * *"),
+    )
+    yield config
