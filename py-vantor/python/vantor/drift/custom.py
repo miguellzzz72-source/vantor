@@ -6,7 +6,12 @@ import pandas as pd
 import polars as pl
 import pyarrow as pa  # type: ignore
 from numpy.typing import NDArray
-from vantor.drift.base import Config, CustomMetricData, DriftHelperBase, Profile
+from vantor.drift.base import (
+    Config,
+    CustomMetricData,
+    DriftHelperBase,
+    Profile,
+)
 from vantor.utils.logger import VantorLogger
 from vantor.utils.type_converter import ArrayData
 

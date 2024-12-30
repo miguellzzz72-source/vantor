@@ -10,7 +10,10 @@ from numpy.typing import NDArray
 from vantor.utils.logger import VantorLogger
 from vantor.utils.type_converter import _convert_data_to_array, _get_bits
 
-from .._vantor import DataProfile, VantorProfiler  # pylint: disable=no-name-in-module
+from .._vantor import (
+    DataProfile,
+    VantorProfiler,
+)  # pylint: disable=no-name-in-module
 
 logger = VantorLogger.get_logger()
 
