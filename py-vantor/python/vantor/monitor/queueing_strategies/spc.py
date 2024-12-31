@@ -1,16 +1,17 @@
 from typing import List, Optional, Union
 
-from vantor import (  # pylint: disable=no-name-in-module
-    Feature,
-    ServerRecords,
-    SpcDriftProfile,
-    SpcFeatureQueue,
-)
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.monitor.queueing_strategies.base import BaseQueueingStrategy
 from vantor.utils.logger import VantorLogger
+
+from ..._vantor import (  # pylint: disable=no-name-in-module
+    Feature,
+    ServerRecords,
+    SpcDriftProfile,
+    SpcFeatureQueue,
+)
 
 logger = VantorLogger.get_logger()
 
@@ -42,8 +43,11 @@ class SpcQueueingStrategy(BaseQueueingStrategy):
         """Insert data into the monitoring queue.
 
         Args:
-            data:
-                Dictionary of feature values to insert into the monitoring queue.
+            features:
+                List of features to insert into the monitoring queue.
+
+        Returns:
+            ServerRecords: The drift records published to the monitoring server.
         """
         try:
             self._feature_queue.insert(features)

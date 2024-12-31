@@ -1,17 +1,18 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional, Union
 
-from vantor import (  # pylint: disable=no-name-in-module
-    Feature,
-    PsiFeatureQueue,
-    ServerRecords,
-    SpcFeatureQueue,
-)
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.integrations.producer import DriftRecordProducer
 from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.utils.logger import VantorLogger
+
+from ..._vantor import (  # pylint: disable=no-name-in-module
+    Feature,
+    PsiFeatureQueue,
+    ServerRecords,
+    SpcFeatureQueue,
+)
 
 logger = VantorLogger.get_logger()
 
@@ -62,8 +63,8 @@ class BaseQueueingStrategy(ABC):
         """Insert data into the monitoring queue.
 
         Args:
-            data:
-                Dictionary of feature values to insert into the monitoring queue.
+            features:
+                List of features to insert into the monitoring queue.
 
         Returns:
             List of drift records if the monitoring queue has enough data to compute

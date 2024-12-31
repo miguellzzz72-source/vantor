@@ -2,18 +2,19 @@ import threading
 import time
 from typing import List, Union
 
-from vantor import (  # pylint: disable=no-name-in-module
-    Feature,
-    PsiDriftProfile,
-    PsiFeatureQueue,
-    ServerRecords,
-)
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.monitor.queueing_strategies.base import BaseQueueingStrategy
 from vantor.utils.logger import VantorLogger
 from typing_extensions import Optional
+
+from ..._vantor import (  # pylint: disable=no-name-in-module
+    Feature,
+    PsiDriftProfile,
+    PsiFeatureQueue,
+    ServerRecords,
+)
 
 logger = VantorLogger.get_logger()
 
@@ -61,15 +62,18 @@ class PsiQueueingStrategy(BaseQueueingStrategy):
             except Exception as e:  # pylint: disable=broad-except
                 logger.error("Error collecting metrics: {}", e)
 
-    def insert(self, feature: List[Feature]) -> Optional[ServerRecords]:
+    def insert(self, features: List[Feature]) -> Optional[ServerRecords]:
         """Insert data into the monitoring queue.
 
         Args:
-            data:
-                Dictionary of feature values to insert into the monitoring queue.
+            features:
+                List of features to insert into the monitoring queue.
+
+        Returns:
+            ServerRecords: The server records if the queue is full and the data is published.
         """
         try:
-            self._feature_queue.insert(feature)
+            self._feature_queue.insert(features)
             self._count += 1
             if self._count >= PSI_MAX_QUEUE_SIZE:
                 return self._publish(self._feature_queue)
