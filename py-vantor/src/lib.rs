@@ -7,7 +7,7 @@ use vantor::core::cron::{
     Every6Hours, EveryDay, EveryHour, EveryWeek,
 };
 use vantor::core::dispatch::types::AlertDispatchType;
-use vantor::core::drift::base::{DriftType, RecordType, ServerRecord, ServerRecords};
+use vantor::core::drift::base::{DriftType, RecordType, ServerRecord, ServerRecords, Feature};
 use vantor::core::drift::custom::types::{
     AlertThreshold, CustomDriftProfile, CustomMetric, CustomMetricAlertCondition,
     CustomMetricAlertConfig, CustomMetricDriftConfig, CustomMetricServerRecord,
@@ -90,5 +90,6 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<CustomDriftProfile>()?;
     m.add_class::<CustomDrifter>()?;
     m.add_class::<CustomMetricServerRecord>()?;
+    m.add_class::<Feature>()?;
     Ok(())
 }
