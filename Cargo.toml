@@ -18,7 +18,9 @@ repository = "https://github.com/vantor/vantor"
 
 [workspace.dependencies]
 vantor = { path = "crates/vantor" }
+vantor-contracts = { path = "crates/vantor_contracts" }
 vantor-server = { path = "crates/vantor_server" }
+vantor-sql = { path = "crates/vantor_sql" }
 
 anyhow = "1.*"
 axum = "0.*"
