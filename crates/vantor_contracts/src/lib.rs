@@ -1,4 +1,4 @@
-use vantor::core::drift::base::DriftType;
+use vantor_types::DriftType;
 use serde::Deserialize;
 use serde::Serialize;
 

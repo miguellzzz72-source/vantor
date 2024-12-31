@@ -10,11 +10,8 @@ use chrono::Utc;
 use cron::Schedule;
 use futures::future::join_all;
 use include_dir::{include_dir, Dir};
-use vantor::core::drift::base::DriftProfile;
-use vantor::core::drift::custom::types::CustomMetricServerRecord;
-use vantor::core::drift::psi::types::PsiServerRecord;
-use vantor::core::drift::spc::types::SpcServerRecord;
-use vantor::core::observe::observer::ObservabilityMetrics;
+use vantor_drift::DriftProfile;
+use vantor_types::{CustomMetricServerRecord, PsiServerRecord, SpcServerRecord, ObservabilityMetrics};
 use serde_json::Value;
 use sqlx::{
     postgres::{PgQueryResult, PgRow},
