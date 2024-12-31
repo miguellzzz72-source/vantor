@@ -12,24 +12,7 @@ use rayon::iter::ParallelIterator;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use tracing::{debug, error};
-#[pyclass]
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct LatencyMetrics {
-    #[pyo3(get)]
-    pub p5: f64,
 
-    #[pyo3(get)]
-    pub p25: f64,
-
-    #[pyo3(get)]
-    pub p50: f64,
-
-    #[pyo3(get)]
-    pub p95: f64,
-
-    #[pyo3(get)]
-    pub p99: f64,
-}
 
 #[derive(Clone, Debug)]
 struct RouteLatency {
@@ -253,65 +236,9 @@ impl Observer {
     }
 }
 
-#[pyclass]
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct RouteMetrics {
-    #[pyo3(get)]
-    pub route_name: String,
 
-    #[pyo3(get)]
-    pub metrics: LatencyMetrics,
 
-    #[pyo3(get)]
-    pub request_count: i64,
 
-    #[pyo3(get)]
-    pub error_count: i64,
-
-    #[pyo3(get)]
-    pub error_latency: f64,
-
-    #[pyo3(get)]
-    pub status_codes: HashMap<usize, i64>,
-}
-
-#[pyclass]
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct ObservabilityMetrics {
-    #[pyo3(get)]
-    pub repository: String,
-
-    #[pyo3(get)]
-    pub name: String,
-
-    #[pyo3(get)]
-    pub version: String,
-
-    #[pyo3(get)]
-    pub request_count: i64,
-
-    #[pyo3(get)]
-    pub error_count: i64,
-
-    #[pyo3(get)]
-    pub route_metrics: Vec<RouteMetrics>,
-
-    #[pyo3(get)]
-    pub record_type: RecordType,
-}
-
-#[pymethods]
-impl ObservabilityMetrics {
-    pub fn model_dump_json(&self) -> String {
-        // serialize records to a string
-        ProfileFuncs::__json__(self)
-    }
-
-    pub fn __str__(&self) -> String {
-        // serialize the struct to a string
-        ProfileFuncs::__str__(self)
-    }
-}
 
 #[cfg(test)]
 mod tests {
