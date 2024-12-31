@@ -1,17 +1,16 @@
-from typing import  Optional, Union, List
+from typing import List, Optional, Union
 
+from vantor import (  # pylint: disable=no-name-in-module
+    Feature,
+    ServerRecords,
+    SpcDriftProfile,
+    SpcFeatureQueue,
+)
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.monitor.queueing_strategies.base import BaseQueueingStrategy
 from vantor.utils.logger import VantorLogger
-
-from vantor import (  # pylint: disable=no-name-in-module
-    ServerRecords,
-    SpcDriftProfile,
-    SpcFeatureQueue,
-    Feature
-)
 
 logger = VantorLogger.get_logger()
 

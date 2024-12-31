@@ -1,18 +1,17 @@
 from abc import ABC, abstractmethod
-from typing import  Optional, Union, List
+from typing import List, Optional, Union
 
+from vantor import (  # pylint: disable=no-name-in-module
+    Feature,
+    PsiFeatureQueue,
+    ServerRecords,
+    SpcFeatureQueue,
+)
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.integrations.producer import DriftRecordProducer
 from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.utils.logger import VantorLogger
-
-from vantor import (  # pylint: disable=no-name-in-module
-    PsiFeatureQueue,
-    ServerRecords,
-    SpcFeatureQueue,
-    Feature
-)
 
 logger = VantorLogger.get_logger()
 

@@ -2,19 +2,18 @@ import threading
 import time
 from typing import List, Union
 
+from vantor import (  # pylint: disable=no-name-in-module
+    Feature,
+    PsiDriftProfile,
+    PsiFeatureQueue,
+    ServerRecords,
+)
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
 from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.monitor.queueing_strategies.base import BaseQueueingStrategy
 from vantor.utils.logger import VantorLogger
 from typing_extensions import Optional
-
-from vantor import (  # pylint: disable=no-name-in-module
-    PsiDriftProfile,
-    PsiFeatureQueue,
-    ServerRecords,
-    Feature
-)
 
 logger = VantorLogger.get_logger()
 
