@@ -1,7 +1,7 @@
 use crate::core::drift::base::RecordType;
 use crate::core::drift::base::{ServerRecord, ServerRecords};
-use crate::core::error::ObserverError;
-use crate::core::utils::ProfileFuncs;
+use vantor_error::ObserverError;
+use vantor_types::ProfileFuncs;
 use ndarray::Array1;
 use ndarray_stats::interpolate::Nearest;
 use ndarray_stats::Quantile1dExt;

@@ -1,5 +1,6 @@
-use crate::core::error::VantorError;
-use crate::core::utils::{FileName, ProfileFuncs};
+use vantor_error::VantorError;
+use vantor_types::ProfileFuncs;
+use crate::core::utils::FileName;
 use core::fmt::Debug;
 use pyo3::prelude::*;
 use serde::{Deserialize, Serialize};

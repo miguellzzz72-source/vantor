@@ -1,5 +1,4 @@
-use crate::core::error::ProfilerError;
-use crate::core::error::VantorError;
+use vantor_error::{ProfilerError, VantorError};
 use crate::core::profile::types::DataProfile;
 use crate::core::profile::types::{CharStats, Distinct, FeatureProfile, StringStats, WordStats};
 use crate::core::stats::compute_feature_correlations;

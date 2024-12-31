@@ -12,6 +12,10 @@ license = "MIT"
 description = "Rust Vantor logic"
 
 [dependencies]
+vantor-error = { workspace = true }
+vantor-types = { workspace = true }
+
+
 pyo3 = { workspace = true }
 serde = { workspace = true }
 itertools = { workspace = true }
