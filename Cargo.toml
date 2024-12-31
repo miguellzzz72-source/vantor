@@ -21,12 +21,14 @@ vantor = { path = "crates/vantor" }
 vantor-contracts = { path = "crates/vantor_contracts" }
 vantor-drift = { path = "crates/vantor_drift" }
 vantor-error = { path = "crates/vantor_error" }
+vantor-observability = { path = "crates/vantor_observability" }
 vantor-server = { path = "crates/vantor_server" }
 vantor-sql = { path = "crates/vantor_sql" }
 vantor-types = { path = "crates/vantor_types" }
 
 anyhow = "1.*"
 axum = "0.*"
+approx = "0.*"
 
 chrono ={ version = "0.*", features = ["serde"] }
 colored_json = "*"
@@ -42,11 +44,13 @@ metrics = "0.*"
 metrics-exporter-prometheus = "0.*"
 
 ndarray = { version = "0.*", features = ["rayon"] }
+ndarray-rand = "0.*"
 ndarray-stats = "0.*"
 noisy_float = "0.*"
 numpy = "0.*"
 num-traits = "0.*"
 pyo3 = { version = ">=0.23.3, <1.0.0", features = ["chrono", "anyhow", "extension-module"] }
+rand = "0.*"
 rayon = "1.*"
 
 serde = { version = "1.*", features = ["derive"] }
