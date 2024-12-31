@@ -1,9 +1,8 @@
-use vantor_types::{cron::EveryDay, dispatch::AlertDispatchType,  DriftType, };
+use vantor_types::{cron::EveryDay, dispatch::AlertDispatchType,  DriftType};
 use crate::spc::SpcDriftProfile;
 use vantor_error::VantorError;
 use crate::custom::types::CustomDriftProfile;
 use crate::psi::types::PsiDriftProfile;
-use pyo3::prelude::*;
 use std::str::FromStr;
 
 pub const MISSING: &str = "__missing__";
