@@ -1,5 +1,5 @@
 import shutil
-from typing import Generator, TypeVar
+from typing import Generator, List, TypeVar
 from unittest.mock import patch
 
 import numpy as np
@@ -21,7 +21,7 @@ from vantor import (
     PsiDriftConfig,
     SpcDriftProfile,
 )
-from vantor._vantor import SpcDriftConfig
+from vantor._vantor import Feature, SpcDriftConfig
 from vantor.integrations.fastapi import FastAPIVantorObserver, VantorRouter
 from vantor.observability.observer import VantorObserver
 
@@ -62,6 +62,13 @@ class PredictRequest(BaseModel):
     feature_0: float
     feature_1: float
     feature_2: float
+
+    def to_features(self) -> List[Feature]:
+        return [
+            Feature.float("feature_0", self.feature_0),
+            Feature.float("feature_1", self.feature_1),
+            Feature.float("feature_2", self.feature_2),
+        ]
 
 
 def cleanup() -> None:
@@ -314,7 +321,7 @@ def client(mock_kafka_producer, drift_profile: SpcDriftProfile) -> TestClient:
     # create a test route
     @router.get("/test", response_model=TestResponse)
     async def test_route(request: Request) -> TestResponse:
-        request.state.vantor_data = {"test": "data"}
+        request.state.vantor_data = [Feature.string("test", "test")]
         return TestResponse(message="success")
 
     app.include_router(router)
@@ -350,7 +357,7 @@ def client_insert(
 
     @vantor_router.post("/predict", response_model=TestResponse)
     async def predict(request: Request, payload: PredictRequest) -> TestResponse:
-        request.state.vantor_data = payload.model_dump()
+        request.state.vantor_data = payload.to_features()
 
         return TestResponse(message="success")
 
