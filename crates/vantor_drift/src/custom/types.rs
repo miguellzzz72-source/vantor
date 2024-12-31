@@ -1,6 +1,6 @@
-use vantor_types::{EveryDay, AlertDispatchType, DriftType, ProfileFuncs, FileName};
+use vantor_types::{EveryDay, AlertDispatchType, DriftType, ProfileFuncs, FileName,  DispatchAlertDescription, DispatchDriftConfig, DriftArgs,};
 use crate::base::{
-    DispatchAlertDescription, DispatchDriftConfig, DriftArgs, ProfileArgs,
+    ProfileArgs,
     ProfileBaseArgs, ValidateAlertConfig, MISSING,
 };
 use vantor_error::{CustomMetricError, VantorError};
