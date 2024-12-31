@@ -1,4 +1,4 @@
-from typing import List, Optional, Union
+from typing import Optional, Union
 
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
@@ -7,7 +7,7 @@ from vantor.monitor.queueing_strategies.base import BaseQueueingStrategy
 from vantor.utils.logger import VantorLogger
 
 from ..._vantor import (  # pylint: disable=no-name-in-module
-    Feature,
+    Features,
     ServerRecords,
     SpcDriftProfile,
     SpcFeatureQueue,
@@ -39,7 +39,7 @@ class SpcQueueingStrategy(BaseQueueingStrategy):
         self._feature_queue = SpcFeatureQueue(drift_profile=drift_profile)
         self._drift_profile = drift_profile
 
-    def insert(self, features: List[Feature]) -> Optional[ServerRecords]:
+    def insert(self, features: Features) -> Optional[ServerRecords]:
         """Insert data into the monitoring queue.
 
         Args:

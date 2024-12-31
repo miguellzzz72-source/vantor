@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import List, Optional, Union
+from typing import Optional, Union
 
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
@@ -8,7 +8,7 @@ from vantor.integrations.rabbitmq import RabbitMQConfig
 from vantor.utils.logger import VantorLogger
 
 from ..._vantor import (  # pylint: disable=no-name-in-module
-    Feature,
+    Features,
     PsiFeatureQueue,
     ServerRecords,
     SpcFeatureQueue,
@@ -59,7 +59,7 @@ class BaseQueueingStrategy(ABC):
         self._producer.flush()
 
     @abstractmethod
-    def insert(self, features: List[Feature]) -> Optional[ServerRecords]:
+    def insert(self, features: Features) -> Optional[ServerRecords]:
         """Insert data into the monitoring queue.
 
         Args:
