@@ -3437,6 +3437,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "vantor-error"
+version = "0.3.3"
+dependencies = [
+ "pyo3",
+ "serde",
+ "thiserror",
+]
+
+[[package]]
 name = "vantor-server"
 version = "0.3.3"
 dependencies = [
@@ -3491,6 +3500,7 @@ name = "vantor-types"
 version = "0.3.3"
 dependencies = [
  "pyo3",
+ "vantor-error",
  "serde",
  "serde_json",
 ]
