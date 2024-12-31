@@ -3399,6 +3399,7 @@ dependencies = [
  "cron",
  "futures",
  "include_dir",
+ "vantor-contracts",
  "vantor-drift",
  "vantor-error",
  "vantor-types",
