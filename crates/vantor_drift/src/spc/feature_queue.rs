@@ -1,8 +1,6 @@
 use vantor_types::{ServerRecords, Features};
-use crate::spc::{
-    monitor::SpcMonitor,
-    types::SpcDriftProfile
-};
+use crate::spc:: monitor::SpcMonitor;
+use vantor_types::spc::SpcDriftProfile;
 use vantor_error::FeatureQueueError;
 use core::result::Result::Ok;
 use ndarray::prelude::*;
@@ -131,7 +129,7 @@ impl SpcFeatureQueue {
 #[cfg(test)]
 mod tests {
 
-    use crate::spc::types::{SpcAlertConfig, SpcDriftConfig};
+    use vantor_types::spc::{SpcAlertConfig, SpcDriftConfig};
     use vantor_types::Feature;
 
     use super::*;
