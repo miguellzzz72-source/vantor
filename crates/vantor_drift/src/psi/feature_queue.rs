@@ -1,7 +1,7 @@
 use vantor_types::{Features, RecordType, ServerRecord, ServerRecords, PsiServerRecord};
 
 use crate::psi::monitor::PsiMonitor;
-use crate::psi::types::{Bin, PsiDriftProfile};
+use vantor_types::psi::{Bin, PsiDriftProfile};
 use vantor_error::FeatureQueueError;
 use core::result::Result::Ok;
 use pyo3::prelude::*;
@@ -204,7 +204,7 @@ impl PsiFeatureQueue {
 mod tests {
 
     use super::*;
-    use crate::psi::types::PsiDriftConfig;
+    use vantor_types::psi::PsiDriftConfig;
     use vantor_types::Feature;
     use crate::utils::CategoricalFeatureHelpers;
     use ndarray::{Array, Axis};
