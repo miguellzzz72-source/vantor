@@ -1,8 +1,11 @@
+#[cfg(feature = "sql")]
+pub mod drifter {
+
 use vantor_contracts::ServiceInfo;
 use vantor_error::DriftError;
 use vantor_sql::PostgresClient;
 
-use crate::{spc::SpcDrifter, custom::drift::CustomDrifter, psi::drift::PsiDrifter};
+use crate::{spc::SpcDrifter, custom::CustomDrifter, psi::PsiDrifter};
 use chrono::NaiveDateTime;
 use vantor_types::{DriftType, DriftProfile};
 use std::collections::BTreeMap;
@@ -187,4 +190,5 @@ impl DriftExecutor {
 
         Ok(())
     }
+}
 }

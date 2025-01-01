@@ -16,7 +16,7 @@ vantor-error = { workspace = true }
 vantor-types = { workspace = true }
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
-vantor-drift = { workspace = true }
+vantor-drift = { workspace = true, features = ["sql"] }
 vantor-observability = { workspace = true }
 vantor-sql = { workspace = true }
 

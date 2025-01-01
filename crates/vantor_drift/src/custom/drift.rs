@@ -1,3 +1,6 @@
+#[cfg(feature = "sql")]
+pub mod custom_drifter {
+
 use vantor_contracts::ServiceInfo;
 use vantor_sql::PostgresClient;
 use vantor_error::DriftError;
@@ -345,4 +348,5 @@ mod tests {
 
         assert_eq!(alerts.len(), 2);
     }
+}
 }

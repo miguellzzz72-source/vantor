@@ -1,3 +1,5 @@
+#[cfg(feature = "sql")]
+pub mod spc_drifter {
 use vantor_contracts::ServiceInfo;
 use vantor_error::DriftError;
 use vantor_sql::{PostgresClient, sql::schema::QueryResult};
@@ -258,4 +260,5 @@ impl SpcDrifter {
             None => Ok(None),
         }
     }
+}
 }

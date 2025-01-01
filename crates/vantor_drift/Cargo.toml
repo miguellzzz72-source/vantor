@@ -15,7 +15,7 @@ description = "Drift logic for Vantor"
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-error = { workspace = true }
-vantor-sql = { workspace = true }
+vantor-sql = { workspace = true, optional = true }
 vantor-types = { workspace = true }
 
 cron = { workspace = true }
@@ -39,6 +39,9 @@ approx = { workspace = true }
 ndarray-rand = { workspace = true }
 rand = { workspace = true }
 
+[features]
+default = []
+sql = ["vantor-sql"]
 
 [profile.release]
 lto = "fat"
