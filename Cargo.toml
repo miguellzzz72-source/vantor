@@ -17,6 +17,7 @@ repository = "https://github.com/vantor/vantor"
 
 
 [workspace.dependencies]
+vantor-alerts = { path = "crates/vantor_alerts" }
 vantor-contracts = { path = "crates/vantor_contracts" }
 vantor-dispatch = { path = "crates/vantor_dispatch" }
 vantor-drift = { path = "crates/vantor_drift" }
