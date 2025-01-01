@@ -366,7 +366,7 @@
     mod tests {
         use super::*;
         use vantor_types::AlertDispatchType;
-        use vantor_drift::spc::{
+        use vantor_types::spc::{
             AlertZone, SpcAlert, SpcAlertConfig, SpcAlertType, SpcDriftConfig, SpcFeatureAlert,
             SpcFeatureAlerts,
         };
