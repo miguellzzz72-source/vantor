@@ -1,5 +1,5 @@
 #[cfg(feature = "sql")]
-pub mod drifter {
+pub mod drift_executor {
 
     use vantor_contracts::ServiceInfo;
     use vantor_error::DriftError;
