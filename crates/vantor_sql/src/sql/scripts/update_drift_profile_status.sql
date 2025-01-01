@@ -1,4 +1,4 @@
-UPDATE vantor.drift_profile
+UPDATE drift_profile
 SET active = $1
 WHERE name = $2
   and repository = $3
