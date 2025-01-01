@@ -1,5 +1,5 @@
 
-use crate::sql::postgres::PostgresClient;
+use vantor_sql::PostgresClient;
 
 pub struct AppState {
     pub db: PostgresClient,
