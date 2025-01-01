@@ -1,10 +1,10 @@
-use vantor_error::{ProfilerError, VantorError};
 use crate::profile::types::DataProfile;
 use crate::profile::types::{CharStats, Distinct, FeatureProfile, StringStats, WordStats};
 use crate::stats::compute_feature_correlations;
-use vantor_types::create_feature_map;
 use ndarray::Array2;
 use rayon::prelude::*;
+use vantor_error::{ProfilerError, VantorError};
+use vantor_types::create_feature_map;
 use std::collections::BTreeMap;
 use std::collections::HashMap;
 pub struct StringProfiler {}

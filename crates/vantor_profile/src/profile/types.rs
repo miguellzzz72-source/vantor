@@ -1,7 +1,7 @@
-use vantor_error::VantorError;
-use vantor_types::{ProfileFuncs, FileName};
 use core::fmt::Debug;
 use pyo3::prelude::*;
+use vantor_error::VantorError;
+use vantor_types::{FileName, ProfileFuncs};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::collections::HashMap;

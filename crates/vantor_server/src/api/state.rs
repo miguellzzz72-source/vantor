@@ -1,4 +1,3 @@
-
 use vantor_sql::PostgresClient;
 
 pub struct AppState {

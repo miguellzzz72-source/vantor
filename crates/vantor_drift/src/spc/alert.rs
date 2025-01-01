@@ -1,11 +1,9 @@
-use vantor_types::spc::{
-    AlertZone, SpcAlert, SpcAlertRule, SpcAlertType, SpcFeatureAlerts,
-};
-use vantor_error::AlertError;
 use ndarray::s;
 use ndarray::{ArrayView1, ArrayView2, Axis};
 use rayon::iter::IntoParallelIterator;
 use rayon::iter::ParallelIterator;
+use vantor_error::AlertError;
+use vantor_types::spc::{AlertZone, SpcAlert, SpcAlertRule, SpcAlertType, SpcFeatureAlerts};
 use std::collections::HashSet;
 
 // Struct for holding stateful Alert information
