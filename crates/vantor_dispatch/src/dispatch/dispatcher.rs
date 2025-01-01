@@ -1,4 +1,3 @@
-
 use vantor_error::DispatchError;
 use vantor_types::{AlertDispatchType, DispatchAlertDescription, DispatchDriftConfig, DriftArgs};
 use serde_json::{json, Value};
