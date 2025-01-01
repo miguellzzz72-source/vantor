@@ -1,4 +1,4 @@
-use vantor_types::{
+use vantor_types::spc::{
     AlertZone, SpcAlert, SpcAlertRule, SpcAlertType, SpcFeatureAlerts,
 };
 use vantor_error::AlertError;

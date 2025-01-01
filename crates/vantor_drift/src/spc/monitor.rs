@@ -1,6 +1,6 @@
-use vantor_types::{RecordType, ServerRecord, ServerRecords, SpcServerRecord};
+use vantor_types::{RecordType, ServerRecord, ServerRecords, SpcServerRecord, SpcDriftConfig, SpcFeatureDriftProfile, SpcDriftProfile};
 use crate::spc::types::{
-    SpcDriftConfig, SpcDriftMap, SpcDriftProfile, SpcFeatureDrift, SpcFeatureDriftProfile,
+   SpcDriftMap,  SpcFeatureDrift, 
 };
 use vantor_error::MonitorError;
 use crate::utils::CategoricalFeatureHelpers;

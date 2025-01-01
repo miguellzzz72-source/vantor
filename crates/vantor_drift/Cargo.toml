@@ -12,6 +12,7 @@ license = "MIT"
 description = "Drift logic for Vantor"
 
 [dependencies]
+vantor-contracts = { workspace = true }
 vantor-error = { workspace = true }
 vantor-types = { workspace = true }
 

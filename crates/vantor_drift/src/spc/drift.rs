@@ -3,7 +3,7 @@ use vantor_sql::{PostgresClient, sql::schema::QueryResult};
 use vantor_error::AlertError;
 use chrono::NaiveDateTime;
 use ndarray::ArrayView2;
-use vantor::core::dispatch::dispatcher::dispatcher_logic::AlertDispatcher;
+use vantor_dispatch::AlertDispatcher;
 use vantor::core::drift::spc::alert::generate_alerts;
 use vantor::core::drift::spc::monitor::SpcMonitor;
 use vantor::core::drift::spc::types::SpcDriftProfile;

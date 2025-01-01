@@ -1,7 +1,7 @@
 
 
 use vantor_contracts::ServiceInfo;
-use vantor_error::{AlertError};
+use vantor_error::AlertError;
 use vantor_sql::PostgresClient;
 
 use crate::alerts::{spc::drift::SpcDrifter, custom::drift::CustomDrifter, psi::drift::PsiDrifter, types::Drifter};
