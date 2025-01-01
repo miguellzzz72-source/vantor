@@ -13,6 +13,8 @@ description = "Alert logic to be used in with Vantor Server"
 
 [dependencies]
 chrono = { workspace = true }
+ndarray = { workspace = true }
+rayon = { workspace = true }
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-error = { workspace = true }

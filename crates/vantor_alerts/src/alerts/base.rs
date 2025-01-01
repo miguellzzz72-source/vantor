@@ -6,8 +6,7 @@ use vantor_sql::PostgresClient;
 
 use crate::alerts::{spc::drift::SpcDrifter, custom::drift::CustomDrifter, psi::drift::PsiDrifter, types::Drifter};
 use chrono::NaiveDateTime;
-use vantor_drift::base::DriftProfile;
-use vantor_types::DriftType;
+use vantor_types::{DriftType, DriftProfile};
 use std::collections::BTreeMap;
 use std::result::Result;
 use std::result::Result::Ok;

@@ -1,4 +1,4 @@
-use vantor_types::{RecordType, ServerRecord, ServerRecords, SpcServerRecord, SpcDriftConfig, SpcFeatureDriftProfile, SpcDriftProfile};
+use vantor_types::{RecordType, ServerRecord, ServerRecords, SpcServerRecord, spc::{SpcDriftConfig, SpcFeatureDriftProfile, SpcDriftProfile}};
 use crate::spc::types::{
    SpcDriftMap,  SpcFeatureDrift, 
 };
@@ -494,8 +494,9 @@ mod tests {
 
     // use crate::core::drift::base::DriftProfile;
     use vantor_types::DriftType;
-    use crate::base::{ProfileBaseArgs, DriftProfile};
-    use crate::spc::types::SpcAlertConfig;
+    vantor_types::util::ProfileBaseArgs;
+    use vantor_types::drift::{DriftProfile};
+    use vantor_types::spc::SpcAlertConfig;
 
     use super::*;
     use approx::relative_eq;

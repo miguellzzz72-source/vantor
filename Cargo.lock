@@ -3265,6 +3265,8 @@ name = "vantor-alerts"
 version = "0.3.3"
 dependencies = [
  "chrono",
+ "ndarray",
+ "rayon",
  "vantor-contracts",
  "vantor-dispatch",
  "vantor-error",
@@ -3320,10 +3322,13 @@ dependencies = [
  "rand",
  "rayon",
  "vantor-contracts",
+ "vantor-dispatch",
  "vantor-error",
+ "vantor-sql",
  "vantor-types",
  "serde",
  "serde_json",
+ "tokio",
  "tracing",
 ]
 

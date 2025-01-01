@@ -13,7 +13,9 @@ description = "Drift logic for Vantor"
 
 [dependencies]
 vantor-contracts = { workspace = true }
+vantor-dispatch = { workspace = true }
 vantor-error = { workspace = true }
+vantor-sql = { workspace = true }
 vantor-types = { workspace = true }
 
 cron = { workspace = true }
@@ -29,6 +31,7 @@ indicatif = { workspace = true }
 ndarray = { workspace = true }
 numpy = { workspace = true }
 ndarray-stats = { workspace = true }
+tokio = { workspace = true }
 tracing = { workspace = true }
 
 [dev-dependencies]
