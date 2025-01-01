@@ -7,25 +7,9 @@ use numpy::PyReadonlyArray2;
 use numpy::ToPyArray;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use vantor::core::drift::base::ServerRecords;
-use vantor::core::drift::psi::monitor::PsiMonitor;
-use vantor::core::drift::psi::types::{PsiDriftConfig, PsiDriftMap, PsiDriftProfile};
-use vantor::core::drift::spc::alert::generate_alerts;
-use vantor::core::drift::spc::monitor::SpcMonitor;
-use vantor::core::drift::spc::types::{
-    SpcAlertRule, SpcDriftConfig, SpcDriftMap, SpcDriftProfile, SpcFeatureAlerts,
-};
-use vantor::core::error::ProfilerError;
-use vantor::core::error::VantorError;
-use vantor::core::profile::num_profiler::NumProfiler;
-use vantor::core::profile::string_profiler::StringProfiler;
-use vantor::core::profile::types::{DataProfile, FeatureProfile};
-use vantor::core::stats::compute_feature_correlations;
-use vantor::core::utils::create_feature_map;
-use vantor::core::utils::CategoricalFeatureHelpers;
+use vantor_client::*;
 use std::collections::BTreeMap;
 use std::collections::HashMap;
-use vantor::core::drift::custom::types::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig};
 
 #[pyclass]
 pub struct VantorProfiler {

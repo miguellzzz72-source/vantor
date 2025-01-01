@@ -1,0 +1,27 @@
+[package]
+name = "vantor-client"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+
+authors = [
+  "João <miguellzzz72-source@users.noreply.github.com>"
+]
+
+license = "MIT"
+description = "Client and server contract for vantor"
+
+[dependencies]
+vantor-dispatch = { workspace = true }
+vantor-drift = { workspace = true }
+vantor-error = { workspace = true }
+vantor-observability = { workspace = true }
+vantor-profile = { workspace = true }
+vantor-types = { workspace = true }
+
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+
