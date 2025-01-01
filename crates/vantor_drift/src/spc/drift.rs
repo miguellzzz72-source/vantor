@@ -1,17 +1,16 @@
 use vantor_contracts::ServiceInfo;
+use vantor_error::DriftError;
 use vantor_sql::{PostgresClient, sql::schema::QueryResult};
 use vantor_error::AlertError;
 use chrono::NaiveDateTime;
 use ndarray::ArrayView2;
 use vantor_dispatch::AlertDispatcher;
-use vantor::core::drift::spc::alert::generate_alerts;
-use vantor::core::drift::spc::monitor::SpcMonitor;
-use vantor::core::drift::spc::types::SpcDriftProfile;
+use vantor_alerts::spc::alert::generate_alerts;
+use crate::spc::monitor::SpcMonitor;
+use vantor_types::spc::{SpcDriftProfile, TaskAlerts};
 use std::collections::BTreeMap;
 use tracing::error;
 use tracing::info;
-
-use crate::alerts::types::TaskAlerts;
 use ndarray::Array2;
 
 // Defines the SpcDrifter struct
@@ -49,7 +48,7 @@ impl SpcDrifter {
         db_client: &PostgresClient,
         limit_timestamp: &str,
         features_to_monitor: &[String],
-    ) -> Result<QueryResult> {
+    ) -> Result<QueryResult, DriftError> {
         let records = db_client
             .get_drift_records(&self.service_info, limit_timestamp, features_to_monitor)
             .await?;

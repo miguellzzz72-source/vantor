@@ -494,8 +494,8 @@ mod tests {
 
     // use crate::core::drift::base::DriftProfile;
     use vantor_types::DriftType;
-    vantor_types::util::ProfileBaseArgs;
-    use vantor_types::drift::{DriftProfile};
+    use vantor_types::util::ProfileBaseArgs;
+    use vantor_types::drift::DriftProfile;
     use vantor_types::spc::SpcAlertConfig;
 
     use super::*;

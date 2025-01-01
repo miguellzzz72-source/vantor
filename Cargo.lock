@@ -3321,6 +3321,7 @@ dependencies = [
  "pyo3",
  "rand",
  "rayon",
+ "vantor-alerts",
  "vantor-contracts",
  "vantor-dispatch",
  "vantor-error",
