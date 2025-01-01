@@ -11,7 +11,7 @@ use vantor_error::SqlError;
 use chrono::Utc;
 use cron::Schedule;
 use futures::future::join_all;
-use vantor_drift::DriftProfile;
+use vantor_types::DriftProfile;
 use vantor_types::{CustomMetricServerRecord, PsiServerRecord, SpcServerRecord, ObservabilityMetrics};
 use serde_json::Value;
 use sqlx::{
