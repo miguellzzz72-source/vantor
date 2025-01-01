@@ -1,8 +1,8 @@
 #[cfg(feature = "rabbitmq")]
 pub mod rabbitmq_consumer {
 
-    use crate::consumer::base::MessageHandler;
-    use vantor::core::drift::base::ServerRecords;
+    use vantor_sql::MessageHandler;
+    use vantor_types::ServerRecords;
 
     use futures::StreamExt;
 

@@ -1,6 +1,6 @@
 
 use crate::api::state::AppState;
-use crate::api::routes::drift::DriftRequest;
+use vantor_contracts::DriftRequest;
 use anyhow::{Context, Result};
 use axum::{
     extract::{Query, State},
