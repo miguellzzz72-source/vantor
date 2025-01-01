@@ -1,4 +1,4 @@
-use crate::psi::types::{
+use vantor_types::psi::{
     Bin, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
 };
 use vantor_error::MonitorError;
