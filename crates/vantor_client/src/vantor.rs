@@ -7,12 +7,24 @@ use numpy::PyReadonlyArray2;
 use numpy::ToPyArray;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use vantor_drift::{
+    psi::PsiMonitor,
+    spc::{generate_alerts, SpcDriftMap, SpcMonitor},
+    CategoricalFeatureHelpers,
+};
+use vantor_error::{ProfilerError, VantorError};
+use vantor_profile::{
+    compute_feature_correlations, DataProfile, FeatureProfile, NumProfiler, StringProfiler,
+};
+use vantor_types::{
+    create_feature_map,
+    custom::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig},
+    psi::{PsiDriftConfig, PsiDriftMap, PsiDriftProfile},
+    spc::{SpcAlertRule, SpcDriftConfig, SpcDriftProfile, SpcFeatureAlerts},
+    ServerRecords,
+};
 use std::collections::BTreeMap;
 use std::collections::HashMap;
-use vantor_profile::{NumProfiler, StringProfiler, DataProfile, compute_feature_correlations, FeatureProfile};
-use vantor_types::{ServerRecords, spc::{SpcDriftConfig, SpcAlertRule, SpcFeatureAlerts, SpcDriftProfile}, psi::{PsiDriftConfig, PsiDriftProfile, PsiDriftMap}, custom::{CustomMetricDriftConfig, CustomMetric, CustomDriftProfile}, create_feature_map};
-use vantor_drift::{CategoricalFeatureHelpers, spc::{SpcMonitor, SpcDriftMap, generate_alerts}, psi::PsiMonitor};
-use vantor_error::{ProfilerError, VantorError};
 
 #[pyclass]
 pub struct VantorProfiler {
