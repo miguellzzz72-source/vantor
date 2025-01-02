@@ -25,6 +25,7 @@ vantor-error = { path = "crates/vantor_error" }
 vantor-observability = { path = "crates/vantor_observability" }
 vantor-profile = { path = "crates/vantor_profile" }
 vantor-server = { path = "crates/vantor_server" }
+vantor-settings = { path = "crates/vantor_settings" }
 vantor-sql = { path = "crates/vantor_sql" }
 vantor-types = { path = "crates/vantor_types" }
 

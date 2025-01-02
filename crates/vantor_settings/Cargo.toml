@@ -1,0 +1,23 @@
+[package]
+name = "vantor-settings"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+
+authors = [
+  "João <miguellzzz72-source@users.noreply.github.com>"
+]
+
+license = "MIT"
+description = "Client and server contract for vantor"
+
+[dependencies]
+vantor-error = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
+

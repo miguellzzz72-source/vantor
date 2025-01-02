@@ -125,10 +125,10 @@ impl Default for RabbitMQSettings {
 #[derive(Debug, Clone, Serialize)]
 pub struct VantorServerConfig {
     pub server_port: u16,
-    pub polling: PollingSettings,
-    pub database: DatabaseSettings,
-    pub kafka: Option<KafkaSettings>,
-    pub rabbitmq: Option<RabbitMQSettings>,
+    pub polling_settings: PollingSettings,
+    pub database_settings: DatabaseSettings,
+    pub kafka_settings: Option<KafkaSettings>,
+    pub rabbitmq_settings: Option<RabbitMQSettings>,
 }
 
 impl Default for VantorServerConfig {
@@ -155,10 +155,20 @@ impl Default for VantorServerConfig {
 
         Self {
             server_port,
-            polling,
-            database,
-            kafka,
-            rabbitmq,
+            polling_settings: polling,
+            database_settings: database,
+            kafka_settings: kafka,
+            rabbitmq_settings: rabbitmq,
         }
+    }
+}
+
+impl VantorServerConfig {
+    pub fn kafka_enabled(&self) -> bool {
+        self.kafka_settings.is_some()
+    }
+
+    pub fn rabbitmq_enabled(&self) -> bool {
+        self.rabbitmq_settings.is_some()
     }
 }

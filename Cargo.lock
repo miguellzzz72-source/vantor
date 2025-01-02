@@ -3399,6 +3399,7 @@ dependencies = [
  "vantor-drift",
  "vantor-error",
  "vantor-observability",
+ "vantor-settings",
  "vantor-sql",
  "vantor-types",
  "serde",
@@ -3413,6 +3414,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "vantor-settings"
+version = "0.3.3"
+dependencies = [
+ "vantor-error",
+ "serde",
+]
+
+[[package]]
 name = "vantor-sql"
 version = "0.3.3"
 dependencies = [
@@ -3424,6 +3433,7 @@ dependencies = [
  "rand",
  "vantor-contracts",
  "vantor-error",
+ "vantor-settings",
  "vantor-types",
  "serde",
  "serde_json",
