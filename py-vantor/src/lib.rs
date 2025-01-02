@@ -1,6 +1,4 @@
-mod py_vantor;
-use crate::py_vantor::_vantor::{CustomDrifter, PsiDrifter};
-use py_vantor::_vantor::{VantorProfiler, SpcDrifter};
+
 use pyo3::prelude::*;
 use vantor_client::*;
 
