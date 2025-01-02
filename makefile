@@ -28,6 +28,11 @@ test.dispatch:
 test.drift:
 	cargo test -p vantor-drift --all-features -- --nocapture --test-threads=1
 
+.PHONY: test.drift.executor
+test.drift.executor:
+	cargo test -p vantor-drift test_drift_executor --all-features -- --nocapture --test-threads=1
+
+
 .PHONY: test.profile
 test.profile:
 	cargo test -p vantor-profile -- --nocapture --test-threads=1
