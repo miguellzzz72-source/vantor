@@ -20,7 +20,10 @@ test.sql:
 test.types:
 	cargo test -p vantor-types -- --nocapture --test-threads=1
 
-
 .PHONY: test.dispatch
 test.dispatch:
 	cargo test -p vantor-dispatch -- --nocapture --test-threads=1
+
+.PHONY: test.drift
+test.drift:
+	cargo test -p vantor-drift --all-features -- --nocapture --test-threads=1
