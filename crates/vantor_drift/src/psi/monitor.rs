@@ -6,8 +6,7 @@ use num_traits::{Float, FromPrimitive};
 use rayon::prelude::*;
 use vantor_error::MonitorError;
 use vantor_types::psi::{
-    Bin, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
-};
+    Bin, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile};
 use std::collections::HashMap;
 
 #[derive(Default)]
