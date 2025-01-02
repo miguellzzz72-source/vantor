@@ -3277,6 +3277,7 @@ dependencies = [
 name = "vantor-contracts"
 version = "0.3.3"
 dependencies = [
+ "chrono",
  "vantor-types",
  "serde",
  "serde_json",
