@@ -13,6 +13,7 @@ description = "Rust Vantor server logic"
 
 [dependencies]
 vantor-error = { workspace = true }
+vantor-events = { workspace = true}
 vantor-types = { workspace = true }
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
@@ -35,12 +36,6 @@ tower-http = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true}
 
-# Kafka dependencies
-rdkafka = { workspace = true, optional = true}
-
-# RabbitMQ dependencies
-lapin = { workspace = true, optional = true }
-
 [dev-dependencies]
 approx = "0.*"
 chrono = { workspace = true }
@@ -55,8 +50,8 @@ tower = { version = "0.*", features = ["util"] }
 
 [features]
 default = []
-kafka = ["rdkafka"]
-rabbitmq = ["lapin"]
+kafka = ["vantor-events/kafka"]
+rabbitmq = ["vantor-events/rabbitmq"]
 
 [profile.release]
 lto = "fat"
