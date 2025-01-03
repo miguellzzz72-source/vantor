@@ -4,71 +4,20 @@ use crate::utils::setup_logging;
 use rdkafka::config::RDKafkaLogLevel;
 use vantor_contracts::ServiceInfo;
 use vantor_events::kafka::startup_kafka;
-use vantor_settings::VantorServerConfig;
-use vantor_sql::PostgresClient;
 use vantor_types::{RecordType, ServerRecord, ServerRecords, SpcServerRecord};
-use sqlx::{Pool, Postgres};
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant};
+use utils::TestHelper;
 
 #[cfg(feature = "kafka")]
 use rdkafka::producer::{FutureProducer, FutureRecord};
 
-fn now() -> i64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap()
-        .as_millis()
-        .try_into()
-        .unwrap()
+trait KafkaSetup {
+    async fn start_background_producer(&self);
+
+    async fn start_background_consumer(&self);
 }
 
-pub async fn cleanup(pool: &Pool<Postgres>) -> Result<(), sqlx::Error> {
-    sqlx::raw_sql(
-        r#"
-        DELETE 
-        FROM drift;
-
-        DELETE 
-        FROM observability_metrics;
-
-        DELETE
-        FROM custom_metrics;
-
-        DELETE
-        FROM drift_alerts;
-
-        DELETE
-        FROM drift_profile;
-
-        DELETE
-        FROM observed_bin_count;
-        "#,
-    )
-    .fetch_all(pool)
-    .await
-    .unwrap();
-
-    Ok(())
-}
-
-pub struct TestHelper {
-    config: VantorServerConfig,
-    db_client: PostgresClient,
-}
-
-impl TestHelper {
-    pub async fn new() -> Self {
-        std::env::set_var("KAFKA_BROKERS", "localhost:9092");
-
-        let config = VantorServerConfig::default();
-
-        let db_client = PostgresClient::new(None, None).await.unwrap();
-
-        cleanup(&db_client.pool).await.unwrap();
-
-        Self { config, db_client }
-    }
-
+impl KafkaSetup for TestHelper {
     async fn start_background_producer(&self) {
         let kafka_brokers =
             std::env::var("KAFKA_BROKERS").unwrap_or_else(|_| "localhost:9092".to_owned());
@@ -109,8 +58,7 @@ impl TestHelper {
                     .send_result(
                         FutureRecord::to(&topic_name)
                             .key("key")
-                            .payload(&record_string)
-                            .timestamp(now()),
+                            .payload(&record_string),
                     )
                     .unwrap()
                     .await

@@ -1,4 +1,7 @@
 use vantor_error::LoggingError;
+use vantor_settings::VantorServerConfig;
+use vantor_sql::PostgresClient;
+use sqlx::{Pool, Postgres};
 use std::io;
 use tracing_subscriber;
 use tracing_subscriber::fmt::time::UtcTime;
@@ -26,6 +29,65 @@ pub async fn setup_logging() -> Result<(), LoggingError> {
         .map_err(|e| LoggingError::Error(e.to_string()))?;
 
     Ok(())
+}
+
+pub async fn cleanup(pool: &Pool<Postgres>) -> Result<(), sqlx::Error> {
+    sqlx::raw_sql(
+        r#"
+        DELETE 
+        FROM drift;
+
+        DELETE 
+        FROM observability_metrics;
+
+        DELETE
+        FROM custom_metrics;
+
+        DELETE
+        FROM drift_alerts;
+
+        DELETE
+        FROM drift_profile;
+
+        DELETE
+        FROM observed_bin_count;
+        "#,
+    )
+    .fetch_all(pool)
+    .await
+    .unwrap();
+
+    Ok(())
+}
+
+pub struct TestHelper {
+    pub config: VantorServerConfig,
+    pub db_client: PostgresClient,
+}
+
+impl TestHelper {
+    pub async fn new() -> Self {
+        std::env::set_var("KAFKA_BROKERS", "localhost:9092");
+        std::env::set_var("RABBITMQ_ADDR", "amqp://guest:guest@127.0.0.1:5672/%2f");
+
+        let config = VantorServerConfig::default();
+
+        let db_client = PostgresClient::new(None, None).await.unwrap();
+
+        cleanup(&db_client.pool).await.unwrap();
+
+        Self { config, db_client }
+    }
+}
+
+pub trait Config {
+    fn get_config(&self) -> VantorServerConfig;
+}
+
+impl Config for TestHelper {
+    fn get_config(&self) -> VantorServerConfig {
+        self.config.clone()
+    }
 }
 
 #[allow(dead_code)]
