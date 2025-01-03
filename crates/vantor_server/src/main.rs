@@ -13,10 +13,10 @@ use std::sync::Arc;
 use tracing::{error, info};
 
 #[cfg(feature = "kafka")]
-use vantor_events::kafka::startup_kafka;
+use vantor_events::consumer::kafka::startup_kafka;
 
 #[cfg(feature = "rabbitmq")]
-use vantor_events::rabbitmq::startup_rabbitmq;
+use vantor_events::consumer::rabbitmq::startup_rabbitmq;
 
 /// Start the metrics server for prometheus
 async fn start_metrics_server() -> Result<(), anyhow::Error> {
