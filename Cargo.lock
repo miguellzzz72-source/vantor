@@ -3345,6 +3345,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "vantor-events"
+version = "0.3.3"
+dependencies = [
+ "chrono",
+ "futures",
+ "lapin",
+ "rdkafka",
+ "vantor-contracts",
+ "vantor-error",
+ "vantor-settings",
+ "vantor-sql",
+ "vantor-types",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "vantor-observability"
 version = "0.3.3"
 dependencies = [

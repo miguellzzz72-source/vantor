@@ -213,7 +213,7 @@ pub mod drift_executor {
         use super::*;
         use vantor_contracts::DriftAlertRequest;
         use vantor_sql::PostgresClient;
-    
+
         use sqlx::{postgres::Postgres, Pool};
 
         pub async fn cleanup(pool: &Pool<Postgres>) {

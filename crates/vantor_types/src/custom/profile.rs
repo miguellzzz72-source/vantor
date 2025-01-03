@@ -144,7 +144,6 @@ pub struct CustomDriftProfile {
 
     #[pyo3(get)]
     pub vantor_version: String,
-
 }
 
 #[pymethods]
