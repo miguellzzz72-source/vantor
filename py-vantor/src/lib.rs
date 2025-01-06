@@ -1,33 +1,5 @@
-mod py_vantor;
-use crate::py_vantor::_vantor::{CustomDrifter, PsiDrifter};
-use py_vantor::_vantor::{VantorProfiler, SpcDrifter};
 use pyo3::prelude::*;
-use vantor::core::cron::{
-    CommonCron, Every12Hours, Every15Minutes, Every1Minute, Every30Minutes, Every5Minutes,
-    Every6Hours, EveryDay, EveryHour, EveryWeek,
-};
-use vantor::core::dispatch::types::AlertDispatchType;
-use vantor::core::drift::base::{DriftType, RecordType, ServerRecord, ServerRecords, Feature, Features};
-use vantor::core::drift::custom::types::{
-    AlertThreshold, CustomDriftProfile, CustomMetric, CustomMetricAlertCondition,
-    CustomMetricAlertConfig, CustomMetricDriftConfig, CustomMetricServerRecord,
-};
-use vantor::core::drift::psi::feature_queue::PsiFeatureQueue;
-use vantor::core::drift::psi::types::{
-    Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
-    PsiServerRecord,
-};
-use vantor::core::drift::spc::feature_queue::SpcFeatureQueue;
-use vantor::core::drift::spc::types::{
-    AlertZone, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig, SpcDriftMap,
-    SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDrift, SpcFeatureDriftProfile,
-    SpcServerRecord,
-};
-use vantor::core::observe::observer::{
-    LatencyMetrics, ObservabilityMetrics, Observer, RouteMetrics,
-};
-use vantor::core::profile::types::{DataProfile, Distinct, FeatureProfile, Histogram};
-use vantor::core::utils::FeatureMap;
+use vantor_client::*;
 
 #[pymodule]
 fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {

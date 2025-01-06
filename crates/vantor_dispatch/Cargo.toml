@@ -1,0 +1,32 @@
+[package]
+name = "vantor-dispatch"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+
+authors = [
+  "João <miguellzzz72-source@users.noreply.github.com>"
+]
+
+license = "MIT"
+description = "Rust Vantor logic"
+
+[dependencies]
+futures  = { workspace = true }
+vantor-error = { workspace = true }
+vantor-types = { workspace = true }
+pyo3 = { workspace = true }
+reqwest  = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+vantor-drift = { workspace = true }
+mockito = { workspace = true }
+tokio = { workspace = true }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true

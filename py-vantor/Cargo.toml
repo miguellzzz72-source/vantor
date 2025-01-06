@@ -8,14 +8,14 @@ edition = "2021"
 name = "vantor"
 crate-type = ["cdylib", "rlib"]
 
-
 [dependencies]
-vantor = { workspace = true }
+
 pyo3 = { workspace = true }
 numpy = { workspace = true }
 num-traits = { workspace = true }
 ndarray-stats = { workspace = true }
-tracing-subscriber = {version = "0.3.18"}
+vantor-client = { workspace = true }
+tracing-subscriber = { workspace = true }
 time = "0.*"
 tracing = { workspace = true }
 
