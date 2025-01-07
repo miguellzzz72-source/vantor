@@ -3276,6 +3276,7 @@ dependencies = [
  "vantor-observability",
  "vantor-profile",
  "vantor-types",
+ "tracing",
 ]
 
 [[package]]

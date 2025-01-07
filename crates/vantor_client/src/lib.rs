@@ -1,4 +1,5 @@
 pub mod vantor;
+pub mod profiler;
 pub use vantor::*;
 pub use vantor_types::{
     create_feature_map,

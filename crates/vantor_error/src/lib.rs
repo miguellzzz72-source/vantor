@@ -182,6 +182,18 @@ pub enum VantorError {
 
 // impl From for PyErr
 
+impl From<std::io::Error> for VantorError {
+    fn from(err: std::io::Error) -> VantorError {
+        VantorError::Error(err.to_string())
+    }
+}
+
+impl From<PyErr> for VantorError {
+    fn from(err: PyErr) -> VantorError {
+        VantorError::Error(err.to_string())
+    }
+}
+
 impl From<VantorError> for PyErr {
     fn from(err: VantorError) -> PyErr {
         PyErr::new::<pyo3::exceptions::PyRuntimeError, _>(err.to_string())
