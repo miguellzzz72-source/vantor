@@ -3,7 +3,6 @@ use numpy::{PyArray2, PyArrayMethods};
 use pyo3::prelude::*;
 use vantor_error::VantorError;
 
-
 fn check_for_non_numeric(
     data: &Bound<'_, PyAny>,
 ) -> Result<(Vec<String>, Vec<String>), VantorError> {
@@ -24,7 +23,9 @@ fn check_for_non_numeric(
     Ok((numeric_columns, non_numeric_columns))
 }
 
-pub fn prepare_pandas_data<'py>(data: &Bound<'py, PyAny>) -> Result<ConvertedArray<'py>, VantorError> {
+pub fn prepare_pandas_data<'py>(
+    data: &Bound<'py, PyAny>,
+) -> Result<ConvertedArray<'py>, VantorError> {
     let (numeric_columns, non_numeric_columns) = check_for_non_numeric(data)?;
 
     let numeric_array = if !&numeric_columns.is_empty() {
