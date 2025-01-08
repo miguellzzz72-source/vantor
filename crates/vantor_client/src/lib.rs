@@ -1,6 +1,9 @@
+pub mod drifter;
 pub mod profiler;
-pub mod vantor;
-pub use vantor::*;
+
+pub use drifter::vantor::{CustomDrifter, PsiDrifter, SpcDrifter};
+pub use profiler::vantor::DataProfiler;
+
 pub use vantor_types::{
     create_feature_map,
     cron::*,
@@ -20,13 +23,12 @@ pub use vantor_types::{
     ServerRecord, ServerRecords, SpcServerRecord,
 };
 
-pub use profiler::vantor::DataProfiler;
 pub use vantor_drift::{
     psi::{PsiFeatureQueue, PsiMonitor},
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
-pub use vantor_error::{ProfilerError, VantorError, PyVantorError};
+pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
     compute_feature_correlations, DataProfile, Distinct, FeatureProfile, Histogram, NumProfiler,
