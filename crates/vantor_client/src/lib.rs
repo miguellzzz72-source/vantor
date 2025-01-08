@@ -26,7 +26,7 @@ pub use vantor_drift::{
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
-pub use vantor_error::{ProfilerError, VantorError};
+pub use vantor_error::{ProfilerError, VantorError, PyVantorError};
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
     compute_feature_correlations, DataProfile, Distinct, FeatureProfile, Histogram, NumProfiler,
