@@ -43,6 +43,7 @@ from ._vantor import (
     PsiFeatureQueue,
     PsiServerRecord,
     RecordType,
+    VantorError,
     ServerRecord,
     ServerRecords,
     SpcAlert,
@@ -56,7 +57,6 @@ from ._vantor import (
     SpcFeatureDriftProfile,
     SpcFeatureQueue,
     SpcServerRecord,
-    VantorError,
 )
 from .drift.drifter import CommonCrons, Drifter
 from .monitor.monitor import MonitorQueue
