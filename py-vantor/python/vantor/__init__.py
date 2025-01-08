@@ -18,6 +18,7 @@ from ._vantor import (
     CustomMetricDriftConfig,
     CustomMetricServerRecord,
     DataProfile,
+    DataType,
     DriftType,
     Every1Minute,
     Every5Minutes,
@@ -41,6 +42,7 @@ from ._vantor import (
     PsiFeatureQueue,
     PsiServerRecord,
     RecordType,
+    RustVantorProfiler,
     ServerRecord,
     ServerRecords,
     SpcAlert,
@@ -122,4 +124,6 @@ __all__ = [
     "CustomMetricServerRecord",
     "Feature",
     "Features",
+    "RustVantorProfiler",
+    "DataType",
 ]

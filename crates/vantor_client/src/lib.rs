@@ -20,6 +20,7 @@ pub use vantor_types::{
     ServerRecord, ServerRecords, SpcServerRecord,
 };
 
+pub use profiler::vantor::RustVantorProfiler;
 pub use vantor_drift::{
     psi::{PsiFeatureQueue, PsiMonitor},
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
