@@ -15,7 +15,7 @@ from .._vantor import DataProfile, VantorProfiler  # pylint: disable=no-name-in-
 logger = VantorLogger.get_logger()
 
 
-class Profiler:
+class _Profiler:
     def __init__(self) -> None:
         """Vantor class for creating data profiles. This class will generate
         baseline statistics for a given dataset."""

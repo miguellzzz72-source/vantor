@@ -64,7 +64,7 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<CustomMetricServerRecord>()?;
     m.add_class::<Feature>()?;
     m.add_class::<Features>()?;
-    m.add_class::<RustVantorProfiler>()?;
+    m.add_class::<DataProfiler>()?;
     m.add_class::<DataType>()?;
     Ok(())
 }

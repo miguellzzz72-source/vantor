@@ -42,7 +42,7 @@ from ._vantor import (
     PsiFeatureQueue,
     PsiServerRecord,
     RecordType,
-    RustVantorProfiler,
+    DataProfiler,
     ServerRecord,
     ServerRecords,
     SpcAlert,
@@ -60,7 +60,6 @@ from ._vantor import (
 from .drift.drifter import CommonCrons, Drifter
 from .monitor.monitor import MonitorQueue
 from .observability.observer import VantorObserver
-from .profile.profile import Profiler
 from .version import __version__
 
 __all__ = [
@@ -124,6 +123,6 @@ __all__ = [
     "CustomMetricServerRecord",
     "Feature",
     "Features",
-    "RustVantorProfiler",
     "DataType",
+    "DataProfiler",
 ]
