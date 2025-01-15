@@ -9,7 +9,6 @@ from vantor.monitor.queueing_strategies.spc import SpcQueueingStrategy
 from vantor.utils.logger import VantorLogger
 
 from .._vantor import (  # pylint: disable=no-name-in-module
-    CommonCron,
     Features,
     PsiDriftProfile,
     ServerRecords,
@@ -17,8 +16,6 @@ from .._vantor import (  # pylint: disable=no-name-in-module
 )
 
 logger = VantorLogger.get_logger()
-
-CommonCrons = CommonCron()  # type: ignore
 
 
 def _get_queueing_strategy(
