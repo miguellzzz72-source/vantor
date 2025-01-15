@@ -1,6 +1,7 @@
 use vantor_error::VantorError;
 use vantor_types::custom::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig};
 
+#[derive(Default)]
 pub struct CustomDrifter {}
 
 impl CustomDrifter {

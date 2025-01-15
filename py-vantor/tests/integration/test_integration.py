@@ -3,7 +3,6 @@ from typing import Optional
 import pandas as pd
 from vantor import (
     Drifter,
-    DriftType,
     Feature,
     Features,
     KafkaConfig,
@@ -18,7 +17,7 @@ def test_monitor_pandas(
     pandas_dataframe: pd.DataFrame,
     drift_config: SpcDriftConfig,
 ):
-    vantor = Drifter(DriftType.Spc)
+    vantor = Drifter()
     profile: SpcDriftProfile = vantor.create_drift_profile(pandas_dataframe, drift_config)
 
     kafka_config = KafkaConfig(
