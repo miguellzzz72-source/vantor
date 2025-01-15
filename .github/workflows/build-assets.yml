@@ -167,7 +167,8 @@ jobs:
       - name: Download binary artifact
         uses: actions/download-artifact@v4
         with:
-          name: vantor_server_x86_64-unknown-linux-gnu_${{ matrix.feature }}
+         # name: vantor_server_x86_64-unknown-linux-gnu_${{ matrix.feature }}
+          name: vantor_server_${{ matrix.feature }}_x86_64-unknown-linux-gnu.zip
           path: .
       - name: check pwd
         run: ls
@@ -178,7 +179,7 @@ jobs:
 #          docker build \
 #          --build-arg VANTOR_SERVER_BINARY=./vantor-server \
 #          -f docker/official-base-image/${{ matrix.image }}/Dockerfile \
-#          -t vantor/vantor:CHANGETHIS-${{ matrix.feature }} .
+#          -t vantor/vantor:CHANGETHISTORELEASEVERSION-${{ matrix.feature }} .
 
 
 
