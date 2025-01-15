@@ -168,7 +168,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
          # name: vantor_server_x86_64-unknown-linux-gnu_${{ matrix.feature }}
-          name: vantor_server_${{ matrix.feature }}_x86_64-unknown-linux-gnu_zip
+          name: vantor_server_${{ matrix.feature }}_x86_64-unknown-linux-gnu_tar.gz
           path: .
       - name: check pwd
         run: ls
