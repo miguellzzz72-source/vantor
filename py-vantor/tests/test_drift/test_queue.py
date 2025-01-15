@@ -3,7 +3,6 @@ from typing import Optional
 import pandas as pd
 from vantor import (
     Drifter,
-    DriftType,
     Feature,
     Features,
     KafkaConfig,

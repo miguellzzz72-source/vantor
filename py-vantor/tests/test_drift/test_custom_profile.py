@@ -1,10 +1,4 @@
-from vantor import (
-    AlertThreshold,
-    CustomMetric,
-    CustomMetricDriftConfig,
-    Drifter,
-    DriftType,
-)
+from vantor import AlertThreshold, CustomMetric, CustomMetricDriftConfig, Drifter
 from vantor._vantor import CustomDriftProfile
 
 
