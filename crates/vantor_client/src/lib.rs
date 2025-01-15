@@ -2,7 +2,7 @@ pub mod data_utils;
 pub mod drifter;
 pub mod profiler;
 
-pub use drifter::vantor::{CustomDrifter, PsiDrifter, SpcDrifter};
+pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
 
 pub use vantor_types::{

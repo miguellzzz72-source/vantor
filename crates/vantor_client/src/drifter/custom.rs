@@ -1,0 +1,23 @@
+use vantor_error::VantorError;
+use vantor_types::custom::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig};
+
+pub struct CustomDrifter {}
+
+impl CustomDrifter {
+    pub fn new() -> Self {
+        Self {}
+    }
+
+    pub fn create_drift_profile(
+        &mut self,
+        config: CustomMetricDriftConfig,
+        comparison_metrics: Vec<CustomMetric>,
+        vantor_version: Option<String>,
+    ) -> Result<CustomDriftProfile, VantorError> {
+        Ok(CustomDriftProfile::new(
+            config,
+            comparison_metrics,
+            vantor_version,
+        )?)
+    }
+}
