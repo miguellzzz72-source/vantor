@@ -171,11 +171,14 @@ jobs:
           path: .
       - name: check pwd
         run: ls
+      - name: check bin
+        run: ldd vantor-server
 #      - name: build image
 #        run: |
 #          docker build \
 #          --build-arg VANTOR_SERVER_BINARY=./vantor-server \
-#          -f docker/official-base-image/${{ matrix.image }}/Dockerfile -t vantor/vantor:CHANGETHIS-${{ matrix.feature }}
+#          -f docker/official-base-image/${{ matrix.image }}/Dockerfile \
+#          -t vantor/vantor:CHANGETHIS-${{ matrix.feature }} .
 
 
 
