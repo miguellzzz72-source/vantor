@@ -8,6 +8,7 @@ use pyo3::prelude::*;
 use pyo3::IntoPyObjectExt;
 use vantor_error::{PyVantorError, VantorError};
 use serde::{Deserialize, Serialize};
+use std::f32::consts::E;
 use std::str::FromStr;
 
 #[pyclass(eq)]
@@ -167,6 +168,20 @@ impl DriftProfile {
                     serde_json::from_value(body).map_err(|_| VantorError::DeSerializeError)?;
                 Ok(DriftProfile::Custom(profile))
             }
+        }
+    }
+
+    pub fn get_spc_profile(&self) -> Result<&SpcDriftProfile, VantorError> {
+        match self {
+            DriftProfile::Spc(profile) => Ok(profile),
+            _ => Err(VantorError::Error("Invalid drift profile type".to_string())),
+        }
+    }
+
+    pub fn get_psi_profile(&self) -> Result<&PsiDriftProfile, VantorError> {
+        match self {
+            DriftProfile::Psi(profile) => Ok(profile),
+            _ => Err(VantorError::Error("Invalid drift profile type".to_string())),
         }
     }
 }
