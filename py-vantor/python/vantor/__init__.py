@@ -20,6 +20,8 @@ from ._vantor import (
     DataProfile,
     DataProfiler,
     DataType,
+    Drifter,
+    DriftProfile,
     DriftType,
     Every1Minute,
     Every5Minutes,
@@ -57,10 +59,9 @@ from ._vantor import (
     SpcFeatureDriftProfile,
     SpcFeatureQueue,
     SpcServerRecord,
-    Drifter,
-    DriftProfile
 )
-#from .drift.drifter import CommonCrons, Drifter
+
+# from .drift.drifter import CommonCrons, Drifter
 from .monitor.monitor import MonitorQueue
 from .observability.observer import VantorObserver
 from .version import __version__

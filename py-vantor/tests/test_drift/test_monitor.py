@@ -3,7 +3,7 @@ import polars as pl
 import pytest
 from numpy.typing import NDArray
 from vantor import Drifter
-from vantor._vantor import SpcDriftConfig, SpcDriftProfile
+from vantor._vantor import VantorError, SpcDriftConfig, SpcDriftProfile
 
 
 def test_monitor_f64(array: NDArray, drift_config: SpcDriftConfig):
@@ -42,6 +42,8 @@ def test_monitor_polars(array: NDArray, drift_config: SpcDriftConfig):
 
 def test_monitor_pandas(array: NDArray, drift_config: SpcDriftConfig):
     df = pd.DataFrame(array)
+    # convert column names to string
+    df.columns = [str(col) for col in df.columns]  # type: ignore
     vantor = Drifter()
     profile: SpcDriftProfile = vantor.create_drift_profile(df, drift_config)
 
@@ -54,7 +56,7 @@ def test_monitor_pandas(array: NDArray, drift_config: SpcDriftConfig):
 def test_fail(array: NDArray, drift_config: SpcDriftConfig):
     vantor = Drifter()
 
-    with pytest.raises(ValueError):
+    with pytest.raises(VantorError):
         vantor.create_drift_profile(array.astype("str"), config=drift_config)
 
 

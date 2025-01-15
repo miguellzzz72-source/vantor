@@ -22,7 +22,7 @@ def test_psi_monitor_pandas(
     mock_kafka_producer,
     kafka_config: KafkaConfig,
 ):
-    vantor = Drifter(DriftType.Psi)
+    vantor = Drifter()
     profile: PsiDriftProfile = vantor.create_drift_profile(pandas_dataframe, psi_drift_config)
 
     queue = MonitorQueue(
