@@ -7,9 +7,7 @@ from pydantic import BaseModel
 from vantor import MonitorQueue, PsiDriftProfile, VantorObserver, SpcDriftProfile
 from vantor.integrations.http import HTTPConfig
 from vantor.integrations.kafka import KafkaConfig
-from vantor.utils.logger import VantorLogger
 
-logger = VantorLogger.get_logger()
 
 try:
     from fastapi import APIRouter, BackgroundTasks, FastAPI, Request, Response
@@ -74,9 +72,7 @@ class VantorRouter(VantorMixin, APIRouter):
             Yields:
                 None
             """
-            logger.info("Starting vantor queue")
             yield
-            logger.info("Flushing vantor queue")
             self._queue.flush()
 
         kwargs["lifespan"] = lifespan
@@ -123,10 +119,7 @@ class FastAPIVantorObserver:
         @asynccontextmanager
         async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
             # Code to run when the application starts
-            logger.info("Starting vantor observer.")
             yield
-            # Code to run when the application shuts down
-            logger.info("Shutting down vantor observer.")
             self._observer.stop()
 
         if app.router.lifespan_context:

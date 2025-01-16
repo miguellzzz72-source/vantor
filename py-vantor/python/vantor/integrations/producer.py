@@ -4,10 +4,7 @@ from vantor.integrations.base import BaseProducer
 from vantor.integrations.http import HTTPConfig, HTTPProducer
 from vantor.integrations.kafka import KafkaConfig, KafkaProducer
 from vantor.integrations.rabbitmq import RabbitMQConfig, RabbitMQProducer
-from vantor.utils.logger import VantorLogger
 from vantor.utils.types import ProducerTypes
-
-logger = VantorLogger.get_logger()
 
 
 class DriftRecordProducer:
