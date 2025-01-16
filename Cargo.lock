@@ -3487,6 +3487,7 @@ dependencies = [
  "vantor-error",
  "serde",
  "serde_json",
+ "tempfile",
  "tracing",
 ]
 
