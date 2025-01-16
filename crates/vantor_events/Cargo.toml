@@ -15,7 +15,9 @@ description = "Logic for setting up and running Vantor event-driven consumers an
 chrono = { workspace = true }
 futures = { workspace = true }
 pyo3 = { workspace = true }
+reqwest = { workspace = true }
 rusty-logging = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
 vantor-contracts = { workspace = true }
 vantor-error = { workspace = true }
