@@ -5,9 +5,6 @@ from typing import Any, AsyncGenerator, Awaitable, Callable, Union
 
 from pydantic import BaseModel
 from vantor import MonitorQueue, PsiDriftProfile, VantorObserver, SpcDriftProfile
-from vantor.integrations.http import HTTPConfig
-from vantor.integrations.kafka import KafkaConfig
-
 
 try:
     from fastapi import APIRouter, BackgroundTasks, FastAPI, Request, Response
@@ -24,7 +21,7 @@ class VantorMixin:
     def __init__(
         self,
         drift_profile: Union[SpcDriftProfile, PsiDriftProfile],
-        config: Union[KafkaConfig, HTTPConfig],
+        config: Any,
     ) -> None:
         self._queue = MonitorQueue(drift_profile, config)
 
@@ -55,7 +52,7 @@ class VantorRouter(VantorMixin, APIRouter):
     def __init__(
         self,
         drift_profile: Union[SpcDriftProfile, PsiDriftProfile],
-        config: Union[KafkaConfig, HTTPConfig],
+        config: Any,
         *args: Any,
         **kwargs: Any,
     ) -> None:
@@ -101,7 +98,7 @@ class FastAPIVantorObserver:
     def __init__(
         self,
         drift_profile: Union[SpcDriftProfile],
-        config: Union[KafkaConfig, HTTPConfig],
+        config: Any,
     ) -> None:
         self._observer = VantorObserver(
             repository=drift_profile.config.repository,

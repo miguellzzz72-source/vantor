@@ -25,12 +25,16 @@ pub use vantor_types::{
     RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord,
 };
 
+pub use queue::VantorQueue;
 pub use vantor_drift::{
     psi::{PsiFeatureQueue, PsiMonitor},
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
 pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
+pub use vantor_events::producer::{
+    http::HTTPConfig, kafka::KafkaConfig, rabbitmq::RabbitMQConfig,
+};
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
     compute_feature_correlations, DataProfile, Distinct, FeatureProfile, Histogram, NumProfiler,

@@ -1,8 +1,11 @@
 use pyo3::prelude::*;
 use vantor_client::*;
+use rusty_logging::logger::LogLevel;
+pub mod queue;
+use pyo3::wrap_pymodule;
 
 #[pymodule]
-fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
+fn vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     // opsml_errors
     m.add("VantorError", m.py().get_type::<PyVantorError>())?;
     m.add_class::<PyDrifter>()?;
@@ -55,5 +58,7 @@ fn _vantor(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<Features>()?;
     m.add_class::<DataProfiler>()?;
     m.add_class::<DataType>()?;
+    m.add_class::<LogLevel>()?;
+    m.add_wrapped(wrap_pymodule!(queue::queue))?;
     Ok(())
 }
