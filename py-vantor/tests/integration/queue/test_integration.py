@@ -11,7 +11,10 @@ from vantor import (
     SpcDriftConfig,
     SpcDriftProfile,
 )
+from vantor.logging import RustyLogger
 from vantor.queue import HTTPConfig, VantorQueue
+
+RustyLogger.setup_logging
 
 
 def test_psi_monitor_pandas(

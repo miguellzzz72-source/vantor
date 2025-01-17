@@ -1,7 +1,6 @@
 # pylint: disable=no-name-in-module
 # type: ignore
-from .vantor import queue  # noqa: F401
-from .vantor import (
+from .vantor import (  # noqa: F401
     AlertDispatchType,
     AlertThreshold,
     AlertZone,
@@ -46,6 +45,8 @@ from .vantor import (
     SpcFeatureDriftProfile,
     SpcFeatureQueue,
     SpcServerRecord,
+    logging,
+    queue,
 )
 from .version import __version__
 
