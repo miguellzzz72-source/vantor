@@ -6,10 +6,10 @@ import pandas as pd
 import polars as pl
 import pytest
 from numpy.typing import NDArray
-from vantor import Drifter
-from vantor._vantor import (
+from vantor import (
     AlertDispatchType,
     AlertZone,
+    Drifter,
     SpcAlertConfig,
     SpcDriftConfig,
     SpcDriftMap,
