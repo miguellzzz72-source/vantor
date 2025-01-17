@@ -1,8 +1,8 @@
 pub mod data_utils;
 pub mod drifter;
+pub mod http;
 pub mod profiler;
 pub mod queue;
-pub mod http;
 
 pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
@@ -26,7 +26,9 @@ pub use vantor_types::{
     RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval,
 };
 
+pub use crate::http::{VantorClient, SpcFeatureResult};
 pub use queue::VantorQueue;
+pub use vantor_contracts::DriftRequest;
 pub use vantor_drift::{
     psi::{PsiFeatureQueue, PsiMonitor},
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
@@ -41,6 +43,3 @@ pub use vantor_profile::{
     compute_feature_correlations, DataProfile, Distinct, FeatureProfile, Histogram, NumProfiler,
     StringProfiler,
 };
-pub use crate::http::{VantorClient, SpcFeatureResult};
-pub use vantor_contracts::DriftRequest;
-

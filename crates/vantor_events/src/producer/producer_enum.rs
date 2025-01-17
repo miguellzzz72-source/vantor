@@ -5,10 +5,10 @@ pub use crate::producer::kafka::{KafkaConfig, KafkaProducer};
 pub use crate::producer::rabbitmq::{RabbitMQConfig, RabbitMQProducer};
 
 pub use crate::producer::http::{HTTPConfig, HTTPProducer};
+use pyo3::prelude::*;
 use vantor_error::{PyVantorError, VantorError};
 use vantor_types::ServerRecords;
 use std::sync::Arc;
-use pyo3::prelude::*;
 
 #[derive(Clone)]
 pub enum ProducerEnum {
@@ -98,11 +98,7 @@ impl VantorProducer {
             return Err(PyVantorError::new_err("Invalid config".to_string()).into());
         };
 
-        Ok(VantorProducer {
-
-            producer,
-            rt,
-        })
+        Ok(VantorProducer { producer, rt })
     }
 
     pub fn publish(&mut self, message: ServerRecords) -> Result<(), VantorError> {
