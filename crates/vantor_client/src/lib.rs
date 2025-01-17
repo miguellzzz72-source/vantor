@@ -33,7 +33,7 @@ pub use vantor_drift::{
 };
 pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
 pub use vantor_events::producer::{
-    http::HTTPConfig, kafka::KafkaConfig, rabbitmq::RabbitMQConfig,
+    http::HTTPConfig, kafka::KafkaConfig, rabbitmq::RabbitMQConfig, VantorProducer,
 };
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
