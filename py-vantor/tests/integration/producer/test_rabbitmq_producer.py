@@ -6,27 +6,16 @@ from vantor import (
     ServerRecords,
     SpcServerRecord,
 )
-from vantor.queue import HTTPConfig, VantorProducer
+from vantor.queue import RabbitMQConfig, VantorProducer
 
 
-def test_http_config():
-    config = HTTPConfig(
-        server_url="http://localhost:8000",
-        username="test-username",
-        password="test-password",
-    )
-
-    assert config.server_url == "http://localhost:8000"
-    assert config.username == "test-username"
-    assert config.password == "test-password"
+def test_rabbit_config():
+    config = RabbitMQConfig(raise_on_error=True)
+    assert config.raise_on_error
 
 
-def test_http_producer_spc():
-    config = HTTPConfig(
-        server_url="http://localhost:8000",
-        username="test-username",
-        password="test-password",
-    )
+def test_rabbit_producer_spc():
+    config = RabbitMQConfig()
 
     producer = VantorProducer(config)
 
@@ -39,21 +28,19 @@ def test_http_producer_spc():
     )
 
     producer.publish(
-        records=ServerRecords(
+        ServerRecords(
             records=[ServerRecord(record)],
             record_type=RecordType.Spc,
         )
     )
+    producer.flush()
 
 
-def _test_http_producer_psi(mock_httpx_producer):
-    config = HTTPConfig(
-        server_url="http://localhost:8000",
-        username="test-username",
-        password="test-password",
-    )
+def test_rabbit_producer_psi():
+    config = RabbitMQConfig()
 
     producer = VantorProducer(config)
+    assert producer.max_retries == 3
 
     record = PsiServerRecord(
         name="test",
@@ -65,20 +52,16 @@ def _test_http_producer_psi(mock_httpx_producer):
     )
 
     producer.publish(
-        records=ServerRecords(
+        ServerRecords(
             records=[ServerRecord(record)],
             record_type=RecordType.Spc,
         )
     )
+    producer.flush()
 
 
-def _test_http_producer_custom(mock_httpx_producer):
-    config = HTTPConfig(
-        server_url="http://localhost:8000",
-        username="test-username",
-        password="test-password",
-    )
-
+def test_rabbit_producer_custom():
+    config = RabbitMQConfig()
     producer = VantorProducer(config)
 
     record = CustomMetricServerRecord(
@@ -90,8 +73,9 @@ def _test_http_producer_custom(mock_httpx_producer):
     )
 
     producer.publish(
-        records=ServerRecords(
+        ServerRecords(
             records=[ServerRecord(record)],
             record_type=RecordType.Spc,
         )
     )
+    producer.flush()

@@ -1,6 +1,6 @@
 # pylint: disable=no-name-in-module
 # type: ignore
-
+from .vantor import queue  # noqa: F401
 from .vantor import (
     AlertDispatchType,
     AlertThreshold,
