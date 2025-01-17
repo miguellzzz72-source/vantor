@@ -12,12 +12,15 @@ license = "MIT"
 description = "Client and server contract for vantor"
 
 [dependencies]
+chrono = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true }
 vantor-error = { workspace = true }
+vantor-events = { workspace = true, features = ["kafka", "rabbitmq"], default-features = false }
 vantor-observability = { workspace = true }
 vantor-profile = { workspace = true }
 vantor-types = { workspace = true }
+tokio = { workspace = true }
 ndarray = { workspace = true }
 pyo3 = { workspace = true }
 numpy = { workspace = true }

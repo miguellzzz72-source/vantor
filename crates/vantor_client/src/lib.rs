@@ -1,6 +1,7 @@
 pub mod data_utils;
 pub mod drifter;
 pub mod profiler;
+pub mod queue;
 
 pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;

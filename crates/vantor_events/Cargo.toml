@@ -22,9 +22,9 @@ serde_json = { workspace = true }
 vantor-contracts = { workspace = true }
 vantor-error = { workspace = true }
 vantor-settings = { workspace = true }
-vantor-sql = { workspace = true }
+vantor-sql = { workspace = true, optional = true }
 vantor-types = { workspace = true }
-sqlx = { workspace = true }
+sqlx = { workspace = true, optional = true }
 time = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
@@ -37,9 +37,10 @@ rdkafka = { workspace = true, optional = true}
 lapin = { workspace = true, optional = true }
 
 [features]
-default = []
+default = ["sql"]
 kafka = ["rdkafka"]
 rabbitmq = ["lapin"]
+sql = ["vantor-sql", "sqlx"]
 
 [profile.release]
 lto = "fat"
