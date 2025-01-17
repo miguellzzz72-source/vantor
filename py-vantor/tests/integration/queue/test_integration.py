@@ -1,33 +1,30 @@
 from typing import Optional
+
 import pandas as pd
 from vantor import (
-   Drifter,
-   Feature,
-   Features,
-   PsiDriftConfig,
-   PsiDriftProfile,
-   ServerRecords,
-   SpcDriftConfig,
-   SpcDriftProfile,
+    Drifter,
+    Feature,
+    Features,
+    PsiDriftConfig,
+    PsiDriftProfile,
+    ServerRecords,
+    SpcDriftConfig,
+    SpcDriftProfile,
 )
-from vantor.queue import VantorQueue, HTTPConfig
+from vantor.queue import HTTPConfig, VantorQueue
 
 
 def test_psi_monitor_pandas(
-   pandas_dataframe: pd.DataFrame,
-   psi_drift_config: PsiDriftConfig,
-
+    pandas_dataframe: pd.DataFrame,
+    psi_drift_config: PsiDriftConfig,
 ):
     vantor = Drifter()
     profile: PsiDriftProfile = vantor.create_drift_profile(pandas_dataframe, psi_drift_config)
     config = HTTPConfig()
 
-    queue = VantorQueue(
-        drift_profile=profile,
-        config=config
-    )
+    queue = VantorQueue(drift_profile=profile, config=config)
     records = pandas_dataframe.to_dict(orient="records")
-    
+
     for record in records:
         features = Features(
             features=[
@@ -37,9 +34,8 @@ def test_psi_monitor_pandas(
             ]
         )
         queue.insert(features)
-        
-    queue.flush()
 
+    queue.flush()
 
 
 # def test_spc_monitor_pandas(
