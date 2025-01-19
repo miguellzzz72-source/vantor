@@ -149,10 +149,9 @@ mod tests {
         DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,
     };
     use vantor_drift::psi::PsiMonitor;
-    use vantor_sql::sql::schema::BinnedCustomMetrics;
     use vantor_types::custom::{
-        AlertThreshold, CustomDriftProfile, CustomMetric, CustomMetricAlertConfig,
-        CustomMetricDriftConfig,
+        AlertThreshold, BinnedCustomMetrics, CustomDriftProfile, CustomMetric,
+        CustomMetricAlertConfig, CustomMetricDriftConfig,
     };
     use vantor_types::psi::BinnedPsiFeatureMetrics;
     use vantor_types::psi::{PsiAlertConfig, PsiDriftConfig};
@@ -585,8 +584,6 @@ mod tests {
         let results: BinnedPsiFeatureMetrics = serde_json::from_slice(&val).unwrap();
 
         assert!(!results.features.is_empty());
-
-    
     }
 
     #[tokio::test]

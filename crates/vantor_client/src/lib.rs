@@ -26,7 +26,7 @@ pub use vantor_types::{
     RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval,
 };
 
-pub use crate::http::{VantorClient, SpcFeatureResult};
+pub use crate::http::VantorClient;
 pub use queue::VantorQueue;
 pub use vantor_contracts::DriftRequest;
 pub use vantor_drift::{

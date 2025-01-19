@@ -1,3 +1,3 @@
 pub mod client;
 
-pub use client::{VantorClient, SpcFeatureResult};
+pub use client::VantorClient;

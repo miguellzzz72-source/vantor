@@ -3,7 +3,9 @@ use vantor_contracts::DriftRequest;
 use vantor_error::{PyVantorError, VantorError};
 use vantor_events::producer::http::{HTTPClient, HTTPConfig, RequestType, Routes};
 use vantor_types::DriftType;
-use vantor_types::{psi::BinnedPsiFeatureMetrics, spc::SpcDriftFeatures};
+use vantor_types::{
+    custom::BinnedCustomMetrics, psi::BinnedPsiFeatureMetrics, spc::SpcDriftFeatures,
+};
 use std::sync::Arc;
 use tokio::runtime::Runtime;
 
@@ -37,7 +39,7 @@ impl VantorClient {
 
         match drift_request.drift_type {
             DriftType::Spc => {
-                let response = self
+                let _response = self
                     .rt
                     .block_on(async {
                         let response = self
@@ -62,7 +64,7 @@ impl VantorClient {
                 ()
             }
             DriftType::Psi => {
-                let response = self
+                let _response = self
                     .rt
                     .block_on(async {
                         let response = self
@@ -88,7 +90,7 @@ impl VantorClient {
             }
 
             DriftType::Custom => {
-                let response = self
+                let _response = self
                     .rt
                     .block_on(async {
                         let response = self
