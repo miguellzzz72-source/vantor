@@ -1,4 +1,4 @@
-use pyo3::prelude::*;
+use pyo3::{prelude::*, IntoPyObjectExt};
 use vantor_contracts::DriftRequest;
 use vantor_error::{PyVantorError, VantorError};
 use vantor_events::producer::http::{HTTPClient, HTTPConfig, RequestType, Routes};
@@ -33,13 +33,17 @@ impl VantorClient {
         }
     }
 
-    pub fn get_drift(&mut self, drift_request: DriftRequest) -> PyResult<()> {
+    pub fn get_drift<'py>(
+        &mut self,
+        py: Python<'py>,
+        drift_request: DriftRequest,
+    ) -> PyResult<Bound<'py, PyAny>> {
         let query_string = serde_qs::to_string(&drift_request)
             .map_err(|e| PyVantorError::new_err(e.to_string()))?;
 
         match drift_request.drift_type {
             DriftType::Spc => {
-                let _response = self
+                let drift = self
                     .rt
                     .block_on(async {
                         let response = self
@@ -61,9 +65,10 @@ impl VantorClient {
                     .map_err(|e: vantor_error::VantorError| {
                         PyVantorError::new_err(e.to_string())
                     })?;
+                Ok(drift.into_bound_py_any(py).unwrap())
             }
             DriftType::Psi => {
-                let _response = self
+                let drift = self
                     .rt
                     .block_on(async {
                         let response = self
@@ -85,10 +90,12 @@ impl VantorClient {
                     .map_err(|e: vantor_error::VantorError| {
                         PyVantorError::new_err(e.to_string())
                     })?;
+
+                Ok(drift.into_bound_py_any(py).unwrap())
             }
 
             DriftType::Custom => {
-                let _response = self
+                let drift = self
                     .rt
                     .block_on(async {
                         let response = self
@@ -110,9 +117,9 @@ impl VantorClient {
                     .map_err(|e: vantor_error::VantorError| {
                         PyVantorError::new_err(e.to_string())
                     })?;
+
+                Ok(drift.into_bound_py_any(py).unwrap())
             }
         }
-
-        Ok(())
     }
 }
