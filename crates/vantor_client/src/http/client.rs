@@ -2,8 +2,8 @@ use pyo3::prelude::*;
 use vantor_contracts::DriftRequest;
 use vantor_error::{PyVantorError, VantorError};
 use vantor_events::producer::http::{HTTPClient, HTTPConfig, RequestType, Routes};
-use vantor_types::spc::SpcDriftFeatures;
 use vantor_types::DriftType;
+use vantor_types::{psi::BinnedPsiFeatureMetrics, spc::SpcDriftFeatures};
 use std::sync::Arc;
 use tokio::runtime::Runtime;
 
@@ -76,7 +76,7 @@ impl VantorClient {
                             )
                             .await?;
                         let body = response.bytes().await.unwrap().to_vec();
-                        let results: Vec<SpcFeatureResult> = serde_json::from_slice(&body)
+                        let results: BinnedPsiFeatureMetrics = serde_json::from_slice(&body)
                             .map_err(|e| VantorError::Error(e.to_string()))?;
 
                         Ok(results)
@@ -86,7 +86,32 @@ impl VantorClient {
                     })?;
                 ()
             }
-            _ => (),
+
+            DriftType::Custom => {
+                let response = self
+                    .rt
+                    .block_on(async {
+                        let response = self
+                            .client
+                            .request_with_retry(
+                                Routes::CustomDrift,
+                                RequestType::Get,
+                                None,
+                                Some(query_string),
+                                None,
+                            )
+                            .await?;
+                        let body = response.bytes().await.unwrap().to_vec();
+                        let results: BinnedCustomMetrics = serde_json::from_slice(&body)
+                            .map_err(|e| VantorError::Error(e.to_string()))?;
+
+                        Ok(results)
+                    })
+                    .map_err(|e: vantor_error::VantorError| {
+                        PyVantorError::new_err(e.to_string())
+                    })?;
+                ()
+            }
         }
 
         Ok(())
