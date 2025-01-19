@@ -8,9 +8,8 @@ pub mod spc_drifter {
     use vantor_contracts::ServiceInfo;
     use vantor_dispatch::AlertDispatcher;
     use vantor_error::DriftError;
-    use vantor_sql::sql::schema::SpcFeatureResult;
     use vantor_sql::PostgresClient;
-    use vantor_types::spc::{SpcDriftProfile, TaskAlerts};
+    use vantor_types::spc::{SpcDriftFeatures, SpcDriftProfile, TaskAlerts};
     use std::collections::BTreeMap;
     use tracing::error;
     use tracing::info;
@@ -22,12 +21,12 @@ pub mod spc_drifter {
     }
 
     impl SpcDriftArray {
-        pub fn new(records: Vec<SpcFeatureResult>) -> Self {
+        pub fn new(records: SpcDriftFeatures) -> Self {
             let mut features = Vec::new();
             let mut flattened = Vec::new();
-            for record in records {
-                features.push(record.feature);
-                flattened.extend(record.values);
+            for (feature, drift) in records.features.into_iter() {
+                features.push(feature);
+                flattened.extend(drift.values);
             }
 
             let rows = features.len();

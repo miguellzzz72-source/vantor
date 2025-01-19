@@ -2,17 +2,10 @@ use pyo3::prelude::*;
 use vantor_contracts::DriftRequest;
 use vantor_error::{PyVantorError, VantorError};
 use vantor_events::producer::http::{HTTPClient, HTTPConfig, RequestType, Routes};
-use serde::{Deserialize, Serialize};
+use vantor_types::spc::SpcDriftFeatures;
+use vantor_types::DriftType;
 use std::sync::Arc;
 use tokio::runtime::Runtime;
-
-#[pyclass]
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct SpcFeatureResult {
-    pub feature: String,
-    pub created_at: Vec<chrono::NaiveDateTime>,
-    pub values: Vec<f64>,
-}
 
 #[pyclass]
 pub struct VantorClient {
@@ -38,31 +31,64 @@ impl VantorClient {
         }
     }
 
-    pub fn get_drift(&mut self, drift_request: DriftRequest) -> PyResult<Vec<SpcFeatureResult>> {
+    pub fn get_drift(&mut self, drift_request: DriftRequest) -> PyResult<()> {
         let query_string = serde_qs::to_string(&drift_request)
             .map_err(|e| PyVantorError::new_err(e.to_string()))?;
 
-        let response = self
-            .rt
-            .block_on(async {
+        match drift_request.drift_type {
+            DriftType::Spc => {
                 let response = self
-                    .client
-                    .request_with_retry(
-                        Routes::Drift,
-                        RequestType::Get,
-                        None,
-                        Some(query_string),
-                        None,
-                    )
-                    .await?;
-                let body = response.bytes().await.unwrap().to_vec();
-                let results: Vec<SpcFeatureResult> = serde_json::from_slice(&body)
-                    .map_err(|e| VantorError::Error(e.to_string()))?;
+                    .rt
+                    .block_on(async {
+                        let response = self
+                            .client
+                            .request_with_retry(
+                                Routes::SpcDrift,
+                                RequestType::Get,
+                                None,
+                                Some(query_string),
+                                None,
+                            )
+                            .await?;
+                        let body = response.bytes().await.unwrap().to_vec();
+                        let results: SpcDriftFeatures = serde_json::from_slice(&body)
+                            .map_err(|e| VantorError::Error(e.to_string()))?;
 
-                Ok(results)
-            })
-            .map_err(|e: vantor_error::VantorError| PyVantorError::new_err(e.to_string()))?;
+                        Ok(results)
+                    })
+                    .map_err(|e: vantor_error::VantorError| {
+                        PyVantorError::new_err(e.to_string())
+                    })?;
+                ()
+            }
+            DriftType::Psi => {
+                let response = self
+                    .rt
+                    .block_on(async {
+                        let response = self
+                            .client
+                            .request_with_retry(
+                                Routes::PsiDrift,
+                                RequestType::Get,
+                                None,
+                                Some(query_string),
+                                None,
+                            )
+                            .await?;
+                        let body = response.bytes().await.unwrap().to_vec();
+                        let results: Vec<SpcFeatureResult> = serde_json::from_slice(&body)
+                            .map_err(|e| VantorError::Error(e.to_string()))?;
 
-        Ok(response)
+                        Ok(results)
+                    })
+                    .map_err(|e: vantor_error::VantorError| {
+                        PyVantorError::new_err(e.to_string())
+                    })?;
+                ()
+            }
+            _ => (),
+        }
+
+        Ok(())
     }
 }
