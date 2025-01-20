@@ -10,20 +10,17 @@ from fastapi.testclient import TestClient
 from httpx import Response
 from numpy.typing import NDArray
 from pydantic import BaseModel
-from vantor import (
-    AlertDispatchType,
-    CustomMetricAlertConfig,
+from vantor.alert import AlertDispatchType, CustomMetricAlertConfig
+from vantor.client import HTTPConfig
+from vantor.drift import (
     CustomMetricDriftConfig,
     Drifter,
-    Feature,
-    Features,
     PsiDriftConfig,
     SpcDriftConfig,
     SpcDriftProfile,
 )
-from vantor.client import HTTPConfig
 from vantor.integrations.fastapi import VantorRouter
-from vantor.queue import KafkaConfig
+from vantor.queue import Feature, Features, KafkaConfig
 
 T = TypeVar("T")
 YieldFixture = Generator[T, None, None]

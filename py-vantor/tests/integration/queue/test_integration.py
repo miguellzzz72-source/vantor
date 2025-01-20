@@ -2,22 +2,7 @@ import random
 import time
 
 import pandas as pd
-from vantor import (
-    AlertThreshold,
-    CustomMetric,
-    CustomMetricAlertConfig,
-    CustomMetricDriftConfig,
-    CustomMetricServerRecord,
-    Drifter,
-    DriftType,
-    Feature,
-    Features,
-    PsiDriftConfig,
-    RecordType,
-    ServerRecord,
-    ServerRecords,
-    SpcDriftConfig,
-)
+from vantor.alert import AlertThreshold, CustomMetricAlertConfig
 from vantor.client import (
     BinnedCustomMetrics,
     BinnedPsiFeatureMetrics,
@@ -29,8 +14,26 @@ from vantor.client import (
     VantorClient,
     TimeInterval,
 )
+from vantor.drift import (
+    CustomMetric,
+    CustomMetricDriftConfig,
+    Drifter,
+    PsiDriftConfig,
+    SpcDriftConfig,
+)
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
-from vantor.queue import KafkaConfig, RabbitMQConfig, VantorProducer, VantorQueue
+from vantor.queue import (
+    CustomMetricServerRecord,
+    Feature,
+    Features,
+    KafkaConfig,
+    RabbitMQConfig,
+    VantorProducer,
+    VantorQueue,
+    ServerRecord,
+    ServerRecords,
+)
+from vantor.types import DriftType, RecordType
 
 RustyLogger.setup_logging(
     LoggingConfig(log_level=LogLevel.Debug),

@@ -2,8 +2,8 @@ import pandas as pd
 import polars as pl
 import pytest
 from numpy.typing import NDArray
-from vantor import Drifter
-from vantor._vantor import VantorError, SpcDriftConfig, SpcDriftProfile
+from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile
+from vantor.types import VantorError
 
 
 def test_monitor_f64(array: NDArray, drift_config: SpcDriftConfig):

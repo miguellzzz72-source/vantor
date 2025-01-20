@@ -1,12 +1,11 @@
+import numpy as np
 import pytest
-from numpy.typing import NDArray
-from vantor import Drifter
-from vantor._vantor import SpcDriftProfile
+from vantor.drift import Drifter, SpcDriftProfile
 
 
-def test_drift_profile_methods(array: NDArray):
+def test_drift_profile_methods(array: np.ndarray):
     drifter = Drifter()
-    profile: SpcDriftProfile = drifter.create_drift_profile(array)
+    profile = drifter.create_drift_profile(array)
 
     profile_dict = profile.model_dump()
 

@@ -1,5 +1,10 @@
-from vantor import AlertThreshold, CustomMetric, CustomMetricDriftConfig, Drifter
-from vantor._vantor import CustomDriftProfile
+from vantor.alert import AlertThreshold
+from vantor.drift import (
+    CustomDriftProfile,
+    CustomMetric,
+    CustomMetricDriftConfig,
+    Drifter,
+)
 
 
 def test_custom_profile(custom_metric_drift_config: CustomMetricDriftConfig):
