@@ -6,6 +6,7 @@ use vantor_types::psi::PsiDriftProfile;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::DriftType;
 use vantor_types::Features;
+use tracing::debug;
 
 pub enum Queue {
     Spc(SpcQueue),
@@ -71,10 +72,13 @@ impl VantorQueue {
     pub fn insert(&mut self, features: Features) -> PyResult<()> {
         self.queue
             .insert(features)
-            .map_err(|e| PyVantorError::new_err(e.to_string()))
+            .map_err(|e| PyVantorError::new_err(e.to_string()))?;
+        debug!("Inserted features into queue");
+        Ok(())
     }
 
     pub fn flush(&mut self) -> PyResult<()> {
+        debug!("Flushing queue");
         match &mut self.queue {
             Queue::Spc(queue) => queue
                 .flush()

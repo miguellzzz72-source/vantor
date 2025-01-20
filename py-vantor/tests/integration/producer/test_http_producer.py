@@ -6,7 +6,8 @@ from vantor import (
     ServerRecords,
     SpcServerRecord,
 )
-from vantor.queue import HTTPConfig, VantorProducer
+from vantor.client import HTTPConfig
+from vantor.queue import VantorProducer
 
 
 def test_http_config():

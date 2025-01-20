@@ -7,14 +7,18 @@ from vantor import (
     Features,
     PsiDriftConfig,
     PsiDriftProfile,
+    DriftType,
     ServerRecords,
     SpcDriftConfig,
     SpcDriftProfile,
 )
-from vantor.logging import RustyLogger
-from vantor.queue import HTTPConfig, VantorQueue
+from vantor.client import DriftRequest, HTTPConfig, VantorClient, TimeInterval
+from vantor.logging import LoggingConfig, LogLevel, RustyLogger
+from vantor.queue import VantorQueue
 
-RustyLogger.setup_logging
+RustyLogger.setup_logging(
+    LoggingConfig(log_level=LogLevel.Debug),
+)
 
 
 def test_psi_monitor_pandas(
@@ -22,11 +26,13 @@ def test_psi_monitor_pandas(
     psi_drift_config: PsiDriftConfig,
 ):
     vantor = Drifter()
+    client = VantorClient()
+     
     profile: PsiDriftProfile = vantor.create_drift_profile(pandas_dataframe, psi_drift_config)
-    config = HTTPConfig()
+    client.register_profile(profile)
 
-    queue = VantorQueue(drift_profile=profile, config=config)
-    records = pandas_dataframe.to_dict(orient="records")
+    queue = VantorQueue(drift_profile=profile, config=HTTPConfig())
+    records = pandas_dataframe[0:30].to_dict(orient="records")
 
     for record in records:
         features = Features(
@@ -39,6 +45,24 @@ def test_psi_monitor_pandas(
         queue.insert(features)
 
     queue.flush()
+
+
+    binned_records = client.get_binned_drift(
+        DriftRequest(
+            name=profile.config.name,
+            repository=profile.config.repository,
+            version=profile.config.version,
+            time_interval=TimeInterval.FifteenMinutes,
+            max_data_points=1000,
+            drift_type=DriftType.Psi,
+        )
+    )
+    
+    assert binned_records is not None
+    
+  
+
+    # add client call to get binned records
 
 
 # def test_spc_monitor_pandas(

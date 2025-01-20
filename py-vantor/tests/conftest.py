@@ -21,8 +21,9 @@ from vantor import (
     SpcDriftConfig,
     SpcDriftProfile,
 )
+from vantor.client import HTTPConfig
 from vantor.integrations.fastapi import VantorRouter
-from vantor.queue import HTTPConfig, KafkaConfig
+from vantor.queue import KafkaConfig
 
 T = TypeVar("T")
 YieldFixture = Generator[T, None, None]
