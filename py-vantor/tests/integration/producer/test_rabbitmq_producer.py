@@ -1,12 +1,13 @@
-from vantor import (
+from vantor.queue import (
     CustomMetricServerRecord,
     PsiServerRecord,
+    RabbitMQConfig,
     RecordType,
+    VantorProducer,
     ServerRecord,
     ServerRecords,
     SpcServerRecord,
 )
-from vantor.queue import RabbitMQConfig, VantorProducer
 
 
 def test_rabbit_config():
@@ -47,7 +48,7 @@ def test_rabbit_producer_psi():
         repository="test",
         version="1.0.0",
         feature="test",
-        bin_id="test",
+        bin_id=0,
         bin_count=1,
     )
 

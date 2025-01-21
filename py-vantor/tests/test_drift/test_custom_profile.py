@@ -1,4 +1,4 @@
-from vantor import Drifter
+from vantor import Drifter  # type: ignore
 from vantor.alert import AlertThreshold
 from vantor.drift import CustomDriftProfile, CustomMetric, CustomMetricDriftConfig
 

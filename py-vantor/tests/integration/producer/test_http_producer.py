@@ -1,13 +1,13 @@
-from vantor import (
+from vantor.client import HTTPConfig
+from vantor.queue import (
     CustomMetricServerRecord,
     PsiServerRecord,
     RecordType,
+    VantorProducer,
     ServerRecord,
     ServerRecords,
     SpcServerRecord,
 )
-from vantor.client import HTTPConfig
-from vantor.queue import VantorProducer
 
 
 def test_http_config():
@@ -62,7 +62,7 @@ def test_http_producer_psi():
         repository="test",
         version="1.0.0",
         feature="test",
-        bin_id="test",
+        bin_id=0,
         bin_count=1,
     )
 

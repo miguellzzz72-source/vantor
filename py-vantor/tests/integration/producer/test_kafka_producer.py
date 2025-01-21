@@ -1,12 +1,13 @@
-from vantor import (
+from vantor.queue import (
     CustomMetricServerRecord,
+    KafkaConfig,
     PsiServerRecord,
     RecordType,
+    VantorProducer,
     ServerRecord,
     ServerRecords,
     SpcServerRecord,
 )
-from vantor.queue import KafkaConfig, VantorProducer
 
 
 def test_kafka_config():
@@ -97,7 +98,7 @@ def test_kafka_producer_psi():
         repository="test",
         version="1.0.0",
         feature="test",
-        bin_id="test",
+        bin_id=0,
         bin_count=1,
     )
 

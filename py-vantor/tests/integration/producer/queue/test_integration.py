@@ -21,23 +21,25 @@ from vantor.drift import (
     PsiDriftConfig,
     SpcDriftConfig,
 )
-from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import (
     CustomMetricServerRecord,
     Feature,
     Features,
     KafkaConfig,
     RabbitMQConfig,
+    RecordType,
     VantorProducer,
     VantorQueue,
     ServerRecord,
     ServerRecords,
 )
-from vantor.types import DriftType, RecordType
+from vantor.types import DriftType
 
-RustyLogger.setup_logging(
-    LoggingConfig(log_level=LogLevel.Debug),
-)
+# uncomment for debugging
+# from vantor.logging import LoggingConfig, LogLevel, RustyLogger
+# RustyLogger.setup_logging(
+# LoggingConfig(log_level=LogLevel.Debug),
+# )
 
 
 semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 100)}"
