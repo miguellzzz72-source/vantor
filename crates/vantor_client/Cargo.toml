@@ -13,10 +13,9 @@ description = "Client and server contract for vantor"
 
 [dependencies]
 chrono = { workspace = true }
-openssl = { workspace = true, features = ["vendored"] }
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
-vantor-drift = { workspace = true }
+vantor-drift = { workspace = true, default-features = false }
 vantor-error = { workspace = true }
 vantor-events = { workspace = true, features = ["kafka", "rabbitmq"], default-features = false }
 vantor-observability = { workspace = true }

@@ -20,9 +20,9 @@ repository = "https://github.com/vantor/vantor"
 vantor-client = { path = "crates/vantor_client" }
 vantor-contracts = { path = "crates/vantor_contracts" }
 vantor-dispatch = { path = "crates/vantor_dispatch" }
-vantor-drift = { path = "crates/vantor_drift" }
+vantor-drift = { path = "crates/vantor_drift", default-features = false }
 vantor-error = { path = "crates/vantor_error" }
-vantor-events = { path = "crates/vantor_events" }
+vantor-events = { path = "crates/vantor_events", default-features = false }
 consumer-events = { path = "crates/consumer_events" }
 vantor-observability = { path = "crates/vantor_observability" }
 vantor-profile = { path = "crates/vantor_profile" }
@@ -54,7 +54,6 @@ ndarray-stats = "0.*"
 noisy_float = "0.*"
 numpy = "0.*"
 num-traits = "0.*"
-openssl = { version = "0.10", features = ["vendored"] }
 pyo3 = { version = ">=0.23.3, <1.0.0", features = ["chrono", "anyhow", "extension-module"] }
 rand = "0.*"
 rayon = "1.*"

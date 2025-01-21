@@ -13,7 +13,7 @@ description = "Rust Vantor server logic"
 
 [dependencies]
 vantor-error = { workspace = true }
-vantor-events = { workspace = true}
+vantor-events = { workspace = true, features = ["kafka", "rabbitmq", "sql"], default-features = false }
 vantor-types = { workspace = true }
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
