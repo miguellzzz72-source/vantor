@@ -3401,6 +3401,7 @@ dependencies = [
  "pyo3",
  "rand",
  "rayon",
+ "rusty-logging",
  "vantor-contracts",
  "vantor-dispatch",
  "vantor-error",
