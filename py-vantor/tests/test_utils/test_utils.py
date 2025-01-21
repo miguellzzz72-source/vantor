@@ -1,4 +1,5 @@
-from vantor import AlertZone, DriftType, SpcAlert, SpcAlertRule, SpcAlertType
+from vantor.alert import AlertZone, SpcAlert, SpcAlertRule, SpcAlertType
+from vantor.types import DriftType
 
 
 def test_kinds():

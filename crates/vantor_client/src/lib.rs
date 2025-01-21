@@ -27,7 +27,7 @@ pub use vantor_types::{
     },
     AlertDispatchType, CustomMetricServerRecord, DataType, DriftProfile, DriftType, Feature,
     FeatureMap, Features, LatencyMetrics, ObservabilityMetrics, PsiServerRecord, RecordType,
-    RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval
+    RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval,
 };
 
 pub use crate::http::VantorClient;
@@ -44,6 +44,6 @@ pub use vantor_events::producer::{
 };
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
-    compute_feature_correlations, DataProfile, Distinct, FeatureProfile, Histogram, NumProfiler,
-    StringProfiler, Quantiles, NumericStats, WordStats, CharStats, StringStats,
+    compute_feature_correlations, CharStats, DataProfile, Distinct, FeatureProfile, Histogram,
+    NumProfiler, NumericStats, Quantiles, StringProfiler, StringStats, WordStats,
 };

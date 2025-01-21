@@ -1,8 +1,12 @@
 # type: ignore
-from ..types import CommonCrons, DataType, DriftType, RecordType, VantorError
+from .. import types
+
+CommonCrons = types.CommonCrons
+DataType = types.DataType
+DriftType = types.DriftType
+VantorError = types.VantorError
 
 __all__ = [
-    "RecordType",
     "DriftType",
     "CommonCrons",
     "DataType",

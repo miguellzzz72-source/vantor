@@ -6,7 +6,7 @@ import polars as pl
 import pytest
 from numpy.typing import NDArray
 from vantor import Drifter
-from vantor._vantor import PsiDriftConfig, PsiDriftProfile
+from vantor.drift import PsiDriftConfig, PsiDriftProfile
 
 
 def test_drift_f64(array: NDArray, psi_drift_config: PsiDriftConfig):

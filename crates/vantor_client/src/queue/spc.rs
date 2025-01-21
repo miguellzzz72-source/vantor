@@ -4,7 +4,7 @@ use vantor_error::VantorError;
 use vantor_events::producer::VantorProducer;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::Features;
-use tracing::error;
+use tracing::{debug, error, info};
 
 #[pyclass]
 pub struct SpcQueue {
@@ -21,6 +21,8 @@ impl SpcQueue {
         drift_profile: SpcDriftProfile,
         config: &Bound<'_, PyAny>,
     ) -> Result<Self, VantorError> {
+        info!("Starting up SpcQueue");
+
         Ok(SpcQueue {
             queue: SpcFeatureQueue::new(drift_profile),
             producer: VantorProducer::new(config)?,
@@ -41,6 +43,11 @@ impl SpcQueue {
         }
 
         self.count += 1;
+
+        debug!(
+            "count: {}, sample_size: {}",
+            self.count, self.queue.drift_profile.config.sample_size
+        );
 
         if self.count >= self.queue.drift_profile.config.sample_size {
             let publish = self._publish();

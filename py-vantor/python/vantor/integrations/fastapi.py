@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from typing import Any, AsyncGenerator, Awaitable, Callable, Union
 
 from pydantic import BaseModel
-from vantor import PsiDriftProfile, SpcDriftProfile
+from vantor.drift import PsiDriftProfile, SpcDriftProfile
 from vantor.queue import VantorQueue
 
 try:
