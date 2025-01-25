@@ -136,7 +136,7 @@ jobs:
           path: vantor-server-${{ matrix.feature }}-${{ matrix.target }}.${{ matrix.archive }}
 
   publish-docker-images:
-    if: github.event_name == 'release'
+  #  if: github.event_name == 'release'
     needs: build
     name: Publish vantor base images to Dockerhub
     runs-on: ubuntu-22.04
