@@ -169,11 +169,11 @@ jobs:
           docker build \
           --build-arg VANTOR_SERVER_BINARY=./vantor-server \
           -f docker/official-base-image/${{ matrix.image }}/Dockerfile \
-          -t vantor/vantor:${{ matrix.image }}-${{ matrix.feature }}-UPDATETHIS .
+          -t vantor/vantor:${{ matrix.image }}-${{ matrix.feature }}-${{ github.event.release.tag_name }} .
       - name: push image to docker hub
         run: |
           docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
-          docker push vantor/vantor:${{ matrix.image }}-${{ matrix.feature }}-UPDATETHIS
+          docker push vantor/vantor:${{ matrix.image }}-${{ matrix.feature }}-${{ github.event.release.tag_name }}
 
 
   release-binary-assets:
