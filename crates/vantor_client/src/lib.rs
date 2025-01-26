@@ -1,36 +1,49 @@
+pub mod data_utils;
 pub mod drifter;
+pub mod http;
 pub mod profiler;
+pub mod queue;
 
-pub use drifter::vantor::{CustomDrifter, PsiDrifter, SpcDrifter};
+pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
 
 pub use vantor_types::{
+    alert::Alert,
     create_feature_map,
     cron::*,
     custom::{
-        AlertThreshold, CustomDriftProfile, CustomMetric, CustomMetricAlertCondition,
-        CustomMetricAlertConfig, CustomMetricDriftConfig,
+        AlertThreshold, BinnedCustomMetric, BinnedCustomMetricStats, BinnedCustomMetrics,
+        CustomDriftProfile, CustomMetric, CustomMetricAlertCondition, CustomMetricAlertConfig,
+        CustomMetricDriftConfig,
     },
     psi::{
-        Bin, PsiAlertConfig, PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile,
+        Bin, BinnedPsiFeatureMetrics, BinnedPsiMetric, PsiAlertConfig, PsiDriftConfig, PsiDriftMap,
+        PsiDriftProfile, PsiFeatureDriftProfile,
     },
     spc::{
         AlertZone, SpcAlert, SpcAlertConfig, SpcAlertRule, SpcAlertType, SpcDriftConfig,
-        SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts, SpcFeatureDriftProfile,
+        SpcDriftFeature, SpcDriftFeatures, SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts,
+        SpcFeatureDriftProfile,
     },
-    AlertDispatchType, CustomMetricServerRecord, DataType, DriftType, Feature, FeatureMap,
-    Features, LatencyMetrics, ObservabilityMetrics, PsiServerRecord, RecordType, RouteMetrics,
-    ServerRecord, ServerRecords, SpcServerRecord,
+    AlertDispatchType, CustomMetricServerRecord, DataType, DriftProfile, DriftType, Feature,
+    FeatureMap, Features, LatencyMetrics, ObservabilityMetrics, PsiServerRecord, RecordType,
+    RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval,
 };
 
+pub use crate::http::VantorClient;
+pub use queue::VantorQueue;
+pub use vantor_contracts::{DriftAlertRequest, DriftRequest, ProfileStatusRequest};
 pub use vantor_drift::{
     psi::{PsiFeatureQueue, PsiMonitor},
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
 pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
+pub use vantor_events::producer::{
+    http::HTTPConfig, kafka::KafkaConfig, rabbitmq::RabbitMQConfig, VantorProducer,
+};
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
-    compute_feature_correlations, DataProfile, Distinct, FeatureProfile, Histogram, NumProfiler,
-    StringProfiler,
+    compute_feature_correlations, CharStats, DataProfile, Distinct, FeatureProfile, Histogram,
+    NumProfiler, NumericStats, Quantiles, StringProfiler, StringStats, WordStats,
 };

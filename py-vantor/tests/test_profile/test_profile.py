@@ -5,7 +5,8 @@ import pandas as pd
 import polars as pl
 import pytest
 from numpy.typing import NDArray
-from vantor import DataProfile, DataProfiler, VantorError
+from vantor.profile import DataProfile, DataProfiler
+from vantor.types import VantorError
 
 
 def test_data_profile_f64(array: NDArray):
