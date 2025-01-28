@@ -11,6 +11,7 @@ pub use crate::producer::rabbitmq::RabbitMQConfig;
 use pyo3::prelude::*;
 use vantor_error::{PyVantorError, VantorError};
 use vantor_types::ServerRecords;
+use tracing_subscriber::field::debug;
 use std::sync::Arc;
 use tracing::debug;
 
@@ -175,6 +176,7 @@ impl RustVantorProducer {
     }
 
     pub async fn publish(&mut self, message: ServerRecords) -> Result<(), VantorError> {
+        debug!("message length: {}", message.len());
         self.producer.publish(message).await
     }
 
