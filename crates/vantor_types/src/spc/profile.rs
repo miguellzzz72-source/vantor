@@ -329,6 +329,13 @@ impl SpcDriftProfile {
         ProfileFuncs::save_to_json(self, path, FileName::Profile.to_str())
     }
 
+    #[staticmethod]
+    pub fn from_file(path: PathBuf) -> Result<SpcDriftProfile, VantorError> {
+        let file = std::fs::read_to_string(&path).map_err(|_| VantorError::ReadError)?;
+
+        serde_json::from_str(&file).map_err(|_| VantorError::DeSerializeError)
+    }
+
     // update the arguments of the drift config
     //
     // # Arguments
