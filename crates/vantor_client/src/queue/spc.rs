@@ -1,16 +1,18 @@
 use pyo3::prelude::*;
 use vantor_drift::spc::SpcFeatureQueue;
 use vantor_error::VantorError;
-use vantor_events::producer::VantorProducer;
+use vantor_events::producer::RustVantorProducer;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::Features;
-use tracing::{debug, error, info};
+use std::sync::Arc;
+use tracing::{debug, error, info, span, Level};
 
 #[pyclass]
 pub struct SpcQueue {
     queue: SpcFeatureQueue,
-    producer: VantorProducer,
+    producer: RustVantorProducer,
     count: usize,
+    rt: Arc<tokio::runtime::Runtime>,
 }
 
 #[pymethods]
@@ -21,16 +23,26 @@ impl SpcQueue {
         drift_profile: SpcDriftProfile,
         config: &Bound<'_, PyAny>,
     ) -> Result<Self, VantorError> {
+        let span = span!(Level::INFO, "Creating SPC Queue").entered();
+        let _ = span.enter();
+
+        let rt = Arc::new(tokio::runtime::Runtime::new().unwrap());
+        let producer = rt.block_on(async { RustVantorProducer::new(config).await })?;
+
         info!("Starting up SpcQueue");
 
         Ok(SpcQueue {
             queue: SpcFeatureQueue::new(drift_profile),
-            producer: VantorProducer::new(config)?,
+            producer,
             count: 0,
+            rt,
         })
     }
 
     pub fn insert(&mut self, features: Features) -> Result<(), VantorError> {
+        let span = span!(Level::INFO, "SpcQueue Insert").entered();
+        let _ = span.enter();
+
         let insert = self.queue.insert(features);
 
         // silently fail if insert fails
@@ -69,14 +81,22 @@ impl SpcQueue {
     }
 
     fn _publish(&mut self) -> Result<(), VantorError> {
+        let span = span!(Level::INFO, "SpcQueue Publish").entered();
+        let _ = span.enter();
+        debug!("Publishing drift records");
+
         let records = self.queue.create_drift_records()?;
-        self.producer.publish(records)?;
+        self.rt
+            .block_on(async { self.producer.publish(records).await })?;
         self.queue.clear_queue();
 
         Ok(())
     }
 
     pub fn flush(&mut self) -> Result<(), VantorError> {
-        self.producer.flush()
+        let span = span!(Level::INFO, "SpcQueue Flush").entered();
+        let _ = span.enter();
+        debug!("Flushing SpcQueue");
+        self.rt.block_on(async { self.producer.flush().await })
     }
 }

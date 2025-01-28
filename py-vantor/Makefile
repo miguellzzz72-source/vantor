@@ -1,6 +1,6 @@
 PROJECT=vantor
 PYTHON_VERSION=3.11.2
-SOURCE_OBJECTS=python/vantor tests
+SOURCE_OBJECTS=python/vantor tests examples
 
 format.isort:
 	uv run isort ${SOURCE_OBJECTS}
