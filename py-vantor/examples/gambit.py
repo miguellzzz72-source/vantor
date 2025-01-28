@@ -2,11 +2,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from vantor.client import VantorClient
-from vantor.drift import Drifter, SpcDriftConfig, PsiDriftConfig
-from vantor.types import CommonCrons
 from vantor.alert import SpcAlertConfig
-
+from vantor.client import VantorClient
+from vantor.drift import Drifter, PsiDriftConfig, SpcDriftConfig
+from vantor.types import CommonCrons
 
 
 def generate_data() -> pd.DataFrame:
@@ -28,21 +27,30 @@ if __name__ == "__main__":
 
     # Drfter class for creating drift profiles
     vantor = Drifter()
-    
+
     # Simple client to register drift profiles
     client = VantorClient()
 
     # create fake data
     data = generate_data()
-    
-    # create config for population stability index
-    config = PsiDriftConfig(
+
+    # create psi profile
+    psi_config = PsiDriftConfig(
         name="test",
         repository="test",
         version="0.0.1",
     )
 
-    profile = vantor.create_drift_profile(data, config)
-    client.register_profile(profile)
+    psi_profile = vantor.create_drift_profile(data, psi_config)
+    client.register_profile(psi_profile)
+    psi_profile.save_to_json(path=Path("psi_profile.json"))
 
-    profile.save_to_json(path=Path("drift_profile.json"))
+    # create spc profile
+    spc_config = SpcDriftConfig(
+        name="test",
+        repository="test",
+        version="0.0.1",
+    )
+    spc_profile = vantor.create_drift_profile(data, spc_config)
+    client.register_profile(spc_profile)
+    spc_profile.save_to_json(path=Path("spc_profile.json"))

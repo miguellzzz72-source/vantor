@@ -1,13 +1,16 @@
-from fastapi import FastAPI, Request
-from vantor.queue import KafkaConfig, Feature, Features
-from vantor.integrations.fastapi import VantorRouter
-from vantor.drift import SpcDriftProfile, PsiDriftProfile
-from vantor.logging import RustyLogger, LoggingConfig, LogLevel
-from pydantic import BaseModel
+from pathlib import Path
+
 import numpy as np
+from fastapi import FastAPI, Request
+from pydantic import BaseModel
+from vantor.drift import PsiDriftProfile, SpcDriftProfile
+from vantor.integrations.fastapi import VantorRouter
+from vantor.logging import LoggingConfig, LogLevel, RustyLogger
+from vantor.queue import Feature, Features, KafkaConfig
 
 # Sets up logging for tests
 RustyLogger.setup_logging(LoggingConfig(log_level=LogLevel.Debug))
+
 
 class Response(BaseModel):
     message: str
@@ -30,25 +33,31 @@ class PredictRequest(BaseModel):
         )
 
 
-def setup_router() -> VantorRouter:
+def setup_psi_router() -> VantorRouter:
     # setup kafka
     config = KafkaConfig()
+    return VantorRouter(
+        drift_profile=PsiDriftProfile.from_file(Path("psi_profile.json")),
+        config=config,
+    )
     
-    # load profile 
-    # need to add this method to the PsiDriftProfile class
-    # PsiDriftProfile.from_file("examples/psi_drift_profile.json")
-    with open("drift_profile.json", "r") as f:
-       drift_profile =  PsiDriftProfile.model_validate_json(f.read())
-    
-    
-    return  VantorRouter(drift_profile=drift_profile, config=config)
-    
-    
-app = FastAPI(title="Example Drift App")
-vantor_router = setup_router()
+def setup_spc_router() -> VantorRouter:
+    # setup kafka
+    config = KafkaConfig()
+    return VantorRouter(
+        drift_profile=SpcDriftProfile.from_file(Path("spc_profile.json")),
+        config=config,
+    )
 
-@vantor_router.get("/predict", response_model=Response)
-async def predict(request: Request) -> Response:
+
+app = FastAPI(title="Example Drift App")
+psi_router = setup_psi_router()
+spc_router = setup_spc_router()
+
+
+
+@psi_router.get("/psi_predict", response_model=Response)
+async def psi_predict(request: Request) -> Response:
     payload = PredictRequest(
         feature_0=np.random.rand(),
         feature_1=np.random.rand(),
@@ -58,4 +67,17 @@ async def predict(request: Request) -> Response:
     request.state.vantor_data = payload.to_features()
     return Response(message="success")
 
-app.include_router(vantor_router)
+@spc_router.get("/spc_predict", response_model=Response)
+async def spc_predict(request: Request) -> Response:
+    payload = PredictRequest(
+        feature_0=np.random.rand(),
+        feature_1=np.random.rand(),
+        feature_2=np.random.rand(),
+        feature_3=np.random.rand(),
+    )
+    request.state.vantor_data = payload.to_features()
+    return Response(message="success")
+
+
+app.include_router(psi_router)
+app.include_router(spc_router)
