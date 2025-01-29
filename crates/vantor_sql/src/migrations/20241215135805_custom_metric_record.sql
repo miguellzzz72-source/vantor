@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT exists custom_metrics (
+CREATE TABLE IF NOT exists vantor.custom_metrics (
     created_at timestamp not null default (timezone('utc', now())),
     name varchar(256) not null,
     repository varchar(256) not null,
@@ -9,12 +9,12 @@ CREATE TABLE IF NOT exists custom_metrics (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON custom_metrics (name, repository, version, created_at);
+CREATE INDEX ON vantor.custom_metrics (name, repository, version, created_at);
 
-SELECT create_parent(
-               'public.custom_metrics',
+SELECT vantor.create_parent(
+               'vantor.custom_metrics',
                'created_at',
                '1 day'
 );
 
-UPDATE part_config SET retention = '7 days' WHERE parent_table = 'custom_metrics';
+UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.custom_metrics';

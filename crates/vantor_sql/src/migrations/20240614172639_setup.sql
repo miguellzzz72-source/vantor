@@ -1,8 +1,9 @@
 -- Migrations
-CREATE EXTENSION if not exists pg_partman;
+
+CREATE EXTENSION if not exists pg_partman SCHEMA vantor;
 CREATE EXTENSION if not exists pg_cron;
 
-CREATE TABLE IF NOT exists drift (
+CREATE TABLE IF NOT exists vantor.drift (
   created_at timestamp not null default (timezone('utc', now())),
   name varchar(256),
   repository varchar(256),
@@ -13,18 +14,18 @@ CREATE TABLE IF NOT exists drift (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON drift (name, repository, version, created_at);
+CREATE INDEX ON vantor.drift (name, repository, version, created_at);
 
-SELECT create_parent(
-    'public.drift', 
+SELECT vantor.create_parent(
+    'vantor.drift',
     'created_at',
     '1 day'
 );
 
-UPDATE part_config SET retention = '7 days' WHERE parent_table = 'drift';
+UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.drift';
 
 -- Create table for service drift configuration
-CREATE table IF NOT exists drift_profile (
+CREATE table IF NOT exists vantor.drift_profile (
   created_at timestamp not null default (timezone('utc', now())),
   updated_at timestamp not null default (timezone('utc', now())),
   name varchar(256),

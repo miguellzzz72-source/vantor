@@ -902,22 +902,22 @@ mod tests {
         sqlx::raw_sql(
             r#"
             DELETE 
-            FROM drift;
+            FROM vantor.drift;
 
             DELETE 
-            FROM observability_metrics;
+            FROM vantor.observability_metrics;
 
             DELETE
-            FROM custom_metrics;
+            FROM vantor.custom_metrics;
 
             DELETE
-            FROM drift_alerts;
+            FROM vantor.drift_alerts;
 
             DELETE
-            FROM drift_profile;
+            FROM vantor.drift_profile;
 
             DELETE
-            FROM observed_bin_count;
+            FROM vantor.observed_bin_count;
             "#,
         )
         .fetch_all(pool)
