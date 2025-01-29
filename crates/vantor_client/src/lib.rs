@@ -31,7 +31,7 @@ pub use vantor_types::{
 };
 
 pub use crate::http::VantorClient;
-pub use queue::{VantorQueue, DriftTransportConfig};
+pub use queue::{DriftTransportConfig, VantorQueue};
 pub use vantor_contracts::{DriftAlertRequest, DriftRequest, ProfileStatusRequest};
 pub use vantor_drift::{
     psi::{PsiFeatureQueue, PsiMonitor},
