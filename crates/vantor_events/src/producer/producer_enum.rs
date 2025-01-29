@@ -11,9 +11,9 @@ pub use crate::producer::rabbitmq::RabbitMQConfig;
 use pyo3::prelude::*;
 use vantor_error::{PyVantorError, VantorError};
 use vantor_types::ServerRecords;
-use tracing_subscriber::field::debug;
 use std::sync::Arc;
 use tracing::debug;
+use tracing_subscriber::field::debug;
 
 #[derive(Clone)]
 pub enum ProducerEnum {
