@@ -4,10 +4,9 @@ import numpy as np
 from config import config
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
-from vantor.drift import PsiDriftProfile, SpcDriftProfile
 from vantor.integrations.fastapi import VantorRouter
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
-from vantor.queue import DriftTransportConfig, Feature, Features, KafkaConfig
+from vantor.queue import DriftTransportConfig, Feature, Features
 
 # Sets up logging for tests
 RustyLogger.setup_logging(LoggingConfig(log_level=LogLevel.Debug))

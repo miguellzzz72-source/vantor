@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from pydantic import BaseModel
 from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile
 from vantor.integrations.fastapi import VantorRouter
-from vantor.queue import Feature, Features, KafkaConfig
+from vantor.queue import DriftTransportConfig, Feature, Features, KafkaConfig
 
 
 def generate_data() -> pd.DataFrame:
@@ -69,12 +69,23 @@ def client(
     config = KafkaConfig()
     app = FastAPI()
 
+    transport = DriftTransportConfig(
+        id="test",
+        config=config,
+        drift_profile=drift_profile,
+    )
+
     # define vantor router
-    vantor_router = VantorRouter(drift_profile=drift_profile, config=config)
+    vantor_router = VantorRouter([transport])
 
     @vantor_router.post("/predict", response_model=TestResponse)
     async def predict(request: Request, payload: PredictRequest) -> TestResponse:
         request.state.vantor_data = payload.to_features()
+
+        request.state.vantor_data = {
+            transport.id: payload.to_features(),
+        }
+
         return TestResponse(message="success")
 
     app.include_router(vantor_router)

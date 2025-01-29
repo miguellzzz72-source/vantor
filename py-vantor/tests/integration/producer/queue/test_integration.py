@@ -23,6 +23,7 @@ from vantor.drift import (
 )
 from vantor.queue import (
     CustomMetricServerRecord,
+    DriftTransportConfig,
     Feature,
     Features,
     KafkaConfig,
@@ -32,7 +33,6 @@ from vantor.queue import (
     VantorQueue,
     ServerRecord,
     ServerRecords,
-    DriftTransportConfig,
 )
 from vantor.types import DriftType
 
@@ -52,7 +52,6 @@ def test_psi_monitor_pandas_http(
 ):
     vantor = Drifter()
     client = VantorClient()
-
 
     profile = vantor.create_drift_profile(pandas_dataframe, psi_drift_config)
     client.register_profile(profile)
