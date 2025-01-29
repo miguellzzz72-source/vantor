@@ -32,6 +32,7 @@ from vantor.queue import (
     VantorQueue,
     ServerRecord,
     ServerRecords,
+    DriftTransportConfig,
 )
 from vantor.types import DriftType
 
@@ -52,10 +53,12 @@ def test_psi_monitor_pandas_http(
     vantor = Drifter()
     client = VantorClient()
 
+
     profile = vantor.create_drift_profile(pandas_dataframe, psi_drift_config)
     client.register_profile(profile)
 
-    queue = VantorQueue(drift_profile=profile, config=HTTPConfig())
+    config = DriftTransportConfig(id="test", config=HTTPConfig(), drift_profile=profile)
+    queue = VantorQueue(config)
     records = pandas_dataframe.to_dict(orient="records")
 
     for record in records:
@@ -94,7 +97,8 @@ def test_spc_monitor_pandas_kafka(
     profile = vantor.create_drift_profile(pandas_dataframe, drift_config)
     client.register_profile(profile)
 
-    queue = VantorQueue(drift_profile=profile, config=KafkaConfig())
+    config = DriftTransportConfig(id="test", config=KafkaConfig(), drift_profile=profile)
+    queue = VantorQueue(config)
     records = pandas_dataframe.to_dict(orient="records")
 
     for record in records:
