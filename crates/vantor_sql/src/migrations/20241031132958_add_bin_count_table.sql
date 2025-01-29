@@ -10,7 +10,7 @@ CREATE TABLE IF NOT exists vantor.observed_bin_count (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.observed_bin_count (name, repository, version, created_at, feature);
+CREATE INDEX ON vantor.observed_bin_count (name, repository, version, created_at, feature, bin_id);
 
 SELECT vantor.create_parent(
                'vantor.observed_bin_count',

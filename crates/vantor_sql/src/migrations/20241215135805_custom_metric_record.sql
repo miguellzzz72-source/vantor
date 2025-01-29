@@ -9,7 +9,7 @@ CREATE TABLE IF NOT exists vantor.custom_metrics (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.custom_metrics (name, repository, version, created_at);
+CREATE INDEX ON vantor.custom_metrics (name, repository, version, created_at, metric);
 
 SELECT vantor.create_parent(
                'vantor.custom_metrics',
