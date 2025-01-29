@@ -1,6 +1,6 @@
 SELECT
 DISTINCT feature
-FROM drift
+FROM vantor.drift
 WHERE
    1=1
    AND name = $1
