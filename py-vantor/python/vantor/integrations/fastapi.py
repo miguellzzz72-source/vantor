@@ -3,14 +3,7 @@ from contextlib import asynccontextmanager
 from typing import Any, AsyncGenerator, Awaitable, Callable, Dict, List
 
 from pydantic import BaseModel
-from vantor.client import HTTPConfig
-from vantor.drift import PsiDriftProfile, SpcDriftProfile
-from vantor.queue import (
-    DriftTransportConfig,
-    KafkaConfig,
-    RabbitMQConfig,
-    VantorQueue,
-)
+from vantor.queue import DriftTransportConfig, VantorQueue
 
 try:
     from fastapi import APIRouter, BackgroundTasks, FastAPI, Request
@@ -20,11 +13,6 @@ except ImportError as exc:
         """FastAPI is not installed as a vantor extra. 
         Install vantor with the fastapi extra (vantor[fastapi]) to use the FastAPI integration."""
     ) from exc
-
-
-class ApiProfile(BaseModel):
-    profile: SpcDriftProfile | PsiDriftProfile
-    producer_config: KafkaConfig | HTTPConfig | RabbitMQConfig
 
 
 class VantorMixin:
@@ -52,7 +40,7 @@ class VantorMixin:
             background_tasks = BackgroundTasks()
 
             for t in self._queue:
-                background_tasks.add_task(self._queue[t].insert, getattr(request.state, f"vantor_{t}"))
+                background_tasks.add_task(self._queue[t].insert, request.state.vantor_data[t])
 
             response.background = background_tasks
 

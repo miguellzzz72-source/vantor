@@ -2,10 +2,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from vantor.alert import SpcAlertConfig
 from vantor.client import VantorClient
 from vantor.drift import Drifter, PsiDriftConfig, SpcDriftConfig
-from vantor.types import CommonCrons
 
 
 def generate_data() -> pd.DataFrame:
