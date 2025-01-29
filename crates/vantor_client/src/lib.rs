@@ -14,7 +14,7 @@ pub use vantor_types::{
     custom::{
         AlertThreshold, BinnedCustomMetric, BinnedCustomMetricStats, BinnedCustomMetrics,
         CustomDriftProfile, CustomMetric, CustomMetricAlertCondition, CustomMetricAlertConfig,
-        CustomMetricDriftConfig,
+        CustomMetricDriftConfig
     },
     psi::{
         Bin, BinnedPsiFeatureMetrics, BinnedPsiMetric, PsiAlertConfig, PsiDriftConfig, PsiDriftMap,
@@ -27,7 +27,7 @@ pub use vantor_types::{
     },
     AlertDispatchType, CustomMetricServerRecord, DataType, DriftProfile, DriftType, Feature,
     FeatureMap, Features, LatencyMetrics, ObservabilityMetrics, PsiServerRecord, RecordType,
-    RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval,
+    RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval, Metric, Metrics,
 };
 
 pub use crate::http::VantorClient;
@@ -36,6 +36,7 @@ pub use vantor_contracts::{DriftAlertRequest, DriftRequest, ProfileStatusRequest
 pub use vantor_drift::{
     psi::{PsiFeatureQueue, PsiMonitor},
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
+    custom::CustomMetricFeatureQueue,
     utils::CategoricalFeatureHelpers,
 };
 pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
