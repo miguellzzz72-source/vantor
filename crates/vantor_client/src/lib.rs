@@ -26,14 +26,15 @@ pub use vantor_types::{
         SpcFeatureDriftProfile,
     },
     AlertDispatchType, CustomMetricServerRecord, DataType, DriftProfile, DriftType, Feature,
-    FeatureMap, Features, LatencyMetrics, ObservabilityMetrics, PsiServerRecord, RecordType,
-    RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval,
+    FeatureMap, Features, LatencyMetrics, Metric, Metrics, ObservabilityMetrics, PsiServerRecord,
+    RecordType, RouteMetrics, ServerRecord, ServerRecords, SpcServerRecord, TimeInterval,
 };
 
 pub use crate::http::VantorClient;
-pub use queue::VantorQueue;
+pub use queue::{DriftTransportConfig, VantorQueue};
 pub use vantor_contracts::{DriftAlertRequest, DriftRequest, ProfileStatusRequest};
 pub use vantor_drift::{
+    custom::CustomMetricFeatureQueue,
     psi::{PsiFeatureQueue, PsiMonitor},
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcFeatureQueue, SpcMonitor},
     utils::CategoricalFeatureHelpers,

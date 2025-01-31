@@ -2,20 +2,20 @@ use chrono::{NaiveDateTime, Utc};
 use pyo3::prelude::*;
 use vantor_drift::psi::PsiFeatureQueue;
 use vantor_error::VantorError;
-use vantor_events::producer::VantorProducer;
+use vantor_events::producer::RustVantorProducer;
 use vantor_types::psi::PsiDriftProfile;
 use vantor_types::Features;
 use std::sync::Arc;
 use tokio::sync::{watch, Mutex};
 use tokio::time::{self, Duration};
-use tracing::{error, info};
+use tracing::{debug, error, info, info_span, instrument, Instrument};
 
 const PSI_MAX_QUEUE_SIZE: usize = 1000;
 
 #[pyclass]
 pub struct PsiQueue {
     queue: Arc<Mutex<PsiFeatureQueue>>,
-    producer: VantorProducer,
+    producer: RustVantorProducer,
     count: usize,
     last_publish: NaiveDateTime,
     stop_tx: Option<watch::Sender<()>>,
@@ -36,7 +36,7 @@ impl PsiQueue {
         // This runtime needs to be separate from the producer runtime
         let rt = Arc::new(tokio::runtime::Runtime::new().unwrap());
 
-        let producer = VantorProducer::new(config)?;
+        let producer = rt.block_on(async { RustVantorProducer::new(config).await })?;
 
         let (stop_tx, stop_rx) = watch::channel(());
 
@@ -49,11 +49,13 @@ impl PsiQueue {
             rt: rt.clone(),
         };
 
+        debug!("Starting Background Task");
         psi_queue.start_background_task(queue, stop_rx)?;
 
         Ok(psi_queue)
     }
 
+    #[instrument(skip(self), name = "Insert")]
     pub fn insert(&mut self, features: Features) -> Result<(), VantorError> {
         {
             let mut queue = self.queue.blocking_lock();
@@ -72,6 +74,7 @@ impl PsiQueue {
         }
 
         if self.count >= PSI_MAX_QUEUE_SIZE {
+            debug!("Queue is full, publishing drift records");
             let publish = self._publish();
 
             // silently fail if publish fails
@@ -95,7 +98,8 @@ impl PsiQueue {
         let records = queue.create_drift_records()?;
 
         if !records.records.is_empty() {
-            self.producer.publish(records)?;
+            self.rt
+                .block_on(async { self.producer.publish(records).await })?;
             queue.clear_queue();
             self.last_publish = Utc::now().naive_utc();
         }
@@ -104,10 +108,13 @@ impl PsiQueue {
     }
 
     pub fn flush(&mut self) -> Result<(), VantorError> {
+        // publish any remaining drift records
+        self._publish()?;
+
         if let Some(stop_tx) = self.stop_tx.take() {
             let _ = stop_tx.send(());
         }
-        self.producer.flush()
+        self.rt.block_on(async { self.producer.flush().await })
     }
 }
 
@@ -119,18 +126,23 @@ impl PsiQueue {
     ) -> Result<(), VantorError> {
         let queue = queue.clone();
         let mut producer = self.producer.clone();
-        let last_publish = self.last_publish;
+        let mut last_publish = self.last_publish;
         let handle = self.rt.clone();
 
         // spawn the background task using the already cloned handle
-        handle.spawn(async move {
+        let future = async move {
             loop {
                 tokio::select! {
+
                     _ = time::sleep(Duration::from_secs(2)) => {
+
+
+                        debug!("Checking for records");
                         let now = Utc::now().naive_utc();
                         let elapsed = now - last_publish;
 
                         if elapsed.num_seconds() >= 30 {
+                            debug!("Locking queue");
                             let mut queue = queue.lock().await;
 
                             let records = match queue.create_drift_records() {
@@ -141,21 +153,35 @@ impl PsiQueue {
                                 }
                             };
 
-                            if let Err(e) = producer.publish(records) {
-                                error!("Failed to publish drift records: {:?}", e.to_string());
-                                continue;
+                            match !records.is_empty() {
+                                true => {
+                                    debug!("Publishing drift records");
+                                    if let Err(e) = producer.publish(records).await {
+                                        error!("Failed to publish drift records: {:?}", e.to_string());
+                                    }
+                                }
+                                false => {
+                                    debug!("No drift records to publish");
+                                }
                             }
 
                             queue.clear_queue();
+                            last_publish = now;
                         }
                     },
                     _ = stop_rx.changed() => {
                         info!("Stopping background task");
+                        if let Err(e) = producer.flush().await {
+                            error!("Failed to flush producer: {:?}", e.to_string());
+                        }
                         break;
                     }
                 }
             }
-        });
+        };
+
+        handle.spawn(future.instrument(info_span!("PSI Background Polling")));
+
         Ok(())
     }
 }
