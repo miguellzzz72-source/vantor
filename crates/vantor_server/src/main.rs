@@ -9,8 +9,9 @@ use axum::Router;
 use vantor_drift::DriftExecutor;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::PostgresClient;
+use tracing_subscriber::field::debug;
 use std::sync::Arc;
-use tracing::{error, info, span, Instrument, Level};
+use tracing::{error, info, span, Instrument, Level, debug};
 
 #[cfg(feature = "kafka")]
 use vantor_events::consumer::kafka::startup_kafka;
@@ -50,8 +51,11 @@ async fn setup_polling_workers(config: &VantorServerConfig) -> Result<(), anyhow
             .await
             .with_context(|| "Failed to create Postgres client")?;
 
+
         let future = async move {
             let mut drift_executor = DriftExecutor::new(db_client);
+
+            debug!("Starting drift executor");
             loop {
                 if let Err(e) = drift_executor
                     .poll_for_tasks()
