@@ -17,7 +17,6 @@ WORKDIR /app
 
 ARG VANTOR_SERVER_BINARY
 
-COPY ${VANTOR_SERVER_BINARY} /vantor-server
-
+COPY ${VANTOR_SERVER_BINARY} ./vantor-server
 
 CMD ["./vantor-server"]
