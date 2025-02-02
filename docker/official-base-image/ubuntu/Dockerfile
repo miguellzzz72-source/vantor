@@ -20,6 +20,4 @@ ARG VANTOR_SERVER_BINARY
 COPY ${VANTOR_SERVER_BINARY} /vantor-server
 
 
-EXPOSE 8080
-
 CMD ["./vantor-server"]
