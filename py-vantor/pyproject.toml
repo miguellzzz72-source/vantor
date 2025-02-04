@@ -7,9 +7,12 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: PyPy",
 ]
 dynamic = ["version"]
-version = "0.4.4"
+version = "0.4.5"
 description = ""
-authors = [{name = "João", email = "<support@vantor.dev>"}]
+authors = [
+    {name = "João", email = "<support@vantor.dev>"},
+    {name = "miguellzzz72-source", email = "<support@vantor.dev>"}
+]
 readme = "README.md"
 dependencies = []
 
