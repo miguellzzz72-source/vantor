@@ -173,10 +173,10 @@ impl VantorClient {
         )?;
 
         if response.status().is_client_error() || response.status().is_server_error() {
-            return Err(PyVantorError::new_err(format!(
+            Err(PyVantorError::new_err(format!(
                 "Failed to get drift data. Status: {:?}",
                 response.status()
-            )))?;
+            )))?
         } else {
             let body: serde_json::Value = response.json().map_err(|e| {
                 error!(
@@ -196,7 +196,7 @@ impl VantorClient {
                 VantorError::Error(e.to_string())
             })?;
 
-            return Ok(results);
+            Ok(results)
         }
     }
 
