@@ -13,7 +13,7 @@ description = "Rust Vantor server logic"
 
 [dependencies]
 vantor-error = { workspace = true }
-vantor-events = { workspace = true, features = ["kafka", "rabbitmq", "sql"], default-features = false }
+vantor-events = { workspace = true, features = ["kafka", "rabbitmq", "sql"], default-features = false } 
 vantor-types = { workspace = true }
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
@@ -52,6 +52,7 @@ tower = { version = "0.*", features = ["util"] }
 
 [features]
 default = []
+kafka-vendored = ["vantor-events/kafka-vendored"]
 kafka = ["vantor-events/kafka"]
 rabbitmq = ["vantor-events/rabbitmq"]
 
