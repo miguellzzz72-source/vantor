@@ -34,7 +34,6 @@ serde_json = { workspace = true }
 sqlx = { workspace = true }
 time = { workspace = true }
 tokio = { workspace = true }
-tokio-util = { workspace = true }
 tower-http = { workspace = true }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true}
@@ -53,6 +52,7 @@ tower = { version = "0.*", features = ["util"] }
 
 [features]
 default = []
+kafka-vendored = ["vantor-events/kafka-vendored"]
 kafka = ["vantor-events/kafka"]
 rabbitmq = ["vantor-events/rabbitmq"]
 
