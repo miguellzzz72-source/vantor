@@ -6,7 +6,7 @@ use vantor_error::{PyVantorError, VantorError};
 use vantor_events::producer::http::{HTTPClient, HTTPConfig, RequestType, Routes};
 use vantor_types::{
     alert::Alert, custom::BinnedCustomMetrics, psi::BinnedPsiFeatureMetrics, spc::SpcDriftFeatures,
-    DriftType, ProfileFuncs,
+    DriftProfile, DriftType, ProfileFuncs,
 };
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -20,13 +20,12 @@ pub struct VantorClient {
     client: HTTPClient,
     rt: Arc<Runtime>,
 }
-
 #[pymethods]
 impl VantorClient {
     #[new]
     #[pyo3(signature = (config=None))]
     pub fn new(config: Option<&Bound<'_, PyAny>>) -> PyResult<Self> {
-        let rt = Arc::new(tokio::runtime::Runtime::new().unwrap());
+        let rt = Arc::new(Runtime::new()?);
 
         let config = config.map_or(Ok(HTTPConfig::default()), |unwrapped| {
             if unwrapped.is_instance_of::<HTTPConfig>() {
@@ -41,6 +40,7 @@ impl VantorClient {
         let client = rt
             .block_on(async { HTTPClient::new(config).await })
             .map_err(|e| PyVantorError::new_err(e.to_string()))?;
+
         Ok(VantorClient { client, rt })
     }
 
@@ -239,45 +239,7 @@ impl VantorClient {
             request.name, request.repository, request.version, request.drift_type
         );
 
-        let query_string =
-            serde_qs::to_string(&request).map_err(|e| PyVantorError::new_err(e.to_string()))?;
-
-        let results: Result<serde_json::Value, VantorError> = self.rt.block_on(async {
-            let response = self
-                .client
-                .request_with_retry(
-                    Routes::Profile,
-                    RequestType::Get,
-                    None,
-                    Some(query_string),
-                    None,
-                )
-                .await?;
-
-            if response.status().is_client_error() || response.status().is_server_error() {
-                Err(PyVantorError::new_err(format!(
-                    "Failed to get profile. Status: {:?}",
-                    response.status()
-                )))?
-            } else {
-                let body = response.bytes().await.map_err(|e| {
-                    error!("Failed to get profile for {:?}. Error: {:?}", &request, e);
-                    VantorError::Error(e.to_string())
-                })?;
-
-                let data: serde_json::Value = serde_json::from_slice(&body).map_err(|e| {
-                    error!(
-                        "Failed to parse profile response for {:?}. Error: {:?}",
-                        &request, e
-                    );
-                    VantorError::Error(e.to_string())
-                })?;
-
-                Ok(data)
-            }
-        });
-
-        let profile = results.map_err(|e| PyVantorError::new_err(e.to_string()))?;
+        let profile = self.get_drift_profile(request)?;
 
         ProfileFuncs::save_to_json(profile, path.clone(), &filename)?;
 
@@ -415,5 +377,66 @@ impl VantorClient {
         })?;
 
         Ok(results.into_bound_py_any(py).unwrap())
+    }
+
+    // TODO look into building an internal client responsible for making http calls to vantor-server, we can share this between the pyclient and internal rust calls
+    pub fn get_drift_profile(
+        &mut self,
+        request: GetProfileRequest,
+    ) -> Result<DriftProfile, VantorError> {
+        let query_string =
+            serde_qs::to_string(&request).map_err(|e| PyVantorError::new_err(e.to_string()))?;
+
+        let results: Result<serde_json::Value, VantorError> = self.rt.block_on(async {
+            let response = self
+                .client
+                .request_with_retry(
+                    Routes::Profile,
+                    RequestType::Get,
+                    None,
+                    Some(query_string),
+                    None,
+                )
+                .await?;
+
+            if response.status().is_client_error() || response.status().is_server_error() {
+                Err(PyVantorError::new_err(format!(
+                    "Failed to get profile. Status: {:?}",
+                    response.status()
+                )))?
+            } else {
+                let body = response.bytes().await.map_err(|e| {
+                    error!("Failed to get profile for {:?}. Error: {:?}", &request, e);
+                    VantorError::Error(e.to_string())
+                })?;
+
+                let data: serde_json::Value = serde_json::from_slice(&body).map_err(|e| {
+                    error!(
+                        "Failed to parse profile response for {:?}. Error: {:?}",
+                        &request, e
+                    );
+                    VantorError::Error(e.to_string())
+                })?;
+
+                Ok(data)
+            }
+        });
+
+        let profile = results
+            .map_err(|e| VantorError::Error(format!("Failed to download profile: {}", e)))?;
+
+        let drift_profile = match request.drift_type {
+            DriftType::Spc => DriftProfile::Spc(
+                serde_json::from_value(profile).map_err(|_| VantorError::DeSerializeError)?,
+            ),
+            DriftType::Psi => DriftProfile::Psi(
+                serde_json::from_value(profile).map_err(|_| VantorError::DeSerializeError)?,
+            ),
+            DriftType::Custom => DriftProfile::Custom(
+                serde_json::from_value(profile).map_err(|_| VantorError::DeSerializeError)?,
+            ),
+        };
+
+        Ok(drift_profile)
     }
 }

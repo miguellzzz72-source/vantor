@@ -102,11 +102,12 @@ impl HTTPConfig {
 impl Default for HTTPConfig {
     fn default() -> Self {
         HTTPConfig {
-            server_url: "http://localhost:8000/vantor".to_string(),
+            server_url: std::env::var("VANTOR_SERVER_URL")
+                .unwrap_or_else(|_| "http://localhost:8000/vantor".to_string()),
             use_auth: false,
-            username: "admin".to_string(),
-            password: "admin".to_string(),
-            auth_token: "".to_string(),
+            username: std::env::var("VANTOR_USERNAME").unwrap_or_else(|_| "admin".to_string()),
+            password: std::env::var("VANTOR_PASSWORD").unwrap_or_else(|_| "admin".to_string()),
+            auth_token: std::env::var("VANTOR_AUTH_TOKEN").unwrap_or_else(|_| "".to_string())
         }
     }
 }
