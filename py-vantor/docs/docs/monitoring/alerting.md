@@ -143,7 +143,7 @@ config = SpcDriftConfig(
 ```
 
 
-::: vantor._vantor.SpcAlertRule
+::: vantor.alert.SpcAlertRule
     options:
         show_root_heading: true
         heading_level: 3
