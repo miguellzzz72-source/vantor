@@ -4,8 +4,7 @@ import pytest
 from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
-
-from vantor.client import VantorClient, GetProfileRequest
+from vantor.client import GetProfileRequest, VantorClient
 from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile
 from vantor.integrations.fastapi import VantorRouter
 from vantor.queue import DriftTransportConfig, Feature, Features, KafkaConfig
@@ -44,6 +43,7 @@ def drift_profile():
     # create drift profile
     profile = drifter.create_drift_profile(data, config)
 
+    # register the profile so we can obtain it during our drift transport configuration
     VantorClient().register_profile(profile)
 
     return profile
@@ -85,8 +85,8 @@ def client(
             name=drift_profile.config.name,
             repository=drift_profile.config.repository,
             version=drift_profile.config.version,
-            drift_type=drift_profile.config.drift_type
-        )
+            drift_type=drift_profile.config.drift_type,
+        ),
     )
 
     # define vantor router
