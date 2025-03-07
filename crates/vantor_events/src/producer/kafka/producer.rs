@@ -39,11 +39,14 @@ pub mod kafka_producer {
                     .await
                     .map_err(|e| VantorError::Error(e.to_string()))
                 {
-                    Ok(_) => break,
+                    Ok(_) => {
+                        println!("sending kafka message");
+                        break},
                     Err(e) => {
                         retries -= 1;
                         if retries == 0 {
                             return {
+                                println!("kafka producer failed to produce message");
                                 error!("Failed to send message to kafka: {:?}", e.to_string());
                                 Err(VantorError::Error(format!(
                                     "Failed to send message to kafka: {:?}",

@@ -9,10 +9,11 @@ from vantor.client import (
     BinnedSpcFeatureMetrics,
     DriftAlertRequest,
     DriftRequest,
+    GetProfileRequest,
     HTTPConfig,
     ProfileStatusRequest,
     VantorClient,
-    TimeInterval, GetProfileRequest,
+    TimeInterval,
 )
 from vantor.drift import (
     CustomMetric,
@@ -37,8 +38,8 @@ semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 10
 
 
 def test_psi_monitor_pandas_http(
-        pandas_dataframe: pd.DataFrame,
-        psi_drift_config: PsiDriftConfig,
+    pandas_dataframe: pd.DataFrame,
+    psi_drift_config: PsiDriftConfig,
 ):
     vantor = Drifter()
     client = VantorClient()
@@ -46,7 +47,7 @@ def test_psi_monitor_pandas_http(
     profile = vantor.create_drift_profile(pandas_dataframe, psi_drift_config)
     client.register_profile(profile)
 
-    config = DriftTransportConfig(id="test", config=HTTPConfig(), drift_profile=profile)
+    config = DriftTransportConfig(id="test", config=HTTPConfig())
     queue = VantorQueue(config)
     records = pandas_dataframe.to_dict(orient="records")
 
@@ -77,8 +78,8 @@ def test_psi_monitor_pandas_http(
 
 
 def test_spc_monitor_pandas_kafka(
-        pandas_dataframe: pd.DataFrame,
-        drift_config: SpcDriftConfig,
+    pandas_dataframe: pd.DataFrame,
+    drift_config: SpcDriftConfig,
 ):
     vantor = Drifter()
     client = VantorClient()
@@ -86,7 +87,7 @@ def test_spc_monitor_pandas_kafka(
     profile = vantor.create_drift_profile(pandas_dataframe, drift_config)
     client.register_profile(profile)
 
-    config = DriftTransportConfig(id="test", config=KafkaConfig(), drift_profile=profile)
+    config = DriftTransportConfig(id="test", config=KafkaConfig())
     queue = VantorQueue(config)
     records = pandas_dataframe.to_dict(orient="records")
 
@@ -136,7 +137,7 @@ def test_custom_monitor_pandas_rabbitmq():
 
     profile = vantor.create_drift_profile(data=metrics, config=drift_config)
     client.register_profile(profile)
-    config = DriftTransportConfig(id="test", config=RabbitMQConfig(), drift_profile=profile)
+    config = DriftTransportConfig(id="test", config=RabbitMQConfig())
     queue = VantorQueue(config)
 
     for i in range(0, 30):
@@ -184,9 +185,10 @@ def test_custom_monitor_pandas_rabbitmq():
 
     assert len(alerts) > 0
 
+
 def test_drift_transport_config_no_profile_provided(
-        pandas_dataframe: pd.DataFrame,
-        psi_drift_config: PsiDriftConfig,
+    pandas_dataframe: pd.DataFrame,
+    psi_drift_config: PsiDriftConfig,
 ):
     vantor = Drifter()
     client = VantorClient()
@@ -202,7 +204,7 @@ def test_drift_transport_config_no_profile_provided(
             repository=profile.config.repository,
             version=profile.config.version,
             drift_type=profile.config.drift_type,
-        )
+        ),
     )
     queue = VantorQueue(config)
     assert queue is not None
