@@ -4,6 +4,7 @@ import pytest
 from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 from pydantic import BaseModel
+from vantor.alert import SpcAlertConfig
 from vantor.client import GetProfileRequest, VantorClient
 from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile
 from vantor.integrations.fastapi import VantorRouter
@@ -34,7 +35,7 @@ def drift_profile():
         repository="vantor",
         name="model",
         version="0.1.0",
-        features_to_monitor=data.columns,
+        alert_config=SpcAlertConfig(features_to_monitor=data.columns.tolist()),
     )
 
     # create drifter
