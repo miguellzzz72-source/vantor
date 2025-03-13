@@ -1,8 +1,11 @@
-from vantor.types import CommonCrons
-
 # PSI Alert Configuration
 
+---
+
+!!! info "vantor.alert.PsiAlertConfig"
 Configure how you and your team want to be alerted in the event of model drift using `PsiAlertConfig`.
+
+---
 
 ```py
 from vantor.alert import PsiAlertConfig, SlackDispatchConfig

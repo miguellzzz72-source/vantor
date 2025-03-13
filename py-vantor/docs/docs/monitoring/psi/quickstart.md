@@ -18,7 +18,7 @@ export VANTOR_SERVER_URL=your_vantor_server_url
 ```
 
 ### Creating a Drift Profile
-To detect model drift, we first need to create a drift profile using your baseline dataset $Y_{b}$
+To detect model drift, we first need to create a drift profile using your baseline dataset $Y_{b}$, this is typically done at the time of training your model.
 ```python
 from vantor.alert import PsiAlertConfig, SlackDispatchConfig
 from vantor.client import VantorClient
