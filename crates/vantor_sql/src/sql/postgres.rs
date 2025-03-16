@@ -1030,7 +1030,7 @@ mod tests {
             FROM vantor.observed_bin_count;
 
              DELETE
-            FROM vantor_users;
+            FROM vantor.vantor_users;
             "#,
         )
         .fetch_all(pool)

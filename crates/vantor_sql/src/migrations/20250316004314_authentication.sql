@@ -1,6 +1,6 @@
 -- Add migration script here
 
-CREATE TABLE IF NOT EXISTS vantor_users (
+CREATE TABLE IF NOT EXISTS vantor.vantor_users (
     id SERIAL PRIMARY KEY,
     created_at TIMESTAMP DEFAULT (TIMEZONE('utc', NOW())),
     active BOOLEAN DEFAULT TRUE,
