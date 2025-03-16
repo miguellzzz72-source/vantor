@@ -1,1 +1,1 @@
-SELECT count(1) FROM vantor.vantor_users WHERE role = 'admin'
+SELECT username FROM vantor.vantor_users WHERE role = 'admin'
