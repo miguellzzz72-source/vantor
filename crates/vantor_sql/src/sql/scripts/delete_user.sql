@@ -1,0 +1,1 @@
+DELETE FROM vantor.vantor_users WHERE username = $1
