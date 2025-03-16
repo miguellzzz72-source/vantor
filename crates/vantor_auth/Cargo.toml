@@ -1,0 +1,18 @@
+[package]
+name = "vantor-auth"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+
+[lib]
+doctest = false
+
+[dependencies]
+password-auth = { workspace = true }
+jsonwebtoken = { workspace = true }
+rand = { workspace = true }
+serde = { workspace = true }
+
+vantor-error = { workspace = true }
+vantor-sql = { workspace = true }
+ 
