@@ -12,6 +12,7 @@ license = "MIT"
 description = "Rust Vantor server logic"
 
 [dependencies]
+vantor-auth = { workspace = true }
 vantor-error = { workspace = true }
 vantor-events = { workspace = true, features = ["kafka", "rabbitmq", "sql"], default-features = false } 
 vantor-types = { workspace = true }

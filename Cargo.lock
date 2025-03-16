@@ -3647,6 +3647,7 @@ dependencies = [
  "ndarray-rand",
  "rand 0.8.5",
  "rusty-logging",
+ "vantor-auth",
  "vantor-contracts",
  "vantor-dispatch",
  "vantor-drift",

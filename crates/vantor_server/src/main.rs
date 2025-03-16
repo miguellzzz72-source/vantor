@@ -191,6 +191,9 @@ mod tests {
             FROM vantor.drift_profile;
 
             DELETE
+            FROM vantor.vantor_users;
+
+            DELETE
             FROM vantor.observed_bin_count;
             "#,
         )

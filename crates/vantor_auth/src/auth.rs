@@ -3,7 +3,7 @@ use password_auth::verify_password;
 use rand::distributions::Alphanumeric;
 use rand::{thread_rng, Rng};
 use vantor_error::AuthError;
-use vantor_sql::schemas::schema::User;
+use vantor_sql::sql::schema::User;
 use serde::{Deserialize, Serialize};
 use std::time::{SystemTime, UNIX_EPOCH};
 
