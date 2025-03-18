@@ -203,7 +203,6 @@ class SpcDriftConfig:
         """
 
 class SpcDriftProfile:
-
     @property
     def vantor_version(self) -> str:
         """Return vantor version used to create DriftProfile"""
