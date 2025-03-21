@@ -104,6 +104,7 @@ impl VantorQueue {
         Ok(VantorQueue { queue, rt })
     }
 
+    #[allow(clippy::useless_conversion)]
     #[instrument(skip(self, entity), name = "Insert", level = "debug")]
     pub fn insert(&mut self, entity: &Bound<'_, PyAny>) -> PyResult<()> {
         self.rt
@@ -116,6 +117,7 @@ impl VantorQueue {
         Ok(())
     }
 
+    #[allow(clippy::useless_conversion)]
     #[instrument(skip_all, name = "Flush", level = "debug")]
     pub fn flush(&mut self) -> PyResult<()> {
         self.rt
@@ -138,7 +140,9 @@ impl VantorQueue {
             .map_err(|e| {
                 error!("Failed to flush queue: {:?}", e.to_string());
                 PyVantorError::new_err(e.to_string())
-            })
+            })?;
+
+        Ok(())
     }
 }
 

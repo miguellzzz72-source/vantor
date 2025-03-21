@@ -1,4 +1,3 @@
-#![allow(clippy::useless_conversion)]
 use pyo3::{prelude::*, IntoPyObjectExt};
 use vantor_contracts::{
     DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,
