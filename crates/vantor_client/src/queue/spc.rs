@@ -4,34 +4,30 @@ use vantor_error::VantorError;
 use vantor_events::producer::RustVantorProducer;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::Features;
-use std::sync::Arc;
 use tracing::{debug, error, instrument};
 
 pub struct SpcQueue {
     queue: SpcFeatureQueue,
     producer: RustVantorProducer,
     count: usize,
-    rt: Arc<tokio::runtime::Runtime>,
 }
 
 impl SpcQueue {
-    pub fn new(
+    pub async fn new(
         drift_profile: SpcDriftProfile,
         config: &Bound<'_, PyAny>,
     ) -> Result<Self, VantorError> {
-        let rt = Arc::new(tokio::runtime::Runtime::new().unwrap());
-        let producer = rt.block_on(async { RustVantorProducer::new(config).await })?;
+        let producer = RustVantorProducer::new(config).await?;
 
         Ok(SpcQueue {
             queue: SpcFeatureQueue::new(drift_profile),
             producer,
             count: 0,
-            rt,
         })
     }
 
-    #[instrument(skip(self, features), name = "SPC Insert", level = "debug")]
-    pub fn insert(&mut self, features: Features) -> Result<(), VantorError> {
+    #[instrument(skip_all, name = "Spc Insert", level = "debug")]
+    pub async fn insert(&mut self, features: Features) -> Result<(), VantorError> {
         let insert = self.queue.insert(features);
 
         // silently fail if insert fails
@@ -51,7 +47,7 @@ impl SpcQueue {
         );
 
         if self.count >= self.queue.drift_profile.config.sample_size {
-            let publish = self._publish();
+            let publish = self._publish().await;
 
             // silently fail if publish fails
             if publish.is_err() {
@@ -69,16 +65,15 @@ impl SpcQueue {
         Ok(())
     }
 
-    fn _publish(&mut self) -> Result<(), VantorError> {
+    async fn _publish(&mut self) -> Result<(), VantorError> {
         let records = self.queue.create_drift_records()?;
-        self.rt
-            .block_on(async { self.producer.publish(records).await })?;
+        self.producer.publish(records).await?;
         self.queue.clear_queue();
 
         Ok(())
     }
 
-    pub fn flush(&mut self) -> Result<(), VantorError> {
-        self.rt.block_on(async { self.producer.flush().await })
+    pub async fn flush(&mut self) -> Result<(), VantorError> {
+        self.producer.flush().await
     }
 }
