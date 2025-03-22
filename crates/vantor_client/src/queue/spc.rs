@@ -13,12 +13,10 @@ pub struct SpcQueue {
 }
 
 impl SpcQueue {
-    pub async fn new(
+    pub fn new(
         drift_profile: SpcDriftProfile,
-        config: &Bound<'_, PyAny>,
+        producer: RustVantorProducer,
     ) -> Result<Self, VantorError> {
-        let producer = RustVantorProducer::new(config).await?;
-
         Ok(SpcQueue {
             queue: SpcFeatureQueue::new(drift_profile),
             producer,
