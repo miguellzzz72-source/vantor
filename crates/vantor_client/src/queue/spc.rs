@@ -1,4 +1,3 @@
-use pyo3::prelude::*;
 use vantor_drift::spc::SpcFeatureQueue;
 use vantor_error::VantorError;
 use vantor_events::producer::RustVantorProducer;
