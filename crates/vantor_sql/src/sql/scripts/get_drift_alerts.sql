@@ -6,7 +6,7 @@ version,
 feature,
 alert,
 id,
-status
+active
 FROM vantor.drift_alerts
 WHERE
     1=1
