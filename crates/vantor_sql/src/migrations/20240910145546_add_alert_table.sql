@@ -14,10 +14,10 @@ CREATE TABLE IF NOT exists vantor.drift_alert (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.drift_alerts (name, repository, version, created_at);
+CREATE INDEX ON vantor.drift_alert (name, repository, version, created_at);
 
 SELECT vantor.create_parent(
-    'vantor.drift_alerts',
+    'vantor.drift_alert',
     'created_at',
     '1 day'
 );

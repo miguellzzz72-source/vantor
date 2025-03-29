@@ -43,7 +43,7 @@ pub async fn cleanup(pool: &Pool<Postgres>) -> Result<(), sqlx::Error> {
         FROM vantor.custom_metrics;
 
         DELETE
-        FROM vantor.drift_alerts;
+        FROM vantor.drift_alert;
 
         DELETE
         FROM vantor.drift_profile;

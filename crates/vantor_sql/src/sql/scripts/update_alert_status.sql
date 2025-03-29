@@ -1,4 +1,4 @@
-UPDATE vantor.drift_alerts
+UPDATE vantor.drift_alert
 SET 
     active = $2,
     updated_at = now()
