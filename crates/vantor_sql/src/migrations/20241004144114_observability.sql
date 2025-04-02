@@ -1,5 +1,5 @@
 -- Add migration script here
-CREATE TABLE IF NOT exists vantor.observability_metrics (
+CREATE TABLE IF NOT exists vantor.observability_metric (
   created_at timestamp not null default (timezone('utc', now())),
   space varchar(256) not null,
   name varchar(256) not null,
@@ -11,12 +11,12 @@ CREATE TABLE IF NOT exists vantor.observability_metrics (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.observability_metrics (name, space, version, created_at);
+CREATE INDEX ON vantor.observability_metric (name, space, version, created_at);
 
 SELECT vantor.create_parent(
-    'vantor.observability_metrics',
+    'vantor.observability_metric',
     'created_at',
     '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '14 days' WHERE parent_table = 'vantor.observability_metrics';
+UPDATE vantor.part_config SET retention = '14 days' WHERE parent_table = 'vantor.observability_metric';

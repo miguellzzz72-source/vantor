@@ -7,7 +7,7 @@ feature,
 alert,
 id,
 status
-FROM vantor.drift_alerts
+FROM vantor.drift_alert
 WHERE
     1=1
     AND version = $1

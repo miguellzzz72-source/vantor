@@ -1,5 +1,5 @@
 -- Add migration script here
-CREATE TABLE IF NOT exists vantor.drift_alerts (
+CREATE TABLE IF NOT exists vantor.drift_alert (
   created_at timestamp not null default (timezone('utc', now())),
   name varchar(256) not null,
   space varchar(256) not null,
@@ -12,13 +12,13 @@ CREATE TABLE IF NOT exists vantor.drift_alerts (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.drift_alerts (name, space, version, created_at);
+CREATE INDEX ON vantor.drift_alert (name, space, version, created_at);
 
 SELECT vantor.create_parent(
-    'vantor.drift_alerts',
+    'vantor.drift_alert',
     'created_at',
     '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '21 days' WHERE parent_table = 'vantor.alerts';
+UPDATE vantor.part_config SET retention = '21 days' WHERE parent_table = 'vantor.alert';
 

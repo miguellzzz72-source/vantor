@@ -921,13 +921,13 @@ mod tests {
             FROM vantor.drift;
 
             DELETE
-            FROM vantor.observability_metrics;
+            FROM vantor.observability_metric;
 
             DELETE
-            FROM vantor.custom_metrics;
+            FROM vantor.custom_metric;
 
             DELETE
-            FROM vantor.drift_alerts;
+            FROM vantor.drift_alert;
 
             DELETE
             FROM vantor.drift_profile;

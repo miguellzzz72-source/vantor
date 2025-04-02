@@ -64,7 +64,7 @@ DO $$
                             metric_value := random() + 16.0;
                         END IF;
 
-                        INSERT INTO vantor.custom_metrics (created_at, name, space, version, metric, value)
+                        INSERT INTO vantor.custom_metric (created_at, name, space, version, metric, value)
                         VALUES
                             (created_at + (random() * INTERVAL '1 second'), 'model', 'vantor', '0.1.0', metric_names[j], metric_value);
                     END LOOP;
