@@ -2,7 +2,7 @@ use core::result::Result::Ok;
 use vantor_error::FeatureQueueError;
 use vantor_types::Metrics;
 use vantor_types::{
-    custom::CustomDriftProfile, CustomMetricServerRecord, RecordType, ServerRecord, ServerRecords,
+    custom::CustomDriftProfile, CustomMetricServerRecord, ServerRecord, ServerRecords,
 };
 use std::collections::HashMap;
 use tracing::error;
@@ -71,7 +71,7 @@ impl CustomMetricFeatureQueue {
             .map(|(key, values)| {
                 let avg = values.iter().sum::<f64>() / values.len() as f64;
                 ServerRecord::Custom(CustomMetricServerRecord::new(
-                    self.drift_profile.config.repository.clone(),
+                    self.drift_profile.config.space.clone(),
                     self.drift_profile.config.name.clone(),
                     self.drift_profile.config.version.clone(),
                     key.clone(),
@@ -80,7 +80,7 @@ impl CustomMetricFeatureQueue {
             })
             .collect::<Vec<ServerRecord>>();
 
-        Ok(ServerRecords::new(averages, RecordType::Custom))
+        Ok(ServerRecords::new(averages))
     }
 
     pub fn is_empty(&self) -> bool {
