@@ -4621,12 +4621,20 @@ dependencies = [
 name = "vantor-storage"
 version = "0.4.5"
 dependencies = [
+ "arrow",
+ "arrow-array",
+ "async-trait",
+ "chrono",
  "datafusion",
  "object_store",
+ "parquet",
  "vantor-error",
  "vantor-settings",
+ "vantor-types",
  "tempfile",
+ "tokio",
  "tracing",
+ "url",
 ]
 
 [[package]]
