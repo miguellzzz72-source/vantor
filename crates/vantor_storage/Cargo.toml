@@ -12,7 +12,11 @@ license = "MIT"
 description = "DataFusion client for long-term storage of vantor data"
 
 [dependencies]
+vantor-error = { workspace = true }
+vantor-settings = { workspace = true }
+
 datafusion = { workspace = true }
+object_store = { workspace = true }
 tracing = { workspace = true }
 tempfile = { workspace = true }
 
