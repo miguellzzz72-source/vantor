@@ -31,7 +31,7 @@ vantor-observability = { path = "crates/vantor_observability" }
 vantor-profile = { path = "crates/vantor_profile" }
 vantor-server = { path = "crates/vantor_server" }
 vantor-settings = { path = "crates/vantor_settings" }
-vantor-storage = { path = "crates/vantor_storage" }
+vantor-dataframe = { path = "crates/vantor_dataframe" }
 vantor-sql = { path = "crates/vantor_sql" }
 vantor-types = { path = "crates/vantor_types" }
 

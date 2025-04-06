@@ -1,5 +1,5 @@
 [package]
-name = "vantor-storage"
+name = "vantor-dataframe"
 version = { workspace = true }
 edition = { workspace = true }
 repository = { workspace = true }

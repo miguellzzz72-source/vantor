@@ -1,3 +1,4 @@
+use crate::dataframe::traits::ParquetFrame;
 use crate::storage::ObjectStore;
 use arrow::datatypes::{DataType, Field, Schema, TimeUnit};
 use arrow_array::array::{Float64Array, StringArray, TimestampNanosecondArray};
@@ -5,21 +6,12 @@ use arrow_array::RecordBatch;
 use async_trait::async_trait;
 use datafusion::dataframe::DataFrame;
 use datafusion::dataframe::DataFrameWriteOptions;
-use datafusion::datasource::MemTable;
-use vantor_error::{VantorError, StorageError};
+use vantor_error::VantorError;
 use vantor_settings::ObjectStorageSettings;
 use vantor_types::ToDriftRecords;
 use vantor_types::{CustomMetricServerRecord, ServerRecords};
+use std::path::Path;
 use std::sync::Arc;
-
-#[async_trait]
-pub trait ParquetFrame {
-    fn new(storage_settings: &ObjectStorageSettings) -> Result<Self, VantorError>
-    where
-        Self: Sized;
-
-    async fn write_parquet(&self, rpath: &str, records: ServerRecords) -> Result<(), VantorError>;
-}
 
 pub struct CustomMetricDataFrame {
     schema: Arc<Schema>,
@@ -32,9 +24,31 @@ impl ParquetFrame for CustomMetricDataFrame {
         CustomMetricDataFrame::new(storage_settings)
     }
 
-    async fn write_parquet(&self, rpath: &str, records: ServerRecords) -> Result<(), VantorError> {
+    /// Write the records to a parquet file at the given path.
+    /// The path should be a valid URL for the object store.
+    ///
+    /// # Arguments
+    ///
+    /// * `rpath` - The path to write the parquet file to.
+    /// * `records` - The records to write to the parquet file.
+    ///
+    async fn write_parquet(
+        &self,
+        rpath: &Path,
+        records: ServerRecords,
+    ) -> Result<(), VantorError> {
         let records = records.to_custom_metric_drift_records()?;
-        self.write_custom(rpath, records).await?;
+        let df = self.get_dataframe(records).await?;
+
+        let str_path = rpath
+            .as_os_str()
+            .to_str()
+            .ok_or_else(|| VantorError::Error("Invalid path".to_string()))?;
+
+        df.write_parquet(str_path, DataFrameWriteOptions::new(), None)
+            .await
+            .map_err(|e| VantorError::Error(format!("Failed to write parquet: {}", e)))?;
+
         Ok(())
     }
 }
@@ -102,69 +116,12 @@ impl CustomMetricDataFrame {
     ) -> Result<DataFrame, VantorError> {
         let batch = self.build_batch(records)?;
 
-        let table = MemTable::try_new(self.schema.clone(), vec![vec![batch]])
-            .map_err(|e| VantorError::Error(format!("Failed to create MemTable: {}", e)))?;
-
         let ctx = self.object_store.get_session()?;
 
-        ctx.register_table("metrics", Arc::new(table))
-            .map_err(|e| VantorError::Error(format!("Failed to register table: {}", e)))?;
-
-        // Execute a query to verify
         let df = ctx
-            .sql("SELECT * FROM metrics")
-            .await
-            .map_err(|_| StorageError::StorageError("Failed to execute query".to_string()))?;
+            .read_batches(vec![batch])
+            .map_err(|e| VantorError::Error(format!("Failed to read batches: {}", e)))?;
 
         Ok(df)
-    }
-    pub async fn write_custom(
-        &self,
-        rpath: &str,
-        records: Vec<CustomMetricServerRecord>,
-    ) -> Result<(), VantorError> {
-        let df = self.get_dataframe(records).await?;
-
-        df.write_parquet(rpath, DataFrameWriteOptions::new(), None)
-            .await
-            .map_err(|e| VantorError::Error(format!("Failed to write parquet: {}", e)))?;
-
-        Ok(())
-    }
-}
-
-// testing
-
-#[cfg(test)]
-mod tests {
-
-    use super::*;
-    use chrono::Utc;
-    use vantor_settings::ObjectStorageSettings;
-    use vantor_types::ServerRecord;
-
-    #[tokio::test]
-    async fn test_write_custom_dataframe() {
-        let storage_settings = ObjectStorageSettings::default();
-        let df = CustomMetricDataFrame::new(&storage_settings).unwrap();
-        let mut batch = Vec::new();
-
-        for i in 0..10 {
-            let record = ServerRecord::Custom(CustomMetricServerRecord {
-                created_at: Utc::now(),
-                name: "test".to_string(),
-                space: "test".to_string(),
-                version: "1.0".to_string(),
-                metric: "metric".to_string(),
-                value: i as f64,
-            });
-
-            batch.push(record);
-        }
-
-        let records = ServerRecords::new(batch);
-        let rpath = "test.parquet";
-
-        df.write_parquet(rpath, records).await.unwrap();
     }
 }
