@@ -29,10 +29,10 @@ pub async fn cleanup(pool: &Pool<Postgres>) -> Result<(), anyhow::Error> {
         FROM vantor.drift;
 
         DELETE
-        FROM vantor.observability_metrics;
+        FROM vantor.observability_metric;
 
         DELETE
-        FROM vantor.custom_metrics;
+        FROM vantor.custom_metric;
 
         DELETE
         FROM vantor.drift_alert;
@@ -41,7 +41,7 @@ pub async fn cleanup(pool: &Pool<Postgres>) -> Result<(), anyhow::Error> {
         FROM vantor.drift_profile;
 
         DELETE
-        FROM vantor.vantor_users;
+        FROM vantor.user;
 
         DELETE
         FROM vantor.observed_bin_count;

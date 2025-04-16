@@ -1,1 +1,1 @@
-DELETE FROM vantor.vantor_users WHERE username = $1
+DELETE FROM vantor.user WHERE username = $1

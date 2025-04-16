@@ -1,4 +1,4 @@
-UPDATE vantor.vantor_users SET 
+UPDATE vantor.user SET 
 active = $1, 
 password_hash = $2, 
 permissions = $3, 

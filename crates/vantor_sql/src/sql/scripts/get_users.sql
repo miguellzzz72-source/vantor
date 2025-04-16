@@ -1,1 +1,1 @@
-SELECT id, created_at, active, username, password_hash, permissions, group_permissions, role, refresh_token FROM vantor.vantor_users;
+SELECT id, created_at, active, username, password_hash, permissions, group_permissions, role, refresh_token FROM vantor.user;

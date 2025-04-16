@@ -1,1 +1,1 @@
-SELECT username FROM vantor.vantor_users WHERE role = 'admin'
+SELECT username FROM vantor.user WHERE role = 'admin'
