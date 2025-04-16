@@ -31,15 +31,20 @@ vantor-observability = { path = "crates/vantor_observability" }
 vantor-profile = { path = "crates/vantor_profile" }
 vantor-server = { path = "crates/vantor_server" }
 vantor-settings = { path = "crates/vantor_settings" }
+vantor-dataframe = { path = "crates/vantor_dataframe" }
 vantor-sql = { path = "crates/vantor_sql" }
 vantor-types = { path = "crates/vantor_types" }
 
 anyhow = "1.*"
 axum = "0.*"
 approx = "0.*"
+arrow = { version = "*" } 
+arrow-array = { version = "*" }
+async-trait = "0.*"
 chrono ={ version = "0.*", features = ["serde"] }
 colored_json = "*"
 cron = "0.*"
+datafusion = { version = "*", features = ["parquet"] }
 
 futures = "0.*"
 
@@ -56,6 +61,8 @@ ndarray-stats = "0.*"
 noisy_float = "0.*"
 numpy = "0.*"
 num-traits = "0.*"
+object_store = { version = "0.*", features = ["aws", "azure", "gcp" ] }
+parquet = { version = "*", features = ["arrow"] }
 pyo3 = { version = ">=0.23.3, <1.0.0", features = ["chrono", "anyhow", "extension-module"] }
 rand = "0.*"
 rayon = "1.*"
@@ -73,6 +80,7 @@ tokio = { version = "1.*", features = ["rt", "rt-multi-thread", "macros", "signa
 tower-http = { version = "0.*", features = ["cors"] }
 tracing = "0.*"
 tracing-subscriber = {version = "0.*", features = ["json", "time"]}
+url = "2.*"
 
 # RabbitMQ dependencies
 lapin = { version = "2.*" }
