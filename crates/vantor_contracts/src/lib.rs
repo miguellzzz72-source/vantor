@@ -1,7 +1,7 @@
+use std::fmt::Display;
+
 use chrono::{DateTime, Utc};
 use pyo3::prelude::*;
-use vantor_error::AuthError;
-use vantor_error::VantorError;
 use vantor_types::{DriftType, TimeInterval};
 use serde::Deserialize;
 use serde::Serialize;
@@ -183,7 +183,7 @@ impl VantorServerError {
         }
     }
 
-    pub fn create_user_error(e: VantorError) -> Self {
+    pub fn create_user_error<T: Display>(e: T) -> Self {
         error!("Failed to create user: {}", e);
         VantorServerError {
             error: "Failed to create user".to_string(),
@@ -196,34 +196,34 @@ impl VantorServerError {
         }
     }
 
-    pub fn get_user_error(e: VantorError) -> Self {
+    pub fn get_user_error<T: Display>(e: T) -> Self {
         error!("Failed to get user: {}", e);
         VantorServerError {
             error: "Failed to get user".to_string(),
         }
     }
 
-    pub fn list_users_error(e: VantorError) -> Self {
+    pub fn list_users_error<T: Display>(e: T) -> Self {
         error!("Failed to list users: {}", e);
         VantorServerError {
             error: "Failed to list users".to_string(),
         }
     }
 
-    pub fn update_user_error(e: VantorError) -> Self {
+    pub fn update_user_error<T: Display>(e: T) -> Self {
         error!("Failed to update user: {}", e);
         VantorServerError {
             error: "Failed to update user".to_string(),
         }
     }
-    pub fn delete_user_error(e: VantorError) -> Self {
+    pub fn delete_user_error<T: Display>(e: T) -> Self {
         error!("Failed to delete user: {}", e);
         VantorServerError {
             error: "Failed to delete user".to_string(),
         }
     }
 
-    pub fn check_last_admin_error(e: VantorError) -> Self {
+    pub fn check_last_admin_error<T: Display>(e: T) -> Self {
         error!("Failed to check admin status: {}", e);
         VantorServerError {
             error: "Failed to check admin status".to_string(),
@@ -284,14 +284,14 @@ impl VantorServerError {
         }
     }
 
-    pub fn refresh_token_error(e: VantorError) -> Self {
+    pub fn refresh_token_error<T: Display>(e: T) -> Self {
         error!("Failed to refresh token: {}", e);
         VantorServerError {
             error: "Failed to refresh token".to_string(),
         }
     }
 
-    pub fn unauthorized(e: AuthError) -> Self {
+    pub fn unauthorized<T: Display>(e: T) -> Self {
         error!("Unauthorized: {}", e);
         VantorServerError {
             error: "Unauthorized".to_string(),
@@ -316,18 +316,18 @@ impl VantorServerError {
         VantorServerError { error }
     }
 
-    pub fn query_records_error(e: VantorError) -> Self {
-        let msg = format!("Failed to query records: {:?}", e);
+    pub fn query_records_error<T: Display>(e: T) -> Self {
+        let msg = format!("Failed to query records: {}", e);
         VantorServerError { error: msg }
     }
 
-    pub fn query_alerts_error(e: VantorError) -> Self {
-        let msg = format!("Failed to query alerts: {:?}", e);
+    pub fn query_alerts_error<T: Display>(e: T) -> Self {
+        let msg = format!("Failed to query alerts: {}", e);
         VantorServerError { error: msg }
     }
 
-    pub fn query_profile_error(e: VantorError) -> Self {
-        let msg = format!("Failed to query profile: {:?}", e);
+    pub fn query_profile_error<T: Display>(e: T) -> Self {
+        let msg = format!("Failed to query profile: {}", e);
         VantorServerError { error: msg }
     }
 }

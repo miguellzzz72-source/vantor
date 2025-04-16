@@ -8,7 +8,7 @@ pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
 
 pub use vantor_types::{
-    alert::Alert,
+    alert::{Alert, Alerts},
     create_feature_map,
     cron::*,
     custom::{

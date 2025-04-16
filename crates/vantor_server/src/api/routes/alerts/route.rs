@@ -9,12 +9,10 @@ use axum::{
     Json, Router,
 };
 use vantor_contracts::{DriftAlertRequest, VantorServerError, UpdateAlertStatus};
+use vantor_types::alert::Alerts;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 use tracing::error;
-
-use super::types::Alerts;
-
 /// Retrieve drift alerts from the database
 ///
 /// # Arguments

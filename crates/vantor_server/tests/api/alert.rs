@@ -6,7 +6,7 @@ use axum::{
 };
 use http_body_util::BodyExt;
 use vantor_contracts::{DriftAlertRequest, UpdateAlertStatus};
-use vantor_server::api::routes::alerts::types::Alerts;
+use vantor_types::alert::Alerts;
 
 #[tokio::test]
 async fn test_get_drift_alerts() {
