@@ -154,3 +154,32 @@ pub struct UpdateAlertStatus {
     pub id: i32,
     pub active: bool,
 }
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct VantorServerError {
+    pub error: String,
+}
+
+impl VantorServerError {
+    pub fn permission_denied() -> Self {
+        VantorServerError {
+            error: "Permission denied".to_string(),
+        }
+    }
+
+    pub fn new(error: String) -> Self {
+        VantorServerError { error }
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct VantorResponse {
+    pub status: String,
+    pub message: String,
+}
+
+impl VantorResponse {
+    pub fn new(status: String, message: String) -> Self {
+        VantorResponse { status, message }
+    }
+}
