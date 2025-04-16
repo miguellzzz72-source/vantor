@@ -1,5 +1,6 @@
 use chrono::{DateTime, Utc};
 use pyo3::prelude::*;
+use vantor_error::VantorError;
 use vantor_types::{DriftType, TimeInterval};
 use serde::Deserialize;
 use serde::Serialize;
@@ -169,6 +170,11 @@ impl VantorServerError {
 
     pub fn new(error: String) -> Self {
         VantorServerError { error }
+    }
+
+    pub fn query_records_error(e: VantorError) -> Self {
+        let msg = format!("Failed to query records: {:?}", e);
+        VantorServerError { error: msg }
     }
 }
 

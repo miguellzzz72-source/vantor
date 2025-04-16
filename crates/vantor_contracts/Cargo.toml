@@ -13,6 +13,7 @@ description = "Client and server contract for vantor"
 
 [dependencies]
 chrono = { workspace = true }
+vantor-error = { workspace = true }
 vantor-types = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
