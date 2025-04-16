@@ -181,6 +181,11 @@ impl VantorServerError {
         let msg = format!("Failed to query alerts: {:?}", e);
         VantorServerError { error: msg }
     }
+
+    pub fn query_profile_error(e: VantorError) -> Self {
+        let msg = format!("Failed to query profile: {:?}", e);
+        VantorServerError { error: msg }
+    }
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
