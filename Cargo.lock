@@ -4589,6 +4589,7 @@ dependencies = [
  "rand",
  "rusty-logging",
  "vantor-contracts",
+ "vantor-dataframe",
  "vantor-dispatch",
  "vantor-drift",
  "vantor-error",
