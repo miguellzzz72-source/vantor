@@ -1,5 +1,6 @@
 use chrono::{DateTime, Utc};
 use pyo3::prelude::*;
+use vantor_error::AuthError;
 use vantor_error::VantorError;
 use vantor_types::{DriftType, TimeInterval};
 use serde::Deserialize;
@@ -233,6 +234,81 @@ impl VantorServerError {
         error!("Cannot delete the last admin user");
         VantorServerError {
             error: "Cannot delete the last admin user".to_string(),
+        }
+    }
+    pub fn username_header_not_found() -> Self {
+        error!("Username header not found");
+        VantorServerError {
+            error: "Username header not found".to_string(),
+        }
+    }
+
+    pub fn invalid_username_format() -> Self {
+        error!("Invalid username format");
+        VantorServerError {
+            error: "Invalid username format".to_string(),
+        }
+    }
+
+    pub fn password_header_not_found() -> Self {
+        error!("Password header not found");
+        VantorServerError {
+            error: "Password header not found".to_string(),
+        }
+    }
+    pub fn invalid_password_format() -> Self {
+        error!("Invalid password format");
+        VantorServerError {
+            error: "Invalid password format".to_string(),
+        }
+    }
+
+    pub fn user_validation_error() -> Self {
+        error!("User validation failed");
+        VantorServerError {
+            error: "User validation failed".to_string(),
+        }
+    }
+
+    pub fn failed_token_validation() -> Self {
+        error!("Failed to validate token");
+        VantorServerError {
+            error: "Failed to validate token".to_string(),
+        }
+    }
+
+    pub fn bearer_token_not_found() -> Self {
+        error!("Bearer token not found");
+        VantorServerError {
+            error: "Bearer token not found".to_string(),
+        }
+    }
+
+    pub fn refresh_token_error(e: VantorError) -> Self {
+        error!("Failed to refresh token: {}", e);
+        VantorServerError {
+            error: "Failed to refresh token".to_string(),
+        }
+    }
+
+    pub fn unauthorized(e: AuthError) -> Self {
+        error!("Unauthorized: {}", e);
+        VantorServerError {
+            error: "Unauthorized".to_string(),
+        }
+    }
+
+    pub fn jwt_decode_error(e: String) -> Self {
+        error!("Failed to decode JWT token: {}", e);
+        VantorServerError {
+            error: "Failed to decode JWT token".to_string(),
+        }
+    }
+
+    pub fn no_refresh_token() -> Self {
+        error!("No refresh token provided");
+        VantorServerError {
+            error: "No refresh token provided".to_string(),
         }
     }
 
