@@ -17,6 +17,7 @@ vantor-error = { workspace = true }
 vantor-types = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+tracing = { workspace = true }
 pyo3 = { workspace = true }
 
 

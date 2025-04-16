@@ -4,6 +4,7 @@ use vantor_error::VantorError;
 use vantor_types::{DriftType, TimeInterval};
 use serde::Deserialize;
 use serde::Serialize;
+use tracing::error;
 
 #[pyclass]
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -165,6 +166,73 @@ impl VantorServerError {
     pub fn permission_denied() -> Self {
         VantorServerError {
             error: "Permission denied".to_string(),
+        }
+    }
+
+    pub fn need_admin_permission() -> Self {
+        error!("User does not have admin permissions");
+        VantorServerError {
+            error: "Need admin permission".to_string(),
+        }
+    }
+
+    pub fn user_already_exists() -> Self {
+        VantorServerError {
+            error: "User already exists".to_string(),
+        }
+    }
+
+    pub fn create_user_error(e: VantorError) -> Self {
+        error!("Failed to create user: {}", e);
+        VantorServerError {
+            error: "Failed to create user".to_string(),
+        }
+    }
+
+    pub fn user_not_found() -> Self {
+        VantorServerError {
+            error: "User not found".to_string(),
+        }
+    }
+
+    pub fn get_user_error(e: VantorError) -> Self {
+        error!("Failed to get user: {}", e);
+        VantorServerError {
+            error: "Failed to get user".to_string(),
+        }
+    }
+
+    pub fn list_users_error(e: VantorError) -> Self {
+        error!("Failed to list users: {}", e);
+        VantorServerError {
+            error: "Failed to list users".to_string(),
+        }
+    }
+
+    pub fn update_user_error(e: VantorError) -> Self {
+        error!("Failed to update user: {}", e);
+        VantorServerError {
+            error: "Failed to update user".to_string(),
+        }
+    }
+    pub fn delete_user_error(e: VantorError) -> Self {
+        error!("Failed to delete user: {}", e);
+        VantorServerError {
+            error: "Failed to delete user".to_string(),
+        }
+    }
+
+    pub fn check_last_admin_error(e: VantorError) -> Self {
+        error!("Failed to check admin status: {}", e);
+        VantorServerError {
+            error: "Failed to check admin status".to_string(),
+        }
+    }
+
+    pub fn cannot_delete_last_admin() -> Self {
+        error!("Cannot delete the last admin user");
+        VantorServerError {
+            error: "Cannot delete the last admin user".to_string(),
         }
     }
 
