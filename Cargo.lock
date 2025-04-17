@@ -4809,6 +4809,7 @@ dependencies = [
  "vantor-events",
  "vantor-observability",
  "vantor-profile",
+ "vantor-settings",
  "vantor-types",
  "serde",
  "serde_json",
@@ -4905,6 +4906,7 @@ dependencies = [
  "pyo3",
  "serde",
  "thiserror 2.0.12",
+ "tracing",
 ]
 
 [[package]]

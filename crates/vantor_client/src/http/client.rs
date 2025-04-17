@@ -4,14 +4,16 @@ use vantor_contracts::{
     DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,
 };
 use vantor_error::{PyVantorError, VantorError};
-use vantor_events::producer::http::{HTTPClient, HTTPConfig, RequestType, Routes};
+use vantor_events::producer::http::{RequestType, Routes};
+use vantor_settings::http::HTTPConfig;
+
+use crate::http::HTTPClient;
 use vantor_types::{
     alert::Alert, custom::BinnedCustomMetrics, psi::BinnedPsiFeatureMetrics, spc::SpcDriftFeatures,
     DriftProfile, DriftType, ProfileFuncs,
 };
 use std::path::PathBuf;
 use tracing::{debug, error};
-
 pub const DOWNLOAD_CHUNK_SIZE: usize = 1024 * 1024 * 5;
 
 #[pyclass]
