@@ -1,8 +1,11 @@
+use std::fmt::Display;
+
 use chrono::{DateTime, Utc};
 use pyo3::prelude::*;
 use vantor_types::{DriftType, TimeInterval};
 use serde::Deserialize;
 use serde::Serialize;
+use tracing::error;
 
 #[pyclass]
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -63,6 +66,7 @@ impl DriftRequest {
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct ProfileRequest {
+    pub space: String,
     pub drift_type: DriftType,
     pub profile: String,
 }
@@ -146,4 +150,196 @@ pub struct ObservabilityMetricRequest {
     pub version: String,
     pub time_interval: String,
     pub max_data_points: i32,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct UpdateAlertStatus {
+    pub id: i32,
+    pub active: bool,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct VantorServerError {
+    pub error: String,
+}
+
+impl VantorServerError {
+    pub fn permission_denied() -> Self {
+        VantorServerError {
+            error: "Permission denied".to_string(),
+        }
+    }
+
+    pub fn need_admin_permission() -> Self {
+        error!("User does not have admin permissions");
+        VantorServerError {
+            error: "Need admin permission".to_string(),
+        }
+    }
+
+    pub fn user_already_exists() -> Self {
+        VantorServerError {
+            error: "User already exists".to_string(),
+        }
+    }
+
+    pub fn create_user_error<T: Display>(e: T) -> Self {
+        error!("Failed to create user: {}", e);
+        VantorServerError {
+            error: "Failed to create user".to_string(),
+        }
+    }
+
+    pub fn user_not_found() -> Self {
+        VantorServerError {
+            error: "User not found".to_string(),
+        }
+    }
+
+    pub fn get_user_error<T: Display>(e: T) -> Self {
+        error!("Failed to get user: {}", e);
+        VantorServerError {
+            error: "Failed to get user".to_string(),
+        }
+    }
+
+    pub fn list_users_error<T: Display>(e: T) -> Self {
+        error!("Failed to list users: {}", e);
+        VantorServerError {
+            error: "Failed to list users".to_string(),
+        }
+    }
+
+    pub fn update_user_error<T: Display>(e: T) -> Self {
+        error!("Failed to update user: {}", e);
+        VantorServerError {
+            error: "Failed to update user".to_string(),
+        }
+    }
+    pub fn delete_user_error<T: Display>(e: T) -> Self {
+        error!("Failed to delete user: {}", e);
+        VantorServerError {
+            error: "Failed to delete user".to_string(),
+        }
+    }
+
+    pub fn check_last_admin_error<T: Display>(e: T) -> Self {
+        error!("Failed to check admin status: {}", e);
+        VantorServerError {
+            error: "Failed to check admin status".to_string(),
+        }
+    }
+
+    pub fn cannot_delete_last_admin() -> Self {
+        error!("Cannot delete the last admin user");
+        VantorServerError {
+            error: "Cannot delete the last admin user".to_string(),
+        }
+    }
+    pub fn username_header_not_found() -> Self {
+        error!("Username header not found");
+        VantorServerError {
+            error: "Username header not found".to_string(),
+        }
+    }
+
+    pub fn invalid_username_format() -> Self {
+        error!("Invalid username format");
+        VantorServerError {
+            error: "Invalid username format".to_string(),
+        }
+    }
+
+    pub fn password_header_not_found() -> Self {
+        error!("Password header not found");
+        VantorServerError {
+            error: "Password header not found".to_string(),
+        }
+    }
+    pub fn invalid_password_format() -> Self {
+        error!("Invalid password format");
+        VantorServerError {
+            error: "Invalid password format".to_string(),
+        }
+    }
+
+    pub fn user_validation_error() -> Self {
+        error!("User validation failed");
+        VantorServerError {
+            error: "User validation failed".to_string(),
+        }
+    }
+
+    pub fn failed_token_validation() -> Self {
+        error!("Failed to validate token");
+        VantorServerError {
+            error: "Failed to validate token".to_string(),
+        }
+    }
+
+    pub fn bearer_token_not_found() -> Self {
+        error!("Bearer token not found");
+        VantorServerError {
+            error: "Bearer token not found".to_string(),
+        }
+    }
+
+    pub fn refresh_token_error<T: Display>(e: T) -> Self {
+        error!("Failed to refresh token: {}", e);
+        VantorServerError {
+            error: "Failed to refresh token".to_string(),
+        }
+    }
+
+    pub fn unauthorized<T: Display>(e: T) -> Self {
+        error!("Unauthorized: {}", e);
+        VantorServerError {
+            error: "Unauthorized".to_string(),
+        }
+    }
+
+    pub fn jwt_decode_error(e: String) -> Self {
+        error!("Failed to decode JWT token: {}", e);
+        VantorServerError {
+            error: "Failed to decode JWT token".to_string(),
+        }
+    }
+
+    pub fn no_refresh_token() -> Self {
+        error!("No refresh token provided");
+        VantorServerError {
+            error: "No refresh token provided".to_string(),
+        }
+    }
+
+    pub fn new(error: String) -> Self {
+        VantorServerError { error }
+    }
+
+    pub fn query_records_error<T: Display>(e: T) -> Self {
+        let msg = format!("Failed to query records: {}", e);
+        VantorServerError { error: msg }
+    }
+
+    pub fn query_alerts_error<T: Display>(e: T) -> Self {
+        let msg = format!("Failed to query alerts: {}", e);
+        VantorServerError { error: msg }
+    }
+
+    pub fn query_profile_error<T: Display>(e: T) -> Self {
+        let msg = format!("Failed to query profile: {}", e);
+        VantorServerError { error: msg }
+    }
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct VantorResponse {
+    pub status: String,
+    pub message: String,
+}
+
+impl VantorResponse {
+    pub fn new(status: String, message: String) -> Self {
+        VantorResponse { status, message }
+    }
 }

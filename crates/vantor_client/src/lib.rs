@@ -6,9 +6,9 @@ pub mod queue;
 
 pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
-
+pub use vantor_settings::HTTPConfig;
 pub use vantor_types::{
-    alert::Alert,
+    alert::{Alert, Alerts},
     create_feature_map,
     cron::*,
     custom::{
@@ -34,7 +34,8 @@ pub use vantor_types::{
 pub use crate::http::VantorClient;
 pub use queue::{DriftTransportConfig, VantorQueue};
 pub use vantor_contracts::{
-    DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileStatusRequest,
+    DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,
+    VantorResponse, VantorServerError,
 };
 pub use vantor_drift::{
     custom::CustomMetricFeatureQueue,
@@ -43,9 +44,7 @@ pub use vantor_drift::{
     utils::CategoricalFeatureHelpers,
 };
 pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
-pub use vantor_events::producer::{
-    http::HTTPConfig, kafka::KafkaConfig, rabbitmq::RabbitMQConfig, VantorProducer,
-};
+pub use vantor_events::producer::{kafka::KafkaConfig, rabbitmq::RabbitMQConfig, VantorProducer};
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
     compute_feature_correlations, CharStats, DataProfile, Distinct, FeatureProfile, Histogram,

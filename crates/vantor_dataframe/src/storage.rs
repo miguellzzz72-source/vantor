@@ -9,7 +9,8 @@ use object_store::local::LocalFileSystem;
 use object_store::path::Path;
 use object_store::ObjectStore as ObjStore;
 use vantor_error::StorageError;
-use vantor_settings::{ObjectStorageSettings, StorageType};
+use vantor_settings::ObjectStorageSettings;
+use vantor_types::StorageType;
 use url::Url;
 
 /// Storage provider enum for common object stores

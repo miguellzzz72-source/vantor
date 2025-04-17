@@ -15,7 +15,7 @@ pip install vantor
 To register profiles and use Vantor queues, set your company's Vantor server URL as an environment variable:
 
 ```bash
-export VANTOR_SERVER_URL=your_vantor_server_url
+export VANTOR_SERVER_URI=your_VANTOR_SERVER_URI
 ```
 
 ### Creating a Drift Profile
@@ -45,7 +45,7 @@ if __name__ == "__main__":
     # Create drift config
     psi_config = PsiDriftConfig(
         name="wine_model",
-        repository="wine_model",
+        space="wine_model",
         version="0.0.1",
         alert_config=alert_config
     )
@@ -109,7 +109,7 @@ vantor_router = VantorRouter(
             # Drift transport configurations are tied to drift profiles
             drift_profile_request=GetProfileRequest(
                 name="wine_model",
-                repository="wine_model",
+                space="wine_model",
                 version="0.0.1",
                 drift_type=DriftType.Psi
             ),
