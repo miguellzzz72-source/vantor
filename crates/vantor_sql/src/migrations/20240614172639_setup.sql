@@ -28,7 +28,7 @@ UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.
 -- Create table for service drift configuration
 CREATE table IF NOT exists vantor.drift_profile (
   created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
-  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
   name text,
   space text,
   version text,
