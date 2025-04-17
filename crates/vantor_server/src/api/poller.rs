@@ -1,5 +1,5 @@
 use vantor_drift::DriftExecutor;
-use vantor_error::EventError;
+use vantor_error::VantorError;
 use vantor_settings::{DatabaseSettings, PollingSettings};
 use vantor_sql::PostgresClient;
 use sqlx::Pool;
@@ -18,7 +18,7 @@ impl BackgroundPollManager {
         poll_settings: &PollingSettings,
         db_settings: &DatabaseSettings,
         shutdown_rx: watch::Receiver<()>,
-    ) -> Result<(), EventError> {
+    ) -> Result<(), VantorError> {
         let num_workers = poll_settings.num_workers;
         let mut workers = Vec::with_capacity(num_workers);
 
