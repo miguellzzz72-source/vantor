@@ -4,8 +4,8 @@ use vantor_contracts::{
     DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,
 };
 use vantor_error::{PyVantorError, VantorError};
-use vantor_events::producer::http::{RequestType, Routes};
 use vantor_settings::http::HTTPConfig;
+use vantor_types::http::{RequestType, Routes};
 
 use crate::http::HTTPClient;
 use vantor_types::{

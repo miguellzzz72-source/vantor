@@ -1,12 +1,11 @@
 // VantorProducer expects an async client
 
-use crate::producer::http::types::{HTTPConfig, JwtToken, RequestType, Routes};
-
 use reqwest::header;
 use reqwest::header::{HeaderMap, HeaderValue};
 use reqwest::{Client, Response};
 use vantor_error::VantorError;
-use vantor_types::ServerRecords;
+use vantor_settings::HTTPConfig;
+use vantor_types::{JwtToken, RequestType, Routes, ServerRecords};
 use serde_json::Value;
 use tracing::{debug, instrument};
 
