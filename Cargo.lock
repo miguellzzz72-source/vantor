@@ -5020,7 +5020,9 @@ name = "vantor-settings"
 version = "0.4.5"
 dependencies = [
  "base64",
+ "pyo3",
  "vantor-error",
+ "vantor-types",
  "serde",
  "tracing",
 ]
