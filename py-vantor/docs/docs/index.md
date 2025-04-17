@@ -47,7 +47,7 @@ pip install vantor
 To register profiles and use Vantor queues, set your company's Vantor server URL as an environment variable:
 
 ```bash
-export VANTOR_SERVER_URL=your_vantor_server_url
+export VANTOR_SERVER_URI=your_VANTOR_SERVER_URI
 ```
 
 If your company does not support Vantor server, refer your engineering team to the [Vantor Server Setup Guide](#) for installation instructions.  

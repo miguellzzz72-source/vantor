@@ -10,6 +10,7 @@ from .vantor import (  # noqa
     profile,
     queue,
     types,
+    test,
 )
 from .version import __version__
 
