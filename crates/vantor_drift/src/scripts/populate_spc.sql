@@ -250,7 +250,7 @@ VALUES
         timezone('utc', now() - interval '3 days')
     );
 
-INSERT INTO vantor.drift (created_at, name, space, feature, value, version)
+INSERT INTO vantor.spc_drift (created_at, name, space, feature, value, version)
 VALUES
     (timezone('utc', now()), 'test_app', 'statworld', 'col_1', random() - 5, '0.1.0'),
     (timezone('utc', now()), 'test_app', 'statworld', 'col_2', random() - 4, '0.1.0'),
@@ -285,7 +285,7 @@ VALUES
 
 
 
-INSERT INTO vantor.drift (created_at, name, space, feature, value, version)
+INSERT INTO vantor.spc_drift (created_at, name, space, feature, value, version)
 VALUES
     (timezone('utc', now() - interval '1 days'), 'test_app', 'mathworld', 'col_3', random() * 20 - 10, '0.1.0'),
     (timezone('utc', now() - interval '1 days'), 'test_app', 'mathworld', 'col_1', random() * 20 - 10, '0.1.0'),

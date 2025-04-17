@@ -26,7 +26,7 @@ pub async fn cleanup(pool: &Pool<Postgres>) -> Result<(), anyhow::Error> {
     sqlx::raw_sql(
         r#"
         DELETE
-        FROM vantor.drift;
+        FROM vantor.spc_drift;
 
         DELETE
         FROM vantor.observability_metric;
