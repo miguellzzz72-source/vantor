@@ -9,7 +9,7 @@ use vantor_dataframe::parquet::spc::dataframe_to_spc_drift_features;
 use vantor_dataframe::parquet::{
     custom::dataframe_to_custom_drift_metrics, dataframe::ParquetDataFrame,
 };
-use vantor_server::api::data_manager::archive_old_data;
+use vantor_server::api::archive::archive_old_data;
 use vantor_settings::ObjectStorageSettings;
 use vantor_types::RecordType;
 use sqlx::types::chrono::Utc;
