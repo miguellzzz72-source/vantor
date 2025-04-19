@@ -13,6 +13,7 @@ description = "Client and server contract for vantor"
 
 [dependencies]
 chrono = { workspace = true }
+reqwest = { workspace = true}
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, default-features = false }
@@ -20,6 +21,7 @@ vantor-error = { workspace = true }
 vantor-events = { workspace = true, features = ["kafka-vendored", "rabbitmq"], default-features = false }
 vantor-observability = { workspace = true }
 vantor-profile = { workspace = true }
+vantor-settings = { workspace = true }
 vantor-types = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
