@@ -15,7 +15,6 @@ use datafusion::prelude::SessionContext;
 use vantor_error::VantorError;
 use vantor_settings::ObjectStorageSettings;
 
-use vantor_types::psi::Bin;
 use vantor_types::{
     custom::{BinnedCustomMetric, BinnedCustomMetricStats, BinnedCustomMetrics},
     CustomMetricServerRecord, ServerRecords, StorageType, ToDriftRecords,
