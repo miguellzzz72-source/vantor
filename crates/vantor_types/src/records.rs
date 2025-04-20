@@ -3,6 +3,7 @@ use chrono::DateTime;
 use chrono::Utc;
 use pyo3::prelude::*;
 use pyo3::IntoPyObjectExt;
+use vantor_error::DriftError;
 use vantor_error::{PyVantorError, VantorError};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -454,37 +455,34 @@ impl ServerRecords {
 }
 
 pub trait ToDriftRecords {
-    fn to_spc_drift_records(&self) -> Result<Vec<SpcServerRecord>, VantorError>;
-    fn to_observability_drift_records(&self) -> Result<Vec<ObservabilityMetrics>, VantorError>;
-    fn to_psi_drift_records(&self) -> Result<Vec<PsiServerRecord>, VantorError>;
-    fn to_custom_metric_drift_records(&self)
-        -> Result<Vec<CustomMetricServerRecord>, VantorError>;
+    fn to_spc_drift_records(&self) -> Result<Vec<SpcServerRecord>, DriftError>;
+    fn to_observability_drift_records(&self) -> Result<Vec<ObservabilityMetrics>, DriftError>;
+    fn to_psi_drift_records(&self) -> Result<Vec<PsiServerRecord>, DriftError>;
+    fn to_custom_metric_drift_records(&self) -> Result<Vec<CustomMetricServerRecord>, DriftError>;
 }
 impl ToDriftRecords for ServerRecords {
-    fn to_spc_drift_records(&self) -> Result<Vec<SpcServerRecord>, VantorError> {
+    fn to_spc_drift_records(&self) -> Result<Vec<SpcServerRecord>, DriftError> {
         extract_records(self, |record| match record {
             ServerRecord::Spc(inner) => Some(inner.clone()),
             _ => None,
         })
     }
 
-    fn to_observability_drift_records(&self) -> Result<Vec<ObservabilityMetrics>, VantorError> {
+    fn to_observability_drift_records(&self) -> Result<Vec<ObservabilityMetrics>, DriftError> {
         extract_records(self, |record| match record {
             ServerRecord::Observability(inner) => Some(inner.clone()),
             _ => None,
         })
     }
 
-    fn to_psi_drift_records(&self) -> Result<Vec<PsiServerRecord>, VantorError> {
+    fn to_psi_drift_records(&self) -> Result<Vec<PsiServerRecord>, DriftError> {
         extract_records(self, |record| match record {
             ServerRecord::Psi(inner) => Some(inner.clone()),
             _ => None,
         })
     }
 
-    fn to_custom_metric_drift_records(
-        &self,
-    ) -> Result<Vec<CustomMetricServerRecord>, VantorError> {
+    fn to_custom_metric_drift_records(&self) -> Result<Vec<CustomMetricServerRecord>, DriftError> {
         extract_records(self, |record| match record {
             ServerRecord::Custom(inner) => Some(inner.clone()),
             _ => None,
@@ -496,16 +494,14 @@ impl ToDriftRecords for ServerRecords {
 fn extract_records<T>(
     server_records: &ServerRecords,
     extractor: impl Fn(&ServerRecord) -> Option<T>,
-) -> Result<Vec<T>, VantorError> {
+) -> Result<Vec<T>, DriftError> {
     let mut records = Vec::new();
 
     for record in &server_records.records {
         if let Some(extracted) = extractor(record) {
             records.push(extracted);
         } else {
-            return Err(VantorError::InvalidDriftTypeError(
-                "Unexpected record type".to_string(),
-            ));
+            return Err(DriftError::InvalidDriftTypeError);
         }
     }
 
