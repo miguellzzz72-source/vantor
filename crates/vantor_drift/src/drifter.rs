@@ -2,7 +2,7 @@
 pub mod drift_executor {
 
     use vantor_contracts::ServiceInfo;
-    use vantor_error::{DriftError, VantorError};
+    use vantor_error::DriftError;
     use vantor_sql::{sql::schema::TaskRequest, PostgresClient};
     use sqlx::{Postgres, Transaction};
 
