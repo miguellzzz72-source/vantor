@@ -1,4 +1,7 @@
+use pyo3::PyObject;
 use vantor_error::LoggingError;
+use vantor_settings::DatabaseSettings;
+use vantor_settings::ObjectStorageSettings;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::PostgresClient;
 use sqlx::{Pool, Postgres};
@@ -71,7 +74,13 @@ impl TestHelper {
 
         let config = VantorServerConfig::default();
 
-        let db_client = PostgresClient::new(None, None).await.unwrap();
+        let db_client = PostgresClient::new(
+            None,
+            &DatabaseSettings::default(),
+            &ObjectStorageSettings::default(),
+        )
+        .await
+        .unwrap();
 
         cleanup(&db_client.pool).await.unwrap();
 
