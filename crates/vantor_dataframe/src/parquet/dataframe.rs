@@ -4,7 +4,7 @@ use crate::parquet::traits::ParquetFrame;
 use crate::storage::ObjectStore;
 use chrono::{DateTime, Utc};
 use datafusion::prelude::DataFrame;
-use vantor_error::{DataFrameError, VantorError};
+use vantor_error::DataFrameError;
 use vantor_settings::ObjectStorageSettings;
 use vantor_types::{RecordType, ServerRecords, StorageType};
 
