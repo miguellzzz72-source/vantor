@@ -12,6 +12,12 @@ pub trait TracedError: Display {
     }
 }
 
+#[derive(Error, Debug)]
+pub enum VantorTypeError {
+    #[error("Failed to construct TimeInterval {0}")]
+    TimeIntervalError(String),
+}
+
 // add tracing trait to VantorError
 
 #[derive(Error, Debug, Deserialize, PartialEq)]
@@ -827,6 +833,9 @@ pub enum VantorError {
 
     #[error(transparent)]
     UtilError(#[from] UtilError),
+
+    #[error(transparent)]
+    VantorTypeError(#[from] VantorTypeError),
 
     #[error("Missing value in map")]
     MissingValue,
