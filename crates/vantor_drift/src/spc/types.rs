@@ -5,6 +5,7 @@ use ndarray::Array2;
 use numpy::{IntoPyArray, PyArray2};
 use pyo3::prelude::*;
 use vantor_error::VantorError;
+use vantor_error::UtilError;
 use vantor_types::{FileName, ProfileFuncs};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -73,7 +74,7 @@ impl SpcDriftMap {
     pub fn model_validate_json(json_string: String) -> SpcDriftMap {
         // deserialize the string to a struct
         serde_json::from_str(&json_string)
-            .map_err(|_| VantorError::DeSerializeError)
+            .map_err(UtilError::traced_deserialize_error)
             .unwrap()
     }
 

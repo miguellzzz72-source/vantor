@@ -7,7 +7,7 @@ use pyo3::prelude::*;
 use pyo3::types::{PyBool, PyDict, PyFloat, PyInt, PyList, PyString};
 use pyo3::IntoPyObjectExt;
 use rayon::prelude::*;
-use vantor_error::VantorError;
+use vantor_error::{VantorError, UtilError};
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeSet, HashMap};
@@ -86,10 +86,10 @@ impl ProfileFuncs {
 
             if !new_path.exists() {
                 // ensure path exists, create if not
-                let parent_path = new_path.parent().ok_or(VantorError::GetParentPathError)?;
+                let parent_path = new_path.parent().ok_or(UtilError::GetParentPathError)?;
 
                 std::fs::create_dir_all(parent_path)
-                    .map_err(|_| VantorError::CreateDirectoryError)?;
+                    .map_err(|_| UtilError::CreateDirectoryError)?;
             }
 
             new_path
@@ -97,7 +97,7 @@ impl ProfileFuncs {
             PathBuf::from(filename)
         };
 
-        std::fs::write(write_path, json).map_err(|_| VantorError::WriteError)?;
+        std::fs::write(write_path, json).map_err(|_| UtilError::WriteError)?;
 
         Ok(())
     }

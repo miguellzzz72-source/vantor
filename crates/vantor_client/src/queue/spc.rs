@@ -79,6 +79,6 @@ impl SpcQueue {
     }
 
     pub fn flush(&mut self) -> Result<(), VantorError> {
-        self.rt.block_on(async { self.producer.flush().await })
+        Ok(self.rt.block_on(async { self.producer.flush().await })?)
     }
 }
