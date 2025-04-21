@@ -849,7 +849,7 @@ pub enum VantorError {
     DataNotNumpy,
 
     // column names must be strings
-    #[error("Column names must be strings")]
+    #[error("Column names must be string type")]
     ColumnNamesMustBeStrings,
 }
 
