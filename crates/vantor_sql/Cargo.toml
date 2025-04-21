@@ -18,6 +18,7 @@ vantor-error = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-types = { workspace = true }
 anyhow = {workspace = true}
+async-trait = { workspace = true }
 chrono = { workspace = true, features = ["serde", "clock"] }
 cron = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
