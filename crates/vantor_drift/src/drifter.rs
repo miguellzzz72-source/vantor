@@ -237,7 +237,7 @@ pub mod drift_executor {
             sqlx::raw_sql(
                 r#"
                 DELETE 
-                FROM vantor.drift;
+                FROM vantor.spc_drift;
 
                 DELETE 
                 FROM vantor.observability_metric;

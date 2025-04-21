@@ -3,31 +3,33 @@
 CREATE EXTENSION if not exists pg_partman SCHEMA vantor;
 CREATE EXTENSION if not exists pg_cron;
 
-CREATE TABLE IF NOT exists vantor.drift (
+CREATE TABLE IF NOT exists vantor.spc_drift (
   created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
   name text,
   space text,
   feature text,
   value double precision,
   version text,
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+  archived boolean default false,
   UNIQUE (created_at,name,space,feature,value,version)
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.drift (name, space, version, created_at);
+CREATE INDEX ON vantor.spc_drift (name, space, version, created_at);
 
 SELECT vantor.create_parent(
-    'vantor.drift',
+    'vantor.spc_drift',
     'created_at',
     '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.drift';
+UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.spc_drift';
 
 -- Create table for service drift configuration
 CREATE table IF NOT exists vantor.drift_profile (
   created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
-  updated_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
   name text,
   space text,
   version text,

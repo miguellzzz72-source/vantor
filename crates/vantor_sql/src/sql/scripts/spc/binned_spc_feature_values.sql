@@ -6,7 +6,7 @@ WITH subquery1 AS (
         feature,
         version,
         value
-    FROM vantor.drift
+    FROM vantor.spc_drift
     WHERE 
         1=1
         AND created_at > timezone('utc', now()) - interval '$2 minute'
