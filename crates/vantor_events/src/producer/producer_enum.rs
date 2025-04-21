@@ -9,7 +9,7 @@ pub use crate::producer::kafka::KafkaConfig;
 pub use crate::producer::rabbitmq::RabbitMQConfig;
 
 use pyo3::prelude::*;
-use vantor_error::{PyVantorError, VantorError};
+use vantor_error::{EventError, PyVantorError, VantorError};
 use vantor_settings::HTTPConfig;
 use vantor_types::ServerRecords;
 use std::sync::Arc;
@@ -27,7 +27,7 @@ pub enum ProducerEnum {
 }
 
 impl ProducerEnum {
-    pub async fn publish(&mut self, message: ServerRecords) -> Result<(), VantorError> {
+    pub async fn publish(&mut self, message: ServerRecords) -> Result<(), EventError> {
         match self {
             ProducerEnum::HTTP(producer) => producer.publish(message).await,
             #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
@@ -37,7 +37,7 @@ impl ProducerEnum {
         }
     }
 
-    pub async fn flush(&self) -> Result<(), VantorError> {
+    pub async fn flush(&self) -> Result<(), EventError> {
         match self {
             ProducerEnum::HTTP(producer) => producer.flush().await,
             #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
@@ -175,12 +175,12 @@ impl RustVantorProducer {
         Ok(RustVantorProducer { producer })
     }
 
-    pub async fn publish(&mut self, message: ServerRecords) -> Result<(), VantorError> {
+    pub async fn publish(&mut self, message: ServerRecords) -> Result<(), EventError> {
         debug!("message length: {}", message.len());
         self.producer.publish(message).await
     }
 
-    pub async fn flush(&self) -> Result<(), VantorError> {
+    pub async fn flush(&self) -> Result<(), EventError> {
         self.producer.flush().await
     }
 }
