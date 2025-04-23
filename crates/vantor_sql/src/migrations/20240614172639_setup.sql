@@ -24,7 +24,7 @@ SELECT vantor.create_parent(
     '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.spc_drift';
+UPDATE vantor.part_config SET retention = '60 days' WHERE parent_table = 'vantor.spc_drift';
 
 -- Create table for service drift configuration
 CREATE table IF NOT exists vantor.drift_profile (
