@@ -5,7 +5,7 @@ use pyo3::prelude::*;
 use pyo3::types::PyList;
 use pyo3::IntoPyObjectExt;
 use vantor_drift::spc::SpcDriftMap;
-use vantor_error::{PyVantorError, VantorError};
+use vantor_error::{DriftError, PyVantorError, VantorError};
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::{
     custom::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig},
@@ -26,30 +26,24 @@ pub enum DriftConfig {
 }
 
 impl DriftConfig {
-    pub fn spc_config(&self) -> Result<&SpcDriftConfig, VantorError> {
+    pub fn spc_config(&self) -> Result<&SpcDriftConfig, DriftError> {
         match self {
             DriftConfig::Spc(cfg) => Ok(cfg),
-            _ => Err(VantorError::Error(
-                "Invalid config type for SpcDrifter".to_string(),
-            )),
+            _ => Err(DriftError::InvalidConfigError("SpcDrifter".to_string())),
         }
     }
 
-    pub fn psi_config(&self) -> Result<&PsiDriftConfig, VantorError> {
+    pub fn psi_config(&self) -> Result<&PsiDriftConfig, DriftError> {
         match self {
             DriftConfig::Psi(cfg) => Ok(cfg),
-            _ => Err(VantorError::Error(
-                "Invalid config type for PsiDrifter".to_string(),
-            )),
+            _ => Err(DriftError::InvalidConfigError("PsiDrifter".to_string())),
         }
     }
 
-    pub fn custom_config(&self) -> Result<&CustomMetricDriftConfig, VantorError> {
+    pub fn custom_config(&self) -> Result<&CustomMetricDriftConfig, DriftError> {
         match self {
             DriftConfig::Custom(cfg) => Ok(cfg),
-            _ => Err(VantorError::Error(
-                "Invalid config type for CustomDrifter".to_string(),
-            )),
+            _ => Err(DriftError::InvalidConfigError("CustomDrifter".to_string())),
         }
     }
 }
