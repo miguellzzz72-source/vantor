@@ -15,6 +15,7 @@ description = "Drift logic for Vantor"
 vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-error = { workspace = true }
+vantor-settings = { workspace = true }
 vantor-sql = { workspace = true, optional = true }
 vantor-types = { workspace = true }
 
@@ -41,6 +42,7 @@ approx = { workspace = true }
 ndarray-rand = { workspace = true }
 rand = { workspace = true }
 rusty-logging = { workspace = true }
+vantor-settings = { workspace = true }
 
 
 [features]

@@ -22,4 +22,4 @@ SELECT vantor.create_parent(
     '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '21 days' WHERE parent_table = 'vantor.drift_alert';
+UPDATE vantor.part_config SET retention = '365 days' WHERE parent_table = 'vantor.drift_alert';
