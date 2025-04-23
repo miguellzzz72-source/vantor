@@ -20,4 +20,4 @@ SELECT vantor.create_parent(
                '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.observed_bin_count';
+UPDATE vantor.part_config SET retention = '60 days' WHERE parent_table = 'vantor.observed_bin_count';

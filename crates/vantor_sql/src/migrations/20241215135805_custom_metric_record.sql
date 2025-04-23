@@ -19,4 +19,4 @@ SELECT vantor.create_parent(
                '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '7 days' WHERE parent_table = 'vantor.custom_metric';
+UPDATE vantor.part_config SET retention = '60 days' WHERE parent_table = 'vantor.custom_metric';
