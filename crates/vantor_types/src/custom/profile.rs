@@ -8,7 +8,7 @@ use crate::{
 use core::fmt::Debug;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
-use vantor_error::{CustomMetricError, VantorError, UtilError};
+use vantor_error::{CustomMetricError, VantorError, TypeError, UtilError};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -104,22 +104,22 @@ impl CustomMetricDriftConfig {
         name: Option<String>,
         version: Option<String>,
         alert_config: Option<CustomMetricAlertConfig>,
-    ) -> Result<(), VantorError> {
+    ) -> Result<(), TypeError> {
         if name.is_some() {
-            self.name = name.ok_or(VantorError::TypeError("name".to_string()))?;
+            self.name = name.ok_or(TypeError::MissingAttribute("name".to_string()))?;
         }
 
         if space.is_some() {
-            self.space = space.ok_or(VantorError::TypeError("space".to_string()))?;
+            self.space = space.ok_or(TypeError::MissingAttribute("space".to_string()))?;
         }
 
         if version.is_some() {
-            self.version = version.ok_or(VantorError::TypeError("version".to_string()))?;
+            self.version = version.ok_or(TypeError::MissingAttribute("version".to_string()))?;
         }
 
         if alert_config.is_some() {
             self.alert_config =
-                alert_config.ok_or(VantorError::TypeError("alert_config".to_string()))?;
+                alert_config.ok_or(TypeError::MissingAttribute("alert_config".to_string()))?;
         }
 
         Ok(())
@@ -226,7 +226,7 @@ impl CustomDriftProfile {
         name: Option<String>,
         version: Option<String>,
         alert_config: Option<CustomMetricAlertConfig>,
-    ) -> Result<(), VantorError> {
+    ) -> Result<(), TypeError> {
         self.config
             .update_config_args(space, name, version, alert_config)
     }
