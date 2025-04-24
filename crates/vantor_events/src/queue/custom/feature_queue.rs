@@ -104,6 +104,7 @@ mod tests {
     use vantor_types::custom::{
         AlertThreshold, CustomMetric, CustomMetricAlertConfig, CustomMetricDriftConfig,
     };
+    use vantor_types::EntityType;
     use vantor_types::{Metric, Metrics};
 
     #[test]
@@ -136,6 +137,7 @@ mod tests {
 
             let metrics = Metrics {
                 metrics: vec![one, two],
+                entity_type: EntityType::Metric,
             };
 
             metric_batch.push(metrics);
