@@ -4918,14 +4918,18 @@ name = "vantor-events"
 version = "0.4.5"
 dependencies = [
  "chrono",
+ "crossbeam-queue",
  "futures",
  "lapin",
  "metrics",
+ "ndarray",
+ "ndarray-rand",
  "pyo3",
  "rdkafka",
  "reqwest",
  "rusty-logging",
  "vantor-contracts",
+ "vantor-drift",
  "vantor-error",
  "vantor-settings",
  "vantor-sql",

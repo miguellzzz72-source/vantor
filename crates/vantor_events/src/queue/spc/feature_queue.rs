@@ -1,7 +1,7 @@
-use crate::spc::monitor::SpcMonitor;
 use core::result::Result::Ok;
 use ndarray::prelude::*;
 use ndarray::Array2;
+use vantor_drift::spc::monitor::SpcMonitor;
 use vantor_error::FeatureQueueError;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::{Features, ServerRecords};

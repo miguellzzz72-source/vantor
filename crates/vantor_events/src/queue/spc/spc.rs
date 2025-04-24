@@ -1,9 +1,10 @@
+use crate::producer::RustVantorProducer;
+use crate::queue::spc::feature_queue::SpcFeatureQueue;
+use crate::queue::types::TransportConfig;
 use pyo3::prelude::*;
-use vantor_drift::spc::SpcFeatureQueue;
-use vantor_error::VantorError;
-use vantor_events::producer::RustVantorProducer;
-use vantor_types::spc::SpcDriftProfile;
+use vantor_error::{EventError, VantorError};
 use vantor_types::Features;
+use vantor_types::{spc::SpcDriftProfile, DriftProfile};
 use std::sync::Arc;
 use tracing::{debug, error, instrument};
 
@@ -17,8 +18,8 @@ pub struct SpcQueue {
 impl SpcQueue {
     pub fn new(
         drift_profile: SpcDriftProfile,
-        config: &Bound<'_, PyAny>,
-    ) -> Result<Self, VantorError> {
+        config: TransportConfig,
+    ) -> Result<Self, EventError> {
         let rt = Arc::new(tokio::runtime::Runtime::new().unwrap());
         let producer = rt.block_on(async { RustVantorProducer::new(config).await })?;
 
