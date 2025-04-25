@@ -5,6 +5,7 @@ use pyo3::IntoPyObjectExt;
 use vantor_settings::HTTPConfig;
 use vantor_types::TransportTypes;
 
+#[derive(Clone, Debug)]
 pub enum TransportConfig {
     RabbitMQ(RabbitMQConfig),
     Kafka(KafkaConfig),

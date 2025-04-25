@@ -43,10 +43,12 @@ pub use vantor_drift::{
     utils::CategoricalFeatureHelpers,
 };
 pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
-pub use vantor_events::producer::{kafka::KafkaConfig, rabbitmq::RabbitMQConfig, VantorProducer};
+pub use vantor_events::producer::{kafka::KafkaConfig, rabbitmq::RabbitMQConfig};
 pub use vantor_events::queue::{
-    custom::CustomMetricFeatureQueue, psi::PsiFeatureQueue, spc::SpcFeatureQueue,
+    custom::CustomMetricFeatureQueue, psi::PsiFeatureQueue, spc::SpcFeatureQueue, Queue,
+    VantorQueue,
 };
+
 pub use vantor_observability::Observer;
 pub use vantor_profile::{
     compute_feature_correlations, CharStats, DataProfile, Distinct, FeatureProfile, Histogram,
