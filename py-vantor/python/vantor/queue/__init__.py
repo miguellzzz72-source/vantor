@@ -3,6 +3,7 @@
 from .. import queue  # noqa: F401
 
 VantorQueue = queue.VantorQueue
+Queue = queue.Queue
 KafkaConfig = queue.KafkaConfig
 RabbitMQConfig = queue.RabbitMQConfig
 SpcServerRecord = queue.SpcServerRecord
@@ -18,6 +19,7 @@ Metrics = queue.Metrics
 
 __all__ = [
     "VantorQueue",
+    "Queue",
     "VantorProducer",
     "KafkaConfig",
     "RabbitMQConfig",

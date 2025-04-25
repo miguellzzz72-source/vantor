@@ -30,6 +30,7 @@ DataProfile = profile.DataProfile
 
 # Queue imports
 VantorQueue = queue.VantorQueue
+Queue = queue.Queue
 KafkaConfig = queue.KafkaConfig
 RabbitMQConfig = queue.RabbitMQConfig
 Feature = queue.Feature
@@ -56,6 +57,7 @@ __all__ = [
     "DataProfile",
     # Queue
     "VantorQueue",
+    "Queue",
     "KafkaConfig",
     "RabbitMQConfig",
     "Feature",
