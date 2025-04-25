@@ -11,8 +11,15 @@ from vantor.alert import (
     SlackDispatchConfig,
     SpcAlertConfig,
 )
-from vantor.drift import CustomMetricDriftConfig, PsiDriftConfig, SpcDriftConfig
+from vantor.drift import (
+    CustomMetricDriftConfig,
+    PsiDriftConfig,
+    SpcDriftConfig,
+    Drifter,
+)
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
+import tempfile
+from pathlib import Path
 
 # Sets up logging for tests
 RustyLogger.setup_logging(LoggingConfig(log_level=LogLevel.Debug))
