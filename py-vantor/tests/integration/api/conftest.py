@@ -5,8 +5,11 @@ from pydantic import BaseModel
 from vantor.alert import SpcAlertConfig
 from vantor.client import GetProfileRequest, VantorClient
 from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile
-from vantor.integrations.fastapi import VantorRouter
-from vantor.queue import DriftTransportConfig, Feature, Features, KafkaConfig
+from vantor import Feature, Features, KafkaConfig, VantorQueue
+from pathlib import Path
+import tempfile
+from typing import Generator
+from contextlib import asynccontextmanager
 
 
 def generate_data() -> pd.DataFrame:
@@ -24,7 +27,7 @@ def generate_data() -> pd.DataFrame:
     return X
 
 
-def create_and_register_drift_profile(client: VantorClient) -> SpcDriftProfile:
+def create_and_register_drift_profile() -> Generator[Path, None, None]:
     data = generate_data()
 
     # create drift config (usually associated with a model name, space name, version)
@@ -42,9 +45,13 @@ def create_and_register_drift_profile(client: VantorClient) -> SpcDriftProfile:
     profile = drifter.create_drift_profile(data, config)
 
     # register the profile so we can obtain it during our drift transport configuration
-    client.register_profile(profile)
+    # save profile to json in a temporary directory
+    with tempfile.TemporaryDirectory() as temp_dir:
+        path = Path(temp_dir) / "profile.json"
+        profile.save_to_json(path)
+        assert (Path(temp_dir) / "profile.json").exists()
 
-    return profile
+        yield path
 
 
 class TestResponse(BaseModel):
@@ -68,31 +75,22 @@ class PredictRequest(BaseModel):
         )
 
 
-def create_app(drift_profile) -> FastAPI:
+def create_app(profile_path: Path) -> FastAPI:
     config = KafkaConfig()
     app = FastAPI()
 
-    transport = DriftTransportConfig(
-        id="test",
-        config=config,
-        drift_profile_request=GetProfileRequest(
-            name=drift_profile.config.name,
-            space=drift_profile.config.space,
-            version=drift_profile.config.version,
-            drift_type=drift_profile.config.drift_type,
-        ),
-    )
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        # Load the ML model
+        app.state.vantor_queue = VantorQueue(
+            path={"profile": profile_path},
+            transport_config=config,
+        )
+        yield
 
-    # define vantor router
-    vantor_router = VantorRouter([transport])
-
-    @vantor_router.post("/predict", response_model=TestResponse)
     async def predict(request: Request, payload: PredictRequest) -> TestResponse:
         request.state.vantor_data = payload.to_features()
-
-        request.state.vantor_data = {
-            transport.id: payload.to_features(),
-        }
+        request.state.vantor_queue["profile"].insert(payload.to_features())
 
         return TestResponse(message="success")
 
