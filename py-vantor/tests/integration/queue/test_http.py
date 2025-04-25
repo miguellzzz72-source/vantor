@@ -1,4 +1,6 @@
 import random
+import tempfile
+from pathlib import Path
 
 import pandas as pd
 from vantor.client import (
@@ -8,13 +10,9 @@ from vantor.client import (
     VantorClient,
     TimeInterval,
 )
-from pathlib import Path
-from vantor.drift import Drifter, PsiDriftConfig, PsiDriftProfile
+from vantor.drift import Drifter, PsiDriftConfig
 from vantor.queue import Feature, Features, VantorQueue
 from vantor.types import DriftType
-import tempfile
-import pytest
-from typing import Tuple
 
 semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 100)}"
 
@@ -34,9 +32,9 @@ def test_psi_monitor_pandas_http(
         path = Path(temp_dir) / "profile.json"
         profile.save_to_json(path)
 
-    ### Workflow
-    # 1. Create a VantorQueue from path
-    queue = VantorQueue.from_path({"a": path}, HTTPConfig())
+        ### Workflow
+        # 1. Create a VantorQueue from path
+        queue = VantorQueue.from_path({"a": path}, HTTPConfig())
 
     # 2. Simulate records
     records = pandas_dataframe.to_dict(orient="records")
