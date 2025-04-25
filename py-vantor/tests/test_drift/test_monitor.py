@@ -2,7 +2,7 @@ import pandas as pd
 import polars as pl
 import pytest
 from numpy.typing import NDArray
-from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile
+from vantor import Drifter, SpcDriftConfig, SpcDriftProfile
 from vantor.types import VantorError
 
 
