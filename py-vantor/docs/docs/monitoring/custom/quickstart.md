@@ -5,19 +5,6 @@ While Vantor comes packed with powerful drift detection tools, we understand tha
 - Configuring real-time notifications for model drift detection
 - Using vantor queues and fastapi integrations allowing you to send data to vantor server at the time of model inference
 
-### Installation
-
-```bash
-pip install vantor
-```
-
-### **Configuration**
-To register profiles and use Vantor queues, set your company's Vantor server URL as an environment variable:
-
-```bash
-export VANTOR_SERVER_URI=your_VANTOR_SERVER_URI
-```
-
 ### Creating a Drift Profile
 To detect model drift, we first need to create a drift profile using your baseline dataset, this is typically done at the time of training your model.
 ```python

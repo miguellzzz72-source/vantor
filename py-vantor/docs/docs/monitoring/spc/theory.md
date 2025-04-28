@@ -123,7 +123,7 @@ In addition to the 8 digit rule, `Vantor` will also check for a consecutive tren
 
 `Vantor` provides the ability to create your own custom 8 digit rules. Below is an example of how to create a custom rule:
 
-```python hl_lines="6 15"
+```python
 from vantor.alert import SlackDispatchConfig, SpcAlertConfig, SpcAlertRule
 from vantor.drift import SpcDriftConfig
 

@@ -15,8 +15,8 @@ Based on the drift profile you configure, a scheduled job periodically checks fo
 
 ## Supported Data Types
 Vantor supports a variety of data types, including:
-- **Pandas DataFrames**: Vantor can handle data in the form of Pandas DataFrames, making it easy to integrate with existing data processing pipelines.
-- **Numpy Arrays**: Vantor can also work with Numpy arrays, providing flexibility in how you structure your data.
+- **Pandas DataFrames**: Vantor can handle Pandas DataFrames, making it easy to integrate with existing data processing pipelines.
+- **Numpy Arrays**: Out of the box support for 2D arrays.
 - **Polars DataFrames**: For users who prefer Polars, Vantor supports this data format as well, allowing for efficient data processing and analysis.
 - **Custom Metrics**: Vantor allows you to define your own custom metrics for drift detection, giving you the flexibility to tailor the monitoring process to your specific needs.
 
