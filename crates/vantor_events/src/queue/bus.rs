@@ -1,13 +1,13 @@
 use pyo3::prelude::*;
 use vantor_error::{EventError, VantorError};
-use vantor_types::QueueEntity;
+use vantor_types::QueueItem;
 use tokio::sync::mpsc::{self, UnboundedReceiver, UnboundedSender};
 use tokio::sync::oneshot;
 use tracing::{debug, instrument};
 
 #[derive(Debug)]
 pub enum Event {
-    Task(QueueEntity),
+    Task(QueueItem),
 }
 
 /// QueueBus is an mpsc bus that allows for publishing events to subscribers.
@@ -51,7 +51,7 @@ impl QueueBus {
     /// # Arguments
     /// * `event` - The event to publish
     pub fn insert(&mut self, entity: &Bound<'_, PyAny>) -> Result<(), VantorError> {
-        let entity = QueueEntity::from_py_entity(entity)?;
+        let entity = QueueItem::from_py_entity(entity)?;
         let event = Event::Task(entity);
         self.publish(event)?;
         Ok(())

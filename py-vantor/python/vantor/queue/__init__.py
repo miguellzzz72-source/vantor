@@ -2,7 +2,6 @@
 
 from .. import queue  # noqa: F401
 
-
 VantorQueue = queue.VantorQueue
 Queue = queue.Queue
 KafkaConfig = queue.KafkaConfig

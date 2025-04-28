@@ -11,11 +11,7 @@ from vantor.alert import (
     SlackDispatchConfig,
     SpcAlertConfig,
 )
-from vantor.drift import (
-    CustomMetricDriftConfig,
-    PsiDriftConfig,
-    SpcDriftConfig,
-)
+from vantor.drift import CustomMetricDriftConfig, PsiDriftConfig, SpcDriftConfig
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 
 # Sets up logging for tests

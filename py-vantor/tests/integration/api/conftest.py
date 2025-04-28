@@ -5,7 +5,12 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
-from vantor import Feature, Features, KafkaConfig, VantorQueue
+from vantor import (  # type: ignore[attr-defined]
+    Feature,
+    Features,
+    KafkaConfig,
+    VantorQueue,
+)
 from vantor.alert import SpcAlertConfig
 from vantor.client import VantorClient
 from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile

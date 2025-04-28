@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from vantor import Drifter, SpcDriftProfile
+from vantor import Drifter, SpcDriftProfile  # type: ignore[attr-defined]
 
 
 def test_drift_profile_methods(array: np.ndarray):
