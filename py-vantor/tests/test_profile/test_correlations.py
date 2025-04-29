@@ -2,7 +2,7 @@
 import pandas as pd
 import polars as pl
 from numpy.typing import NDArray
-from vantor.profile import DataProfile, DataProfiler
+from vantor import DataProfile, DataProfiler
 
 
 def test_multi_data_profile_with_correlation(

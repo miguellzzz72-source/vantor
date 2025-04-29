@@ -42,13 +42,10 @@ test.integration.api:
 test.integration.queue:
 	uv run pytest -s tests/integration/queue
 
-test.integration.producer:
-	uv run pytest -s tests/integration/producer
-
 test.integration.client:
 	uv run pytest -s tests/integration/client
 
-test.integration: test.integration.queue test.integration.api test.integration.producer test.integration.client
+test.integration: test.integration.queue test.integration.api test.integration.client
 
 uv.pre.patch:
 
@@ -63,6 +60,4 @@ uv.sub.pre.tag:
 prep.pre.patch: uv.pre.patch uv.sub.pre.tag
 
 publish.docs:
-	uv run pdoc -t docs/docs/api ./python/vantor -o docs/docs/api --docformat google
-	rm -f ./python/vantor/_vantor.cpython-*.so
-	cd docs && uv run mkdocs gh-deploy --force
+	uv run mkdocs gh-deploy --force

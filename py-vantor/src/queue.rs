@@ -3,8 +3,6 @@ use vantor_client::*;
 
 #[pymodule]
 pub fn queue(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<VantorQueue>()?;
-    m.add_class::<VantorProducer>()?;
     m.add_class::<KafkaConfig>()?;
     m.add_class::<RabbitMQConfig>()?;
 
@@ -14,12 +12,16 @@ pub fn queue(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<ServerRecord>()?;
     m.add_class::<ServerRecords>()?;
     m.add_class::<RecordType>()?;
-    m.add_class::<DriftTransportConfig>()?;
 
     m.add_class::<Feature>()?;
     m.add_class::<Features>()?;
     m.add_class::<Metric>()?;
     m.add_class::<Metrics>()?;
+    m.add_class::<EntityType>()?;
+
+    // queue
+    m.add_class::<QueueBus>()?;
+    m.add_class::<VantorQueue>()?;
 
     Ok(())
 }

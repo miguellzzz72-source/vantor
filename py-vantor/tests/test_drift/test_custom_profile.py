@@ -1,6 +1,10 @@
-from vantor import Drifter  # type: ignore
+from vantor import (  # type: ignore
+    CustomDriftProfile,
+    CustomMetric,
+    CustomMetricDriftConfig,
+    Drifter,
+)
 from vantor.alert import AlertThreshold
-from vantor.drift import CustomDriftProfile, CustomMetric, CustomMetricDriftConfig
 
 
 def test_custom_profile(custom_metric_drift_config: CustomMetricDriftConfig):
@@ -27,7 +31,6 @@ def test_custom_profile(custom_metric_drift_config: CustomMetricDriftConfig):
         "drift_type": "Custom",
         "name": "test",
         "space": "test",
-        "sample": True,
         "sample_size": 25,
         "version": "0.1.0",
     }
