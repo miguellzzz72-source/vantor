@@ -1,5 +1,5 @@
 site_name: Vantor
-site_url: https://vantor.github.io/vantor/
+site_url: https://docs.vantor.dev/vantor
 
 theme:
   name: material
