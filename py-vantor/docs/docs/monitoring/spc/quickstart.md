@@ -39,4 +39,4 @@ if __name__ == "__main__":
 ```
 
 !!!note
-    Your drift profile is not registered with the `Vantor` server and is ready to be used. To run real-time monitoring, refer to the [Vantor Queues](#) section for more information on how to set up your queues and send data to the Vantor server in real-time.
+    Your drift profile is now registered with the `Vantor` server and is ready to be used. To run real-time monitoring, refer to the [Vantor Queues](#) section for more information on how to set up your queues and send data to the Vantor server in real-time.
