@@ -1,5 +1,5 @@
 use pyo3::prelude::*;
-use vantor_types::TransportTypes;
+use vantor_types::TransportType;
 
 #[pyclass]
 #[derive(Debug, Clone)]
@@ -17,7 +17,7 @@ pub struct HTTPConfig {
     pub auth_token: String,
 
     #[pyo3(get)]
-    pub transport_type: TransportTypes,
+    pub transport_type: TransportType,
 }
 
 #[pymethods]
@@ -49,7 +49,7 @@ impl HTTPConfig {
             username,
             password,
             auth_token,
-            transport_type: TransportTypes::Http,
+            transport_type: TransportType::Http,
         }
     }
 }
@@ -62,7 +62,7 @@ impl Default for HTTPConfig {
             username: std::env::var("VANTOR_USERNAME").unwrap_or_else(|_| "guest".to_string()),
             password: std::env::var("VANTOR_PASSWORD").unwrap_or_else(|_| "guest".to_string()),
             auth_token: std::env::var("VANTOR_AUTH_TOKEN").unwrap_or_else(|_| "".to_string()),
-            transport_type: TransportTypes::Http,
+            transport_type: TransportType::Http,
         }
     }
 }

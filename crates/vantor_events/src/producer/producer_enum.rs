@@ -74,9 +74,10 @@ impl RustVantorProducer {
                 }
                 #[cfg(not(feature = "rabbitmq"))]
                 {
-                    return Err(
-                        VantorError::Error("RabbitMQ feature is not enabled".to_string()).into(),
-                    );
+                    return Err(EventError::FeatureNotEnabledError(
+                        "rabbitmq feature is not enabled".to_string(),
+                    )
+                    .into());
                 }
             }
             TransportConfig::Kafka(config) => {
@@ -87,8 +88,8 @@ impl RustVantorProducer {
                 }
                 #[cfg(not(any(feature = "kafka", feature = "kafka-vendored")))]
                 {
-                    return Err(PyVantorError::new_err(
-                        "Kafka feature is not enabled".to_string(),
+                    return Err(EventError::FeatureNotEnabledError(
+                        "kafka feature is not enabled".to_string(),
                     )
                     .into());
                 }
@@ -102,8 +103,8 @@ impl RustVantorProducer {
                 }
                 #[cfg(not(feature = "redis_events"))]
                 {
-                    return Err(PyVantorError::new_err(
-                        "Redis feature is not enabled".to_string(),
+                    return Err(EventError::FeatureNotEnabledError(
+                        "redis_events feature is not enabled".to_string(),
                     )
                     .into());
                 }
