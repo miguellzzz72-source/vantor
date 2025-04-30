@@ -4,7 +4,7 @@ use crate::utils::setup_logging;
 
 use vantor_contracts::ServiceInfo;
 
-use vantor_events::producer::redis::producer::redis_producer::RedisProducer;
+use vantor_events::producer::redis::{producer::redis_producer::RedisProducer, RedisConfig};
 use vantor_sql::sql::traits::SpcSqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_types::{ServerRecord, ServerRecords, SpcServerRecord};
@@ -17,8 +17,12 @@ trait RedisMQSetup {
 
 impl RedisMQSetup for TestHelper {
     async fn start_background_producer(&self) {
-        let config = self.config.redis_settings.clone().unwrap();
-        let mut producer = RedisProducer::new(config.clone()).await.unwrap();
+        let config = RedisConfig {
+            address: self.config.redis_settings.as_ref().unwrap().address.clone(),
+            channel: self.config.redis_settings.as_ref().unwrap().channel.clone(),
+        };
+
+        let mut producer = RedisProducer::new(config).await.unwrap();
 
         tokio::spawn(async move {
             loop {
