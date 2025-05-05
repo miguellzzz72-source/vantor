@@ -8,6 +8,7 @@ git_tag_enable = false
 git_release_enable = false
 publish = true
 repo_url = "https://github.com/vantor/vantor"
+dry-run = true
 
 [[package]]
 name = "py-vantor"
