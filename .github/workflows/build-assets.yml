@@ -301,7 +301,7 @@ jobs:
       - name: get dist artifacts
         uses: actions/download-artifact@v4
         with:
-          pattern: vantor_server_*
+          pattern: vantor-server-*
           path: dist
 
       - name: list dist files
