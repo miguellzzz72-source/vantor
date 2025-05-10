@@ -31,13 +31,13 @@ impl VantorClient {
     }
 
     /// Insert a profile into the vantor server
-    pub fn insert_profile(&mut self, request: ProfileRequest) -> Result<bool, VantorError> {
+    pub fn insert_profile(&mut self, request: &ProfileRequest) -> Result<bool, VantorError> {
         let response = self
             .client
             .request(
                 Routes::Profile,
                 RequestType::Post,
-                Some(serde_json::to_value(&request).unwrap()),
+                Some(serde_json::to_value(request).unwrap()),
                 None,
                 None,
             )
@@ -55,7 +55,7 @@ impl VantorClient {
 
     pub fn update_profile_status(
         &mut self,
-        request: ProfileStatusRequest,
+        request: &ProfileStatusRequest,
     ) -> Result<bool, VantorError> {
         let response = self
             .client
@@ -78,10 +78,10 @@ impl VantorClient {
         }
     }
 
-    pub fn get_alerts(&mut self, request: DriftAlertRequest) -> Result<Vec<Alert>, VantorError> {
+    pub fn get_alerts(&mut self, request: &DriftAlertRequest) -> Result<Vec<Alert>, VantorError> {
         debug!("Getting alerts for: {:?}", request);
 
-        let query_string = serde_qs::to_string(&request)
+        let query_string = serde_qs::to_string(request)
             .map_err(|e| VantorError::Error(format!("Failed to serialize request: {}", e)))?;
 
         let response = self.client.request(
@@ -232,7 +232,7 @@ impl PyVantorClient {
         };
 
         self.client
-            .insert_profile(request)
+            .insert_profile(&request)
             .map_err(|e| PyVantorError::new_err(format!("Failed to insert profile: {}", e)))?;
 
         debug!("Profile inserted successfully");
@@ -260,7 +260,7 @@ impl PyVantorClient {
                 drift_type: Some(drift_type),
             };
 
-            self.client.update_profile_status(request).map_err(|e| {
+            self.client.update_profile_status(&request).map_err(|e| {
                 PyVantorError::new_err(format!("Failed to update profile status: {}", e))
             })?;
         }
@@ -300,7 +300,7 @@ impl PyVantorClient {
 
         let alerts = self
             .client
-            .get_alerts(request)
+            .get_alerts(&request)
             .map_err(|e| PyVantorError::new_err(format!("Failed to get alerts: {}", e)))?;
 
         Ok(alerts)
