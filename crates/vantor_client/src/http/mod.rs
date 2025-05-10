@@ -2,4 +2,4 @@ pub mod base;
 pub mod client;
 
 pub use base::HTTPClient;
-pub use client::VantorClient;
+pub use client::{PyVantorClient, VantorClient};

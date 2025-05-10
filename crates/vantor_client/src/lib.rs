@@ -30,7 +30,7 @@ pub use vantor_types::{
     ServerRecord, ServerRecords, SlackDispatchConfig, SpcServerRecord, TimeInterval,
 };
 
-pub use crate::http::VantorClient;
+pub use crate::http::{PyVantorClient, VantorClient};
 
 pub use vantor_contracts::{
     DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,

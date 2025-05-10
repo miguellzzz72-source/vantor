@@ -3,7 +3,7 @@ use vantor_client::*;
 
 #[pymodule]
 pub fn client(m: &Bound<'_, PyModule>) -> PyResult<()> {
-    m.add_class::<VantorClient>()?;
+    m.add_class::<PyVantorClient>()?;
     m.add_class::<DriftRequest>()?;
     m.add_class::<ProfileStatusRequest>()?;
     m.add_class::<DriftAlertRequest>()?;

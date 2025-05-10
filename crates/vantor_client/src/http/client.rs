@@ -17,12 +17,167 @@ use tracing::{debug, error};
 
 pub const DOWNLOAD_CHUNK_SIZE: usize = 1024 * 1024 * 5;
 
-#[pyclass]
+#[derive(Debug, Clone)]
 pub struct VantorClient {
     client: HTTPClient,
 }
-#[pymethods]
+
 impl VantorClient {
+    pub fn new(config: Option<HTTPConfig>) -> Result<Self, VantorError> {
+        let client = HTTPClient::new(config.unwrap_or_default())
+            .map_err(|e| VantorError::Error(format!("Failed to create HTTP client: {}", e)))?;
+
+        Ok(VantorClient { client })
+    }
+
+    /// Insert a profile into the vantor server
+    pub fn insert_profile(&mut self, request: ProfileRequest) -> Result<bool, VantorError> {
+        let response = self
+            .client
+            .request(
+                Routes::Profile,
+                RequestType::Post,
+                Some(serde_json::to_value(&request).unwrap()),
+                None,
+                None,
+            )
+            .map_err(|e| VantorError::Error(format!("Failed to insert profile: {}", e)))?;
+
+        if response.status().is_success() {
+            Ok(true)
+        } else {
+            Err(VantorError::Error(format!(
+                "Failed to insert profile. Status: {:?}",
+                response.status()
+            )))
+        }
+    }
+
+    pub fn update_profile_status(
+        &mut self,
+        request: ProfileStatusRequest,
+    ) -> Result<bool, VantorError> {
+        let response = self
+            .client
+            .request(
+                Routes::ProfileStatus,
+                RequestType::Put,
+                Some(serde_json::to_value(request).unwrap()),
+                None,
+                None,
+            )
+            .map_err(|e| VantorError::Error(format!("Failed to update profile status: {}", e)))?;
+
+        if response.status().is_success() {
+            Ok(true)
+        } else {
+            Err(VantorError::Error(format!(
+                "Failed to update profile status. Status: {:?}",
+                response.status()
+            )))
+        }
+    }
+
+    pub fn get_alerts(&mut self, request: DriftAlertRequest) -> Result<Vec<Alert>, VantorError> {
+        debug!("Getting alerts for: {:?}", request);
+
+        let query_string = serde_qs::to_string(&request)
+            .map_err(|e| VantorError::Error(format!("Failed to serialize request: {}", e)))?;
+
+        let response = self.client.request(
+            Routes::Alerts,
+            RequestType::Get,
+            None,
+            Some(query_string),
+            None,
+        )?;
+
+        // Check response status
+        if !response.status().is_success() {
+            return Err(VantorError::Error(format!(
+                "Failed to get drift alerts. Status: {:?}",
+                response.status()
+            )));
+        }
+
+        // Parse response body
+        let body: serde_json::Value = response.json().map_err(|e| {
+            error!(
+                "Failed to parse drift alerts {:?}. Error: {:?}",
+                &request, e
+            );
+            VantorError::Error(format!("Failed to parse response: {}", e))
+        })?;
+
+        // Extract alerts from response
+        let alerts = body
+            .get("alerts")
+            .map(|alerts| {
+                serde_json::from_value::<Vec<Alert>>(alerts.clone()).map_err(|e| {
+                    error!(
+                        "Failed to parse drift alerts {:?}. Error: {:?}",
+                        &request, e
+                    );
+                    VantorError::Error(format!("Failed to parse alerts: {}", e))
+                })
+            })
+            .unwrap_or_else(|| {
+                error!("No alerts found in response");
+                Ok(Vec::new())
+            })?;
+
+        Ok(alerts)
+    }
+
+    pub fn get_drift_profile(
+        &mut self,
+        request: GetProfileRequest,
+    ) -> Result<DriftProfile, VantorError> {
+        let query_string = serde_qs::to_string(&request)
+            .map_err(|e| VantorError::Error(format!("Failed to serialize request: {}", e)))?;
+
+        let response = self.client.request(
+            Routes::Profile,
+            RequestType::Get,
+            None,
+            Some(query_string),
+            None,
+        )?;
+
+        // Early return for error status codes
+        if !response.status().is_success() {
+            error!("Failed to get profile. Status: {:?}", response.status());
+            return Err(VantorError::Error(format!(
+                "Server returned error status: {}",
+                response.status()
+            )));
+        }
+
+        // Get response body
+        let body = response.bytes().map_err(|e| {
+            error!("Failed to get profile for {:?}. Error: {:?}", &request, e);
+            VantorError::Error(format!("Failed to read response body: {}", e))
+        })?;
+
+        // Parse JSON response
+        let profile: DriftProfile = serde_json::from_slice(&body).map_err(|e| {
+            error!(
+                "Failed to parse profile response for {:?}. Error: {:?}",
+                &request, e
+            );
+            VantorError::Error(format!("Failed to parse JSON response: {}", e))
+        })?;
+
+        Ok(profile)
+    }
+}
+
+#[pyclass(name = "VantorClient")]
+pub struct PyVantorClient {
+    client: VantorClient,
+}
+#[pymethods]
+impl PyVantorClient {
     #[new]
     #[pyo3(signature = (config=None))]
     pub fn new(config: Option<&Bound<'_, PyAny>>) -> PyResult<Self> {
@@ -36,10 +191,11 @@ impl VantorClient {
             }
         })?;
 
-        let client = HTTPClient::new(config)
-            .map_err(|e| PyVantorError::new_err(format!("Failed to create HTTP client: {}", e)))?;
+        let client = VantorClient::new(Some(config.clone())).map_err(|e| {
+            PyVantorError::new_err(format!("Failed to create VantorClient: {}", e))
+        })?;
 
-        Ok(VantorClient { client })
+        Ok(PyVantorClient { client })
     }
 
     /// Insert a profile into the vantor server
@@ -75,53 +231,41 @@ impl VantorClient {
             profile: profile_str,
         };
 
-        let response = self
-            .client
-            .request(
-                Routes::Profile,
-                RequestType::Post,
-                Some(serde_json::to_value(&request).unwrap()),
-                None,
-                None,
-            )
-            .map_err(|e: vantor_error::VantorError| PyVantorError::new_err(e.to_string()))?;
+        self.client
+            .insert_profile(request)
+            .map_err(|e| PyVantorError::new_err(format!("Failed to insert profile: {}", e)))?;
 
-        if response.status().is_success() {
-            debug!("Profile inserted successfully");
-            if set_active {
-                let name = profile
-                    .getattr("config")?
-                    .getattr("name")?
-                    .extract::<String>()?;
+        debug!("Profile inserted successfully");
+        if set_active {
+            let name = profile
+                .getattr("config")?
+                .getattr("name")?
+                .extract::<String>()?;
 
-                let space = profile
-                    .getattr("config")?
-                    .getattr("space")?
-                    .extract::<String>()?;
+            let space = profile
+                .getattr("config")?
+                .getattr("space")?
+                .extract::<String>()?;
 
-                let version = profile
-                    .getattr("config")?
-                    .getattr("version")?
-                    .extract::<String>()?;
+            let version = profile
+                .getattr("config")?
+                .getattr("version")?
+                .extract::<String>()?;
 
-                let request = ProfileStatusRequest {
-                    name,
-                    space,
-                    version,
-                    active: true,
-                    drift_type: Some(drift_type),
-                };
+            let request = ProfileStatusRequest {
+                name,
+                space,
+                version,
+                active: true,
+                drift_type: Some(drift_type),
+            };
 
-                self.update_profile_status(request)
-            } else {
-                Ok(true)
-            }
-        } else {
-            Err(PyVantorError::new_err(format!(
-                "Failed to insert profile. Status: {:?}",
-                response.status()
-            )))
+            self.client.update_profile_status(request).map_err(|e| {
+                PyVantorError::new_err(format!("Failed to update profile status: {}", e))
+            })?;
         }
+
+        Ok(true)
     }
 
     /// Get binned drift data from the vantor server
@@ -140,80 +284,24 @@ impl VantorClient {
     ) -> PyResult<Bound<'py, PyAny>> {
         match drift_request.drift_type {
             DriftType::Spc => {
-                VantorClient::get_spc_binned_drift(py, &mut self.client, drift_request)
+                PyVantorClient::get_spc_binned_drift(py, &mut self.client.client, drift_request)
             }
             DriftType::Psi => {
-                VantorClient::get_psi_binned_drift(py, &mut self.client, drift_request)
+                PyVantorClient::get_psi_binned_drift(py, &mut self.client.client, drift_request)
             }
             DriftType::Custom => {
-                VantorClient::get_custom_binned_drift(py, &mut self.client, drift_request)
+                PyVantorClient::get_custom_binned_drift(py, &mut self.client.client, drift_request)
             }
         }
-    }
-
-    pub fn update_profile_status(&mut self, request: ProfileStatusRequest) -> PyResult<bool> {
-        debug!("Updating profile status: {:?}", request);
-        let response = self
-            .client
-            .request(
-                Routes::ProfileStatus,
-                RequestType::Put,
-                Some(serde_json::to_value(request).unwrap()),
-                None,
-                None,
-            )
-            .map_err(|e: vantor_error::VantorError| PyVantorError::new_err(e.to_string()))?;
-
-        Ok(response.status().is_success())
     }
 
     pub fn get_alerts(&mut self, request: DriftAlertRequest) -> PyResult<Vec<Alert>> {
         debug!("Getting alerts for: {:?}", request);
 
-        let query_string =
-            serde_qs::to_string(&request).map_err(|e| PyVantorError::new_err(e.to_string()))?;
-
-        let response = self.client.request(
-            Routes::Alerts,
-            RequestType::Get,
-            None,
-            Some(query_string),
-            None,
-        )?;
-
-        // Check response status
-        if !response.status().is_success() {
-            return Err(PyVantorError::new_err(format!(
-                "Failed to get drift alerts. Status: {:?}",
-                response.status()
-            )));
-        }
-
-        // Parse response body
-        let body: serde_json::Value = response.json().map_err(|e| {
-            error!(
-                "Failed to parse drift alerts {:?}. Error: {:?}",
-                &request, e
-            );
-            PyVantorError::new_err(format!("Failed to parse response: {}", e))
-        })?;
-
-        // Extract alerts from response
-        let alerts = body
-            .get("alerts")
-            .map(|alerts| {
-                serde_json::from_value::<Vec<Alert>>(alerts.clone()).map_err(|e| {
-                    error!(
-                        "Failed to parse drift alerts {:?}. Error: {:?}",
-                        &request, e
-                    );
-                    PyVantorError::new_err(format!("Failed to parse alerts: {}", e))
-                })
-            })
-            .unwrap_or_else(|| {
-                error!("No alerts found in response");
-                Ok(Vec::new())
-            })?;
+        let alerts = self
+            .client
+            .get_alerts(request)
+            .map_err(|e| PyVantorError::new_err(format!("Failed to get alerts: {}", e)))?;
 
         Ok(alerts)
     }
@@ -231,7 +319,7 @@ impl VantorClient {
             request.name, request.space, request.version, request.drift_type
         );
 
-        let profile = self.get_drift_profile(request)?;
+        let profile = self.client.get_drift_profile(request)?;
 
         ProfileFuncs::save_to_json(profile, path.clone(), &filename)?;
 
@@ -239,7 +327,7 @@ impl VantorClient {
     }
 }
 
-impl VantorClient {
+impl PyVantorClient {
     fn get_spc_binned_drift<'py>(
         py: Python<'py>,
         client: &mut HTTPClient,
@@ -363,47 +451,5 @@ impl VantorClient {
         })?;
 
         Ok(results.into_bound_py_any(py).unwrap())
-    }
-
-    pub fn get_drift_profile(
-        &mut self,
-        request: GetProfileRequest,
-    ) -> Result<DriftProfile, VantorError> {
-        let query_string = serde_qs::to_string(&request)
-            .map_err(|e| VantorError::Error(format!("Failed to serialize request: {}", e)))?;
-
-        let response = self.client.request(
-            Routes::Profile,
-            RequestType::Get,
-            None,
-            Some(query_string),
-            None,
-        )?;
-
-        // Early return for error status codes
-        if !response.status().is_success() {
-            error!("Failed to get profile. Status: {:?}", response.status());
-            return Err(VantorError::Error(format!(
-                "Server returned error status: {}",
-                response.status()
-            )));
-        }
-
-        // Get response body
-        let body = response.bytes().map_err(|e| {
-            error!("Failed to get profile for {:?}. Error: {:?}", &request, e);
-            VantorError::Error(format!("Failed to read response body: {}", e))
-        })?;
-
-        // Parse JSON response
-        let profile: DriftProfile = serde_json::from_slice(&body).map_err(|e| {
-            error!(
-                "Failed to parse profile response for {:?}. Error: {:?}",
-                &request, e
-            );
-            VantorError::Error(format!("Failed to parse JSON response: {}", e))
-        })?;
-
-        Ok(profile)
     }
 }
