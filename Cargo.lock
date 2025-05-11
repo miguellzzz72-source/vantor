@@ -4802,7 +4802,6 @@ dependencies = [
  "numpy",
  "pyo3",
  "reqwest",
- "vantor-contracts",
  "vantor-dispatch",
  "vantor-drift",
  "vantor-error",
@@ -4815,19 +4814,6 @@ dependencies = [
  "serde_json",
  "serde_qs",
  "tokio",
- "tracing",
-]
-
-[[package]]
-name = "vantor-contracts"
-version = "0.4.6"
-dependencies = [
- "chrono",
- "pyo3",
- "vantor-error",
- "vantor-types",
- "serde",
- "serde_json",
  "tracing",
 ]
 
@@ -4889,7 +4875,6 @@ dependencies = [
  "rand 0.9.1",
  "rayon",
  "rusty-logging",
- "vantor-contracts",
  "vantor-dispatch",
  "vantor-error",
  "vantor-settings",
@@ -4928,7 +4913,6 @@ dependencies = [
  "rdkafka",
  "reqwest",
  "rusty-logging",
- "vantor-contracts",
  "vantor-drift",
  "vantor-error",
  "vantor-settings",
@@ -5006,7 +4990,6 @@ dependencies = [
  "rand 0.9.1",
  "rusty-logging",
  "vantor-auth",
- "vantor-contracts",
  "vantor-dataframe",
  "vantor-dispatch",
  "vantor-drift",
@@ -5051,7 +5034,6 @@ dependencies = [
  "chrono",
  "cron",
  "rand 0.9.1",
- "vantor-contracts",
  "vantor-dataframe",
  "vantor-error",
  "vantor-settings",
