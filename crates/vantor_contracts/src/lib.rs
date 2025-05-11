@@ -193,6 +193,7 @@ pub struct UpdateAlertStatus {
     pub active: bool,
 }
 
+/// Common struct for returning errors from vantor server
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct VantorServerError {
     pub error: String,
