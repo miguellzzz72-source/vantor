@@ -6,9 +6,9 @@ use anyhow::{Context, Result};
 use axum::extract::State;
 use axum::{http::header, http::header::HeaderMap, http::StatusCode, routing::get, Json, Router};
 
-use vantor_contracts::VantorServerError;
 use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
+use vantor_types::contracts::VantorServerError;
 use vantor_types::JwtToken;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;

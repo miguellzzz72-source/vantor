@@ -5,13 +5,12 @@ pub mod psi_drifter {
     use crate::psi::types::{FeatureBinMapping, FeatureBinProportionPairs};
     use chrono::{DateTime, Utc};
     use rayon::iter::{IntoParallelIterator, ParallelIterator};
-    use vantor_contracts::DriftRequest;
-    use vantor_contracts::ServiceInfo;
     use vantor_dispatch::AlertDispatcher;
     use vantor_error::DriftError;
     use vantor_settings::ObjectStorageSettings;
     use vantor_sql::sql::traits::PsiSqlLogic;
     use vantor_sql::PostgresClient;
+    use vantor_types::contracts::{DriftRequest, ServiceInfo};
     use vantor_types::psi::{
         BinnedPsiFeatureMetrics, BinnedPsiMetric, PsiDriftProfile, PsiFeatureAlerts,
         PsiFeatureDriftProfile,

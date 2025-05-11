@@ -13,10 +13,10 @@ use axum::{
 };
 use password_auth::generate_hash;
 use vantor_auth::permission::UserPermissions;
-use vantor_contracts::{VantorResponse, VantorServerError};
 use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
+use vantor_types::contracts::{VantorResponse, VantorServerError};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 use tracing::{error, info, instrument};

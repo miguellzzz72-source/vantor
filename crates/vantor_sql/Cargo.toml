@@ -12,7 +12,6 @@ license = "MIT"
 description = "Sql library to use with vantor-server"
 
 [dependencies]
-vantor-contracts = { workspace = true }
 vantor-dataframe = { workspace = true }
 vantor-error = { workspace = true }
 vantor-settings = { workspace = true }

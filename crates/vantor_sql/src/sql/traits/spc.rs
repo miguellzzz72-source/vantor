@@ -3,10 +3,10 @@ use crate::sql::schema::SpcFeatureResult;
 use crate::sql::utils::split_custom_interval;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
-use vantor_contracts::{DriftRequest, ServiceInfo};
 use vantor_dataframe::parquet::{dataframe_to_spc_drift_features, ParquetDataFrame};
 use vantor_error::SqlError;
 use vantor_settings::ObjectStorageSettings;
+use vantor_types::contracts::{DriftRequest, ServiceInfo};
 use vantor_types::{
     spc::{SpcDriftFeature, SpcDriftFeatures},
     RecordType, SpcServerRecord,

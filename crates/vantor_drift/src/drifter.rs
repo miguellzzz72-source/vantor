@@ -3,11 +3,10 @@ pub mod drift_executor {
 
     use crate::{custom::CustomDrifter, psi::PsiDrifter, spc::SpcDrifter};
     use chrono::{DateTime, Utc};
-    use vantor_contracts::ServiceInfo;
     use vantor_error::DriftError;
     use vantor_sql::sql::traits::{AlertSqlLogic, ProfileSqlLogic};
     use vantor_sql::{sql::schema::TaskRequest, PostgresClient};
-    use vantor_types::{DriftProfile, DriftType};
+    use vantor_types::{DriftProfile, DriftType, ServiceInfo};
     use sqlx::{Pool, Postgres, Transaction};
     use std::collections::BTreeMap;
     use std::result::Result;
@@ -229,9 +228,9 @@ pub mod drift_executor {
     mod tests {
         use super::*;
         use rusty_logging::logger::{LogLevel, LoggingConfig, RustyLogger};
-        use vantor_contracts::DriftAlertRequest;
         use vantor_settings::DatabaseSettings;
         use vantor_sql::PostgresClient;
+        use vantor_types::DriftAlertRequest;
         use sqlx::{postgres::Postgres, Pool};
 
         pub async fn cleanup(pool: &Pool<Postgres>) {

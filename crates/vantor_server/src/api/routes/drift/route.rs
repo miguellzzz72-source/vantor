@@ -7,12 +7,14 @@ use axum::{
     Extension, Json, Router,
 };
 use vantor_auth::permission::UserPermissions;
-use vantor_contracts::{DriftRequest, GetProfileRequest, VantorResponse, VantorServerError};
 use vantor_drift::psi::PsiDrifter;
 use vantor_error::VantorError;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::traits::{CustomMetricSqlLogic, ProfileSqlLogic, PsiSqlLogic, SpcSqlLogic};
 use vantor_sql::PostgresClient;
+use vantor_types::contracts::{
+    DriftRequest, GetProfileRequest, VantorResponse, VantorServerError,
+};
 use vantor_types::{
     custom::BinnedCustomMetrics,
     psi::{BinnedPsiFeatureMetrics, PsiDriftProfile},

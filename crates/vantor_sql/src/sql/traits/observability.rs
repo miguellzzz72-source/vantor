@@ -1,7 +1,7 @@
 use crate::sql::query::Queries;
 use crate::sql::schema::ObservabilityResult;
 
-use vantor_contracts::ObservabilityMetricRequest;
+use vantor_types::contracts::ObservabilityMetricRequest;
 
 use vantor_error::{SqlError, UtilError};
 use vantor_types::ObservabilityMetrics;

@@ -22,7 +22,6 @@ repository = "https://github.com/vantor/vantor"
 [workspace.dependencies]
 vantor-auth = { path = "crates/vantor_auth" }
 vantor-client = { path = "crates/vantor_client" }
-vantor-contracts = { path = "crates/vantor_contracts" }
 vantor-dispatch = { path = "crates/vantor_dispatch" }
 vantor-drift = { path = "crates/vantor_drift", default-features = false }
 vantor-error = { path = "crates/vantor_error" }

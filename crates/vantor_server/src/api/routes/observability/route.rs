@@ -1,4 +1,4 @@
-use vantor_contracts::ObservabilityMetricRequest;
+use vantor_types::contracts::ObservabilityMetricRequest;
 
 use axum::{
     extract::{Query, State},

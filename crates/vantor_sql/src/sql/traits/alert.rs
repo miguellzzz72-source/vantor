@@ -1,7 +1,7 @@
 use crate::sql::query::Queries;
 use crate::sql::schema::{AlertWrapper, UpdateAlertResult};
 
-use vantor_contracts::{DriftAlertRequest, ServiceInfo, UpdateAlertStatus};
+use vantor_types::contracts::{DriftAlertRequest, ServiceInfo, UpdateAlertStatus};
 
 use vantor_error::SqlError;
 use vantor_types::alert::Alert;

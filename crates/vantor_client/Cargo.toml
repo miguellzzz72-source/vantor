@@ -14,7 +14,6 @@ description = "Client and server contract for vantor"
 [dependencies]
 chrono = { workspace = true }
 reqwest = { workspace = true}
-vantor-contracts = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, default-features = false }
 vantor-error = { workspace = true }

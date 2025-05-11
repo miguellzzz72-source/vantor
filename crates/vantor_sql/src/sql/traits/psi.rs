@@ -4,8 +4,8 @@ use crate::sql::schema::FeatureBinProportionWrapper;
 use crate::sql::utils::split_custom_interval;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
-use vantor_contracts::{DriftRequest, ServiceInfo};
 use vantor_dataframe::parquet::{dataframe_to_psi_drift_features, ParquetDataFrame};
+use vantor_types::contracts::{DriftRequest, ServiceInfo};
 
 use vantor_error::SqlError;
 use vantor_settings::ObjectStorageSettings;

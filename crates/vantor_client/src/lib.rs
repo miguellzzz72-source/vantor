@@ -24,18 +24,15 @@ pub use vantor_types::{
         SpcDriftFeature, SpcDriftFeatures, SpcDriftProfile, SpcFeatureAlert, SpcFeatureAlerts,
         SpcFeatureDriftProfile,
     },
-    AlertDispatchType, ConsoleDispatchConfig, CustomMetricServerRecord, DataType, DriftProfile,
-    DriftType, EntityType, Feature, FeatureMap, Features, LatencyMetrics, Metric, Metrics,
-    ObservabilityMetrics, OpsGenieDispatchConfig, PsiServerRecord, RecordType, RouteMetrics,
-    ServerRecord, ServerRecords, SlackDispatchConfig, SpcServerRecord, TimeInterval,
+    AlertDispatchType, ConsoleDispatchConfig, CustomMetricServerRecord, DataType,
+    DriftAlertRequest, DriftProfile, DriftRequest, DriftType, EntityType, Feature, FeatureMap,
+    Features, GetProfileRequest, LatencyMetrics, Metric, Metrics, ObservabilityMetrics,
+    OpsGenieDispatchConfig, ProfileRequest, ProfileStatusRequest, PsiServerRecord, RecordType,
+    RouteMetrics, VantorResponse, VantorServerError, ServerRecord, ServerRecords,
+    SlackDispatchConfig, SpcServerRecord, TimeInterval,
 };
 
 pub use crate::http::{PyVantorClient, VantorClient};
-
-pub use vantor_contracts::{
-    DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,
-    VantorResponse, VantorServerError,
-};
 
 pub use vantor_drift::{
     psi::PsiMonitor,

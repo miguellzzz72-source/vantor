@@ -5,11 +5,11 @@ pub mod spc_drifter {
     use chrono::{DateTime, Utc};
     use ndarray::Array2;
     use ndarray::ArrayView2;
-    use vantor_contracts::ServiceInfo;
     use vantor_dispatch::AlertDispatcher;
     use vantor_error::DriftError;
     use vantor_sql::sql::traits::SpcSqlLogic;
     use vantor_sql::PostgresClient;
+    use vantor_types::contracts::ServiceInfo;
     use vantor_types::spc::{SpcDriftFeatures, SpcDriftProfile, TaskAlerts};
     use sqlx::{Pool, Postgres};
     use std::collections::BTreeMap;

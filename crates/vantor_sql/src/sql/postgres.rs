@@ -143,10 +143,10 @@ mod tests {
     use crate::sql::schema::User;
     use chrono::Utc;
     use rand::Rng;
-    use vantor_contracts::{
+    use vantor_settings::ObjectStorageSettings;
+    use vantor_types::contracts::{
         DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileStatusRequest, ServiceInfo,
     };
-    use vantor_settings::ObjectStorageSettings;
     use vantor_types::spc::SpcDriftProfile;
     use vantor_types::*;
     use std::collections::BTreeMap;
@@ -375,6 +375,7 @@ mod tests {
                 version: spc_profile.config.version.clone(),
                 active: false,
                 drift_type: Some(DriftType::Spc),
+                deactivate_others: false,
             },
         )
         .await

@@ -2,11 +2,11 @@
 pub mod custom_drifter {
 
     use chrono::{DateTime, Utc};
-    use vantor_contracts::ServiceInfo;
     use vantor_dispatch::AlertDispatcher;
     use vantor_error::DriftError;
     use vantor_sql::sql::traits::CustomMetricSqlLogic;
     use vantor_sql::PostgresClient;
+    use vantor_types::contracts::ServiceInfo;
     use vantor_types::custom::{AlertThreshold, ComparisonMetricAlert, CustomDriftProfile};
     use sqlx::{Pool, Postgres};
     use std::collections::{BTreeMap, HashMap};
