@@ -172,7 +172,7 @@ impl VantorClient {
     }
 
     /// Check if the vantor server is healthy
-    pub fn check_vantor_health(&mut self) -> Result<bool, VantorError> {
+    pub fn check_service_health(&mut self) -> Result<bool, VantorError> {
         let response = self
             .client
             .request(Routes::Healthcheck, RequestType::Get, None, None, None)
