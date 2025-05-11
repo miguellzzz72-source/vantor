@@ -6,10 +6,9 @@ use chrono::{DateTime, Utc};
 use vantor_dataframe::parquet::{dataframe_to_spc_drift_features, ParquetDataFrame};
 use vantor_error::SqlError;
 use vantor_settings::ObjectStorageSettings;
-use vantor_types::contracts::{DriftRequest, ServiceInfo};
 use vantor_types::{
     spc::{SpcDriftFeature, SpcDriftFeatures},
-    RecordType, SpcServerRecord,
+    DriftRequest, RecordType, ServiceInfo, SpcServerRecord,
 };
 
 use sqlx::{postgres::PgQueryResult, Pool, Postgres, Row};

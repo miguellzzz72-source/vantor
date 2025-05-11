@@ -1,11 +1,9 @@
 use crate::sql::query::Queries;
 use crate::sql::schema::ObservabilityResult;
 
-use vantor_types::contracts::ObservabilityMetricRequest;
-
 use vantor_error::{SqlError, UtilError};
-use vantor_types::ObservabilityMetrics;
 use vantor_types::TimeInterval;
+use vantor_types::{ObservabilityMetricRequest, ObservabilityMetrics};
 
 use sqlx::{postgres::PgQueryResult, Pool, Postgres};
 

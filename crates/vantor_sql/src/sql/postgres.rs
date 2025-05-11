@@ -144,9 +144,6 @@ mod tests {
     use chrono::Utc;
     use rand::Rng;
     use vantor_settings::ObjectStorageSettings;
-    use vantor_types::contracts::{
-        DriftAlertRequest, DriftRequest, GetProfileRequest, ProfileStatusRequest, ServiceInfo,
-    };
     use vantor_types::spc::SpcDriftProfile;
     use vantor_types::*;
     use std::collections::BTreeMap;
