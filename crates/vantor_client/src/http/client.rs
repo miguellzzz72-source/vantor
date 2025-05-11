@@ -170,6 +170,22 @@ impl VantorClient {
 
         Ok(profile)
     }
+
+    /// Check if the vantor server is healthy
+    pub fn check_vantor_health(&mut self) -> Result<bool, VantorError> {
+        let response = self
+            .client
+            .request(Routes::Healthcheck, RequestType::Get, None, None, None)
+            .inspect_err(|e| {
+                error!("Failed to check vantor health {}", e);
+            })?;
+
+        if response.status() == 200 {
+            Ok(true)
+        } else {
+            Ok(false)
+        }
+    }
 }
 
 #[pyclass(name = "VantorClient")]
