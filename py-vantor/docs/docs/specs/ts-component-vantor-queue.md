@@ -27,7 +27,7 @@ pub struct VantorQueue {
         py: Python,
         path: HashMap<String, PathBuf>,
         transport_config: &Bound<'_, PyAny>,
-    ) -> Result<Self, VantorError>
+    ) -> Result<Self, EventError>
 ```
 
 ```python

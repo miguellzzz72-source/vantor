@@ -4046,6 +4046,7 @@ dependencies = [
  "rusty-logging",
  "vantor-client",
  "vantor-server",
+ "thiserror 2.0.12",
  "time",
  "tokio",
  "tracing",

@@ -7,7 +7,6 @@ from vantor import (  # type: ignore[attr-defined]
     SpcDriftConfig,
     SpcDriftProfile,
 )
-from vantor.types import VantorError
 
 
 def test_monitor_f64(array: NDArray, drift_config: SpcDriftConfig):
@@ -60,7 +59,7 @@ def test_monitor_pandas(array: NDArray, drift_config: SpcDriftConfig):
 def test_fail(array: NDArray, drift_config: SpcDriftConfig):
     vantor = Drifter()
 
-    with pytest.raises(VantorError):
+    with pytest.raises(RuntimeError):
         vantor.create_drift_profile(array.astype("str"), config=drift_config)
 
 

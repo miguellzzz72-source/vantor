@@ -64,9 +64,7 @@ impl RustVantorProducer {
                 }
                 #[cfg(not(feature = "rabbitmq"))]
                 {
-                    return Err(
-                        VantorError::Error("RabbitMQ feature is not enabled".to_string()).into(),
-                    );
+                    return Err(EventError::RabbitMQFeatureNotEnabledError);
                 }
             }
             TransportConfig::Kafka(config) => {
@@ -77,10 +75,7 @@ impl RustVantorProducer {
                 }
                 #[cfg(not(any(feature = "kafka", feature = "kafka-vendored")))]
                 {
-                    return Err(PyVantorError::new_err(
-                        "Kafka feature is not enabled".to_string(),
-                    )
-                    .into());
+                    return Err(EventError::KafkaFeatureNotEnabledError);
                 }
             }
             TransportConfig::Http(config) => {
