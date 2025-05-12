@@ -1,4 +1,4 @@
-use vantor_drift::error::PyDriftError;
+use vantor_drift::error::DriftError;
 use vantor_types::custom::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig};
 
 #[derive(Default)]
@@ -14,7 +14,7 @@ impl CustomDrifter {
         config: CustomMetricDriftConfig,
         comparison_metrics: Vec<CustomMetric>,
         vantor_version: Option<String>,
-    ) -> Result<CustomDriftProfile, PyDriftError> {
+    ) -> Result<CustomDriftProfile, DriftError> {
         Ok(CustomDriftProfile::new(
             config,
             comparison_metrics,

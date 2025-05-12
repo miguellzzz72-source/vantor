@@ -35,7 +35,7 @@ pub use vantor_types::{
 
 pub use crate::http::{PyVantorClient, VantorClient};
 
-pub use vantor_drift::error::{DriftError, PyDriftError};
+pub use vantor_drift::error::DriftError;
 pub use vantor_drift::{
     psi::PsiMonitor,
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcMonitor},
