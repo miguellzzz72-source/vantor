@@ -35,13 +35,11 @@ pub use vantor_types::{
 
 pub use crate::http::{PyVantorClient, VantorClient};
 
-pub use vantor_drift::error::DriftError;
 pub use vantor_drift::{
     psi::PsiMonitor,
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
-pub use vantor_types::error::ProfileError;
 
 pub use vantor_events::producer::{kafka::KafkaConfig, rabbitmq::RabbitMQConfig};
 pub use vantor_events::queue::{
@@ -54,3 +52,9 @@ pub use vantor_profile::{
     compute_feature_correlations, CharStats, DataProfile, Distinct, FeatureProfile, Histogram,
     NumProfiler, NumericStats, Quantiles, StringProfiler, StringStats, WordStats,
 };
+
+// exposing errors
+pub use vantor_drift::error::DriftError;
+pub use vantor_events::error::EventError;
+pub use vantor_profile::error::DataProfileError;
+pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeError, UtilError};
