@@ -4962,10 +4962,10 @@ dependencies = [
  "pyo3",
  "rand 0.9.1",
  "rayon",
- "vantor-error",
  "vantor-types",
  "serde",
  "serde_json",
+ "thiserror 2.0.12",
  "tracing",
 ]
 
@@ -4993,7 +4993,6 @@ dependencies = [
  "vantor-dataframe",
  "vantor-dispatch",
  "vantor-drift",
- "vantor-error",
  "vantor-events",
  "vantor-observability",
  "vantor-settings",
