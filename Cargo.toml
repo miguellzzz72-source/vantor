@@ -24,7 +24,6 @@ vantor-auth = { path = "crates/vantor_auth" }
 vantor-client = { path = "crates/vantor_client" }
 vantor-dispatch = { path = "crates/vantor_dispatch" }
 vantor-drift = { path = "crates/vantor_drift", default-features = false }
-vantor-error = { path = "crates/vantor_error" }
 vantor-events = { path = "crates/vantor_events", default-features = false }
 consumer-events = { path = "crates/consumer_events" }
 vantor-observability = { path = "crates/vantor_observability" }

@@ -12,7 +12,6 @@ license = "MIT"
 description = "Drift logic for Vantor"
 
 [dependencies]
-vantor-error = { workspace = true }
 vantor-types = { workspace = true }
 
 
