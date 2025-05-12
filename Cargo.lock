@@ -4804,7 +4804,6 @@ dependencies = [
  "reqwest",
  "vantor-dispatch",
  "vantor-drift",
- "vantor-error",
  "vantor-events",
  "vantor-observability",
  "vantor-profile",
@@ -4813,6 +4812,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_qs",
+ "thiserror 2.0.12",
  "tokio",
  "tracing",
 ]
