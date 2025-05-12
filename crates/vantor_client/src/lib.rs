@@ -54,6 +54,7 @@ pub use vantor_profile::{
 };
 
 // exposing errors
+pub use error::ClientError;
 pub use vantor_drift::error::DriftError;
 pub use vantor_events::error::EventError;
 pub use vantor_profile::error::DataProfileError;
