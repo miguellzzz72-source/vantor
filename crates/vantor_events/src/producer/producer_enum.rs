@@ -9,7 +9,7 @@ pub use crate::producer::kafka::KafkaConfig;
 pub use crate::producer::rabbitmq::RabbitMQConfig;
 use crate::queue::types::TransportConfig;
 
-use vantor_error::EventError;
+use crate::error::EventError;
 use vantor_types::ServerRecords;
 use tracing::debug;
 
