@@ -4848,10 +4848,10 @@ dependencies = [
  "mockito",
  "pyo3",
  "reqwest",
- "vantor-error",
  "vantor-types",
  "serde",
  "serde_json",
+ "thiserror 2.0.12",
  "tokio",
  "tracing",
 ]
@@ -5017,7 +5017,6 @@ version = "0.4.6"
 dependencies = [
  "base64",
  "pyo3",
- "vantor-error",
  "vantor-types",
  "serde",
  "tracing",

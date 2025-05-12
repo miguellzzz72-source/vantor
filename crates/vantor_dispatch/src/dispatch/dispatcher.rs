@@ -1,4 +1,4 @@
-use vantor_error::DispatchError;
+use crate::dispatch::error::DispatchError;
 use vantor_types::{
     AlertDispatchConfig, AlertDispatchType, DispatchAlertDescription, DispatchDriftConfig,
     DriftArgs, OpsGenieDispatchConfig, SlackDispatchConfig,

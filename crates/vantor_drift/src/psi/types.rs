@@ -1,4 +1,4 @@
-use vantor_error::DriftError;
+use crate::error::DriftError;
 use vantor_types::psi::{FeatureBinProportions, PsiFeatureDriftProfile};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
