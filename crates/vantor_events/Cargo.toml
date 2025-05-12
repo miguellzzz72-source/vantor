@@ -24,7 +24,6 @@ rusty-logging = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 vantor-drift = { workspace = true }
-vantor-error = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-sql = { workspace = true, optional = true }
 vantor-types = { workspace = true }

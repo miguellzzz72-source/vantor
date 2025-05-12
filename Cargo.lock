@@ -4914,7 +4914,6 @@ dependencies = [
  "reqwest",
  "rusty-logging",
  "vantor-drift",
- "vantor-error",
  "vantor-settings",
  "vantor-sql",
  "vantor-types",
