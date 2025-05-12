@@ -158,6 +158,9 @@ pub enum PyEventError {
     TypeError(#[from] vantor_types::error::TypeError),
 
     #[error(transparent)]
+    PyTypeError(#[from] vantor_types::error::PyTypeError),
+
+    #[error(transparent)]
     ProfileError(#[from] vantor_types::error::ProfileError),
 
     #[error("Failed to get queue: {0}")]
