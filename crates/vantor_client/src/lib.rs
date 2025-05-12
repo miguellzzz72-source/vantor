@@ -1,5 +1,6 @@
 pub mod data_utils;
 pub mod drifter;
+pub mod error;
 pub mod http;
 pub mod profiler;
 
@@ -34,12 +35,14 @@ pub use vantor_types::{
 
 pub use crate::http::{PyVantorClient, VantorClient};
 
+pub use vantor_drift::error::{DriftError, PyDriftError};
 pub use vantor_drift::{
     psi::PsiMonitor,
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
-pub use vantor_error::{ProfilerError, PyVantorError, VantorError};
+pub use vantor_types::error::ProfileError;
+
 pub use vantor_events::producer::{kafka::KafkaConfig, rabbitmq::RabbitMQConfig};
 pub use vantor_events::queue::{
     custom::CustomMetricFeatureQueue, psi::PsiFeatureQueue, spc::SpcFeatureQueue, QueueBus,
