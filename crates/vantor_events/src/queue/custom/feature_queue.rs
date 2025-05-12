@@ -1,6 +1,6 @@
+use crate::error::FeatureQueueError;
 use crate::queue::traits::FeatureQueue;
 use core::result::Result::Ok;
-use vantor_error::FeatureQueueError;
 use vantor_types::Metric;
 use vantor_types::QueueExt;
 use vantor_types::{

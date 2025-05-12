@@ -1,3 +1,4 @@
+use crate::error::EventError;
 use crate::producer::RustVantorProducer;
 use crate::queue::custom::feature_queue::CustomMetricFeatureQueue;
 use crate::queue::traits::BackgroundTask;
@@ -6,7 +7,6 @@ use crate::queue::types::TransportConfig;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use crossbeam_queue::ArrayQueue;
-use vantor_error::EventError;
 use vantor_types::custom::CustomDriftProfile;
 use vantor_types::Metrics;
 use std::sync::Arc;
