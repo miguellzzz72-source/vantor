@@ -30,7 +30,7 @@ pub use vantor_types::{
     Features, GetProfileRequest, LatencyMetrics, Metric, Metrics, ObservabilityMetrics,
     OpsGenieDispatchConfig, ProfileRequest, ProfileStatusRequest, PsiServerRecord, RecordType,
     RouteMetrics, VantorResponse, VantorServerError, ServerRecord, ServerRecords,
-    SlackDispatchConfig, SpcServerRecord, TimeInterval, UpdateAlertStatus,
+    SlackDispatchConfig, SpcServerRecord, TimeInterval, UpdateAlertResponse, UpdateAlertStatus,
 };
 
 pub use crate::http::{PyVantorClient, VantorClient};

@@ -1,4 +1,3 @@
-use crate::api::routes::alerts::types::UpdateAlertResponse;
 use crate::api::state::AppState;
 
 use anyhow::{Context, Result};
@@ -11,7 +10,9 @@ use axum::{
 use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_types::alert::Alerts;
-use vantor_types::contracts::{DriftAlertRequest, VantorServerError, UpdateAlertStatus};
+use vantor_types::contracts::{
+    DriftAlertRequest, VantorServerError, UpdateAlertResponse, UpdateAlertStatus,
+};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 use tracing::error;
