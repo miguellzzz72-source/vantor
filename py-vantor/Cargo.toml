@@ -17,7 +17,7 @@ ndarray-stats = { workspace = true }
 reqwest = { workspace = true, optional = true }
 rusty-logging = { workspace = true }
 vantor-client = { workspace = true }
-vantor-server = { workspace = true , optional = true, features = ["kafka", "rabbitmq"] }
+vantor-server = { workspace = true , optional = true, features = ["kafka", "rabbitmq", "redis_events"] }
 thiserror = { workspace = true }
 tokio = { workspace = true,  optional = true }
 tracing-subscriber = { workspace = true }
