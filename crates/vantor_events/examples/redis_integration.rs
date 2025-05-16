@@ -2,7 +2,7 @@ pub mod utils;
 
 use crate::utils::setup_logging;
 
-use vantor_contracts::ServiceInfo;
+use vantor_types::ServiceInfo;
 
 use vantor_events::producer::redis::{producer::redis_producer::RedisProducer, RedisConfig};
 use vantor_sql::sql::traits::SpcSqlLogic;
