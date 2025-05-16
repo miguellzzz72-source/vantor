@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT exists vantor.custom_metric (
+CREATE TABLE IF NOT exists vantor.custom_drift (
     created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
     name text not null,
     space text not null,
@@ -11,12 +11,12 @@ CREATE TABLE IF NOT exists vantor.custom_metric (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.custom_metric (name, space, version, created_at, metric);
+CREATE INDEX ON vantor.custom_drift (name, space, version, created_at, metric);
 
 SELECT vantor.create_parent(
-               'vantor.custom_metric',
+               'vantor.custom_drift',
                'created_at',
                '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '60 days' WHERE parent_table = 'vantor.custom_metric';
+UPDATE vantor.part_config SET retention = '60 days' WHERE parent_table = 'vantor.custom_drift';

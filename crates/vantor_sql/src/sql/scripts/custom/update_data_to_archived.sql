@@ -1,4 +1,4 @@
-UPDATE vantor.custom_metric
+UPDATE vantor.custom_drift
 SET 
     archived = true,
     updated_at = CURRENT_TIMESTAMP

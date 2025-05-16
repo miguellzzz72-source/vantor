@@ -1,4 +1,4 @@
-UPDATE vantor.observed_bin_count
+UPDATE vantor.psi_drift
 SET 
     archived = true,
     updated_at = CURRENT_TIMESTAMP

@@ -1,6 +1,6 @@
 SELECT metric,
        AVG(value) AS value
-FROM vantor.custom_metric
+FROM vantor.custom_drift
 WHERE name = $1
   AND space = $2
   AND version = $3

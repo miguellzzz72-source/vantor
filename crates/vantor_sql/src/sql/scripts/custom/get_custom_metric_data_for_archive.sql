@@ -1,5 +1,5 @@
 SELECT *
-FROM vantor.custom_metric
+FROM vantor.custom_drift
 WHERE 1=1 
     AND created_at BETWEEN $1 AND $2
     AND space = $3

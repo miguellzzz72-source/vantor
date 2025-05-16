@@ -161,7 +161,7 @@ mod tests {
             FROM vantor.observability_metric;
 
             DELETE
-            FROM vantor.custom_metric;
+            FROM vantor.custom_drift;
 
             DELETE
             FROM vantor.drift_alert;
@@ -170,7 +170,7 @@ mod tests {
             FROM vantor.drift_profile;
 
             DELETE
-            FROM vantor.observed_bin_count;
+            FROM vantor.psi_drift;
 
              DELETE
             FROM vantor.user;
