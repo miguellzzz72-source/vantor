@@ -12,7 +12,8 @@ CREATE TABLE IF NOT exists vantor.psi_drift (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.psi_drift (name, space, version, created_at, feature);
+CREATE INDEX idx_psi_drift_created_at_space_name_version_feature
+ON vantor.psi_drift (created_at, space, name, version, feature);
 
 SELECT vantor.create_parent(
                'vantor.psi_drift',
