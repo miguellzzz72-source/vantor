@@ -63,6 +63,7 @@ default = []
 kafka-vendored = ["vantor-events/kafka-vendored"]
 kafka = ["vantor-events/kafka"]
 rabbitmq = ["vantor-events/rabbitmq"]
+redis_events = ["vantor-events/redis_events"]
 
 [profile.release]
 lto = "fat"
