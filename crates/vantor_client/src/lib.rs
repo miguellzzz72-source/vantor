@@ -40,8 +40,9 @@ pub use vantor_drift::{
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
-
-pub use vantor_events::producer::{kafka::KafkaConfig, rabbitmq::RabbitMQConfig};
+pub use vantor_events::producer::{
+    kafka::KafkaConfig, rabbitmq::RabbitMQConfig, redis::RedisConfig,
+};
 pub use vantor_events::queue::{
     custom::CustomMetricFeatureQueue, psi::PsiFeatureQueue, spc::SpcFeatureQueue, QueueBus,
     VantorQueue,
