@@ -1,3 +1,4 @@
+use crate::error::EventError;
 use crate::producer::RustVantorProducer;
 use crate::queue::spc::feature_queue::SpcFeatureQueue;
 use crate::queue::traits::QueueMethods;
@@ -5,7 +6,6 @@ use crate::queue::types::TransportConfig;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use crossbeam_queue::ArrayQueue;
-use vantor_error::EventError;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::Features;
 use std::sync::Arc;

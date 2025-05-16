@@ -1,4 +1,4 @@
-use vantor_contracts::{
+use vantor_types::contracts::{
     GetProfileRequest, ProfileRequest, ProfileStatusRequest, VantorResponse, VantorServerError,
 };
 

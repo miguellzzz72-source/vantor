@@ -1,11 +1,10 @@
 pub mod utils;
 
 use crate::utils::setup_logging;
-use vantor_contracts::ServiceInfo;
 
 use vantor_sql::sql::traits::SpcSqlLogic;
 use vantor_sql::PostgresClient;
-use vantor_types::{ServerRecord, ServerRecords, SpcServerRecord};
+use vantor_types::{ServerRecord, ServerRecords, ServiceInfo, SpcServerRecord};
 use std::time::{Duration, Instant};
 use utils::TestHelper;
 

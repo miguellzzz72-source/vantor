@@ -12,9 +12,7 @@ license = "MIT"
 description = "Sql library to use with vantor-server"
 
 [dependencies]
-vantor-contracts = { workspace = true }
 vantor-dataframe = { workspace = true }
-vantor-error = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-types = { workspace = true }
 anyhow = {workspace = true}
@@ -24,6 +22,7 @@ cron = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sqlx = { workspace = true }
+thiserror = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
 

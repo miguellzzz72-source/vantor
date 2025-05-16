@@ -13,12 +13,12 @@ description = "Rust Vantor logic"
 
 [dependencies]
 futures  = { workspace = true }
-vantor-error = { workspace = true }
 vantor-types = { workspace = true }
 pyo3 = { workspace = true }
 reqwest  = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
+thiserror = { workspace = true }
 tracing = { workspace = true }
 
 [dev-dependencies]

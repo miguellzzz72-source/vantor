@@ -25,14 +25,13 @@ reqwest = { workspace = true }
 rusty-logging = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-vantor-contracts = { workspace = true }
 vantor-drift = { workspace = true }
-vantor-error = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-sql = { workspace = true, optional = true }
 vantor-types = { workspace = true }
 sqlx = { workspace = true, optional = true }
 time = { workspace = true }
+thiserror = { workspace = true }
 tokio = { workspace = true }
 tokio-stream = { workspace = true }
 tracing = { workspace = true }

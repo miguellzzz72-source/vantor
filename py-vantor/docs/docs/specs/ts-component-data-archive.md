@@ -94,7 +94,7 @@ The primary method for the background worker is `archive_expired_data`, which wi
 pub async fn archive_old_data(
     db_pool: &Pool<Postgres>,
     config: &Arc<VantorServerConfig>,
-) -> Result<ArchiveRecord, VantorError>
+) -> Result<ArchiveRecord, ServerError>
 ```
 
 ```rust
@@ -102,7 +102,7 @@ async fn process_record_type(
     db_pool: &Pool<Postgres>,
     record_type: &RecordType,
     config: &Arc<VantorServerConfig>,
-) -> Result<bool, VantorError>
+) -> Result<bool, ServerError>
 ```
 
 ```rust
@@ -110,7 +110,7 @@ async fn get_entities_to_archive(
     db_pool: &Pool<Postgres>,
     record_type: &RecordType,
     retention_period: &i32,
-) -> Result<Vec<Entity>, VantorError>
+) -> Result<Vec<Entity>, ServerError>
 ```
 
 ```rust
@@ -118,7 +118,7 @@ async fn get_data_to_archive(
     tx: &mut Transaction<'_, Postgres>,
     record_type: &RecordType,
     entity: &Entity,
-) -> Result<ServerRecords, VantorError>
+) -> Result<ServerRecords, ServerError>
 ```
 
 
@@ -127,7 +127,7 @@ async fn update_entities_to_archived(
     tx: &mut Transaction<'_, Postgres>,
     record_type: &RecordType,
     entity: &Entity,
-) -> Result<(), VantorError>`
+) -> Result<(), ServerError>`
 ```
 
 ## Dependencies

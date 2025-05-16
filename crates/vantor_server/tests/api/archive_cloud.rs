@@ -7,11 +7,10 @@ use axum::{
     http::{header, Request, StatusCode},
 };
 use http_body_util::BodyExt;
-use vantor_contracts::DriftRequest;
-use vantor_contracts::ProfileRequest;
 use vantor_dataframe::parquet::dataframe::ParquetDataFrame;
 use vantor_drift::psi::PsiMonitor;
 use vantor_server::api::archive::archive_old_data;
+use vantor_types::contracts::{DriftRequest, ProfileRequest};
 use vantor_types::{
     psi::{BinnedPsiFeatureMetrics, PsiAlertConfig, PsiDriftConfig},
     DriftType, RecordType,

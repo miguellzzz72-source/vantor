@@ -10,7 +10,7 @@ use vantor_types::spc::SpcAlertConfig;
 use vantor_types::spc::SpcDriftConfig;
 use vantor_types::DriftType;
 
-use vantor_contracts::{GetProfileRequest, ProfileRequest, ProfileStatusRequest};
+use vantor_types::contracts::{GetProfileRequest, ProfileRequest, ProfileStatusRequest};
 
 #[tokio::test]
 async fn test_create_spc_profile() {
@@ -107,6 +107,7 @@ async fn test_create_spc_profile() {
         version: profile.config.version.clone(),
         active: true,
         drift_type: None,
+        deactivate_others: true,
     };
 
     let body = serde_json::to_string(&request).unwrap();

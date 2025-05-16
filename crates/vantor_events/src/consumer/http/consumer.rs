@@ -1,6 +1,6 @@
+use crate::error::EventError;
 use flume::{Receiver, Sender};
 use metrics::counter;
-use vantor_error::EventError;
 use vantor_settings::events::HttpConsumerSettings;
 use vantor_sql::MessageHandler;
 use vantor_types::ServerRecords;

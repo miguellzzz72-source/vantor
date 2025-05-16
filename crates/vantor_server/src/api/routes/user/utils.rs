@@ -2,10 +2,10 @@ use crate::api::state::AppState;
 use anyhow::Result;
 /// Route for debugging information
 use axum::{http::StatusCode, Json};
-use vantor_contracts::VantorServerError;
 use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
+use vantor_types::contracts::VantorServerError;
 use std::sync::Arc;
 use tracing::error;
 

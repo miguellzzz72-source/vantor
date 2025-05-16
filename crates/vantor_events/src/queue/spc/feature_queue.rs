@@ -1,9 +1,9 @@
+use crate::error::FeatureQueueError;
 use crate::queue::traits::FeatureQueue;
 use core::result::Result::Ok;
 use ndarray::prelude::*;
 use ndarray::Array2;
 use vantor_drift::spc::monitor::SpcMonitor;
-use vantor_error::FeatureQueueError;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::QueueExt;
 use vantor_types::{Feature, ServerRecords};

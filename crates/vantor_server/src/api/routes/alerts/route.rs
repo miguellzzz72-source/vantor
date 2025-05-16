@@ -8,10 +8,10 @@ use axum::{
     routing::get,
     Json, Router,
 };
-use vantor_contracts::{DriftAlertRequest, VantorServerError, UpdateAlertStatus};
 use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_types::alert::Alerts;
+use vantor_types::contracts::{DriftAlertRequest, VantorServerError, UpdateAlertStatus};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 use tracing::error;

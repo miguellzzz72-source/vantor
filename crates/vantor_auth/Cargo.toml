@@ -12,7 +12,7 @@ password-auth = { workspace = true }
 jsonwebtoken = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }
+thiserror = { workspace = true }
 
-vantor-error = { workspace = true }
 vantor-sql = { workspace = true }
  

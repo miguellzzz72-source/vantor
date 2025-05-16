@@ -1,11 +1,11 @@
 #[cfg(all(feature = "redis_events", feature = "sql"))]
 pub mod redis_consumer {
+    use crate::error::EventError;
     use crate::producer::redis::producer::redis_producer::RedisMessageBroker;
     use futures_util::StreamExt;
     use metrics::counter;
     use redis::aio::PubSub;
     use redis::{Msg, RedisResult};
-    use vantor_error::EventError;
     use vantor_settings::RedisSettings;
     use vantor_sql::MessageHandler;
     use vantor_types::ServerRecords;
@@ -30,7 +30,7 @@ pub mod redis_consumer {
             self.sub
                 .subscribe(channel)
                 .await
-                .map_err(|e| EventError::SubscribeError(e.to_string()))
+                .map_err(EventError::RedisError)
         }
     }
 
