@@ -15,6 +15,7 @@ description = "Logic for setting up and running Vantor event-driven consumers an
 async-trait = { workspace = true }
 chrono = { workspace = true }
 crossbeam-queue = { workspace = true }
+flume = { workspace = true }
 futures = { workspace = true }
 metrics = { workspace = true }
 ndarray = { workspace = true }
