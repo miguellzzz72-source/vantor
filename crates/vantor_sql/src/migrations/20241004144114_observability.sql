@@ -12,7 +12,7 @@ CREATE TABLE IF NOT exists vantor.observability_metric (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.observability_metric (name, space, version, created_at);
+CREATE INDEX ON vantor.observability_metric (created_at, space, name, version);
 
 SELECT vantor.create_parent(
     'vantor.observability_metric',

@@ -229,7 +229,7 @@ pub mod drift_executor {
                 FROM vantor.observability_metric;
 
                 DELETE
-                FROM vantor.custom_metric;
+                FROM vantor.custom_drift;
 
                 DELETE
                 FROM vantor.drift_alert;
@@ -238,7 +238,7 @@ pub mod drift_executor {
                 FROM vantor.drift_profile;
 
                 DELETE
-                FROM vantor.observed_bin_count;
+                FROM vantor.psi_drift;
                 "#,
             )
             .fetch_all(pool)

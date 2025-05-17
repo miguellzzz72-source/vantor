@@ -1,4 +1,4 @@
-CREATE TABLE IF NOT exists vantor.observed_bin_count (
+CREATE TABLE IF NOT exists vantor.psi_drift (
   created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
   name text not null,
   space text not null,
@@ -12,12 +12,13 @@ CREATE TABLE IF NOT exists vantor.observed_bin_count (
 )
 PARTITION BY RANGE (created_at);
 
-CREATE INDEX ON vantor.observed_bin_count (name, space, version, created_at, feature);
+CREATE INDEX idx_psi_drift_created_at_space_name_version_feature
+ON vantor.psi_drift (created_at, space, name, version, feature);
 
 SELECT vantor.create_parent(
-               'vantor.observed_bin_count',
+               'vantor.psi_drift',
                'created_at',
                '1 day'
 );
 
-UPDATE vantor.part_config SET retention = '60 days' WHERE parent_table = 'vantor.observed_bin_count';
+UPDATE vantor.part_config SET retention = '60 days' WHERE parent_table = 'vantor.psi_drift';
