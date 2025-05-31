@@ -4091,7 +4091,7 @@ dependencies = [
 
 [[package]]
 name = "py-vantor"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "ndarray-stats",
  "num-traits",
@@ -4815,11 +4815,12 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "vantor-auth"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "jsonwebtoken",
  "password-auth",
  "rand 0.9.1",
+ "rayon",
  "vantor-sql",
  "serde",
  "thiserror 2.0.12",
@@ -4827,7 +4828,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-client"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "chrono",
  "ndarray",
@@ -4853,7 +4854,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-dataframe"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "arrow",
  "arrow-array",
@@ -4876,7 +4877,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-dispatch"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "futures",
  "mockito",
@@ -4892,7 +4893,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-drift"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "approx",
  "chrono",
@@ -4923,7 +4924,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-events"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "async-trait",
  "chrono",
@@ -4957,7 +4958,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-observability"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "itertools 0.13.0",
  "ndarray",
@@ -4974,7 +4975,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-profile"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "approx",
  "chrono",
@@ -4998,7 +4999,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-server"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "anyhow",
  "approx",
@@ -5043,7 +5044,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-settings"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "base64",
  "pyo3",
@@ -5054,7 +5055,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-sql"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -5076,7 +5077,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-types"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "chrono",
  "colored_json",
