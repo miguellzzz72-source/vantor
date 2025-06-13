@@ -9,7 +9,7 @@ authors = [
 ]
 
 license = "MIT"
-description = "Drift logic for Vantor"
+description = "Vantor observability logic"
 
 [dependencies]
 vantor-types = { workspace = true }

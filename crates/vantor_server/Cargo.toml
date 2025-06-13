@@ -9,7 +9,7 @@ authors = [
 ]
 
 license = "MIT"
-description = "Rust Vantor server logic"
+description = "Vantor server logic"
 
 [dependencies]
 vantor-dataframe = { workspace = true }
