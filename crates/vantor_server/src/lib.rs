@@ -31,7 +31,7 @@ pub async fn create_app() -> Result<(Router, Arc<AppState>), anyhow::Error> {
 
     let app_state = Arc::new(AppState {
         db_pool: vantor_components.db_pool,
-        shutdown_tx: vantor_components.tokio_shutdown_tx,
+        task_manager: vantor_components.task_manager,
         auth_manager: AuthManager::new(
             &vantor_components.server_config.auth_settings.jwt_secret,
             &vantor_components
