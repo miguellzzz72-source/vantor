@@ -1,0 +1,83 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [0.5.4] - 2025-06-14
+
+* add templates by @miguellzzz72-source in https://github.com/vantor/vantor/pull/77
+* task manager by @miguellzzz72-source in https://github.com/vantor/vantor/pull/91
+* Fix data profiling feature bug by @miguellzzz72-source in https://github.com/vantor/vantor/pull/92
+
+## [0.5.2] - 2025-05-31
+
+* Feature/update for opsml by @miguellzzz72-source in https://github.com/vantor/vantor/pull/76
+
+## [0.5.1] - 2025-05-28
+
+* updates for testing purposes by @miguellzzz72-source in https://github.com/vantor/vantor/pull/75
+
+## [0.5.0] - 2025-05-17
+
+* test fix by @miguellzzz72-source in https://github.com/vantor/vantor/pull/68
+* add flume channel queue by @miguellzzz72-source in https://github.com/vantor/vantor/pull/70
+* Feature/redis by @miguellzzz72-source in https://github.com/vantor/vantor/pull/66
+* Refactor/archive sql trx by @miguellzzz72-source in https://github.com/vantor/vantor/pull/71
+* Odds and ends for opsml compatibility + Error re-write by @miguellzzz72-source in https://github.com/vantor/vantor/pull/69
+* Refactor/drift polling by @miguellzzz72-source in https://github.com/vantor/vantor/pull/72
+* Feature/sql optimization by @miguellzzz72-source in https://github.com/vantor/vantor/pull/73
+* Bump version by @miguellzzz72-source in https://github.com/vantor/vantor/pull/74
+
+
+## [0.4.6] - 2025-05-05
+
+* updates per iris integration by @miguellzzz72-source in https://github.com/vantor/vantor/pull/53
+* remove targets by @miguellzzz72-source in https://github.com/vantor/vantor/pull/56
+* Feature add long term storage by @miguellzzz72-source in https://github.com/vantor/vantor/pull/57
+* Opsml UI by @miguellzzz72-source in https://github.com/vantor/vantor/pull/58
+* Feature/long term storage continued by @miguellzzz72-source in https://github.com/vantor/vantor/pull/59
+* Update/cleanup error handling by @miguellzzz72-source in https://github.com/vantor/vantor/pull/60
+* Feature/longterm storage cloud by @miguellzzz72-source in https://github.com/vantor/vantor/pull/62
+* Feature/long term storage #3 by @miguellzzz72-source in https://github.com/vantor/vantor/pull/61
+* Update/readme by @miguellzzz72-source in https://github.com/vantor/vantor/pull/63
+* Update ts-component-data-archive.md by @miguellzzz72-source in https://github.com/vantor/vantor/pull/64
+* Refactor/api integration by @miguellzzz72-source in https://github.com/vantor/vantor/pull/65
+* bump version number by @miguellzzz72-source in https://github.com/vantor/vantor/pull/67
+
+
+## [0.4.5] - 2025-02-05
+
+* Update release.yml by @miguellzzz72-source in https://github.com/vantor/vantor/pull/51
+
+## [0.4.4] - 2025-02-04
+
+* Updates by @miguellzzz72-source in https://github.com/vantor/vantor/pull/47
+* Update release.yml by @miguellzzz72-source in https://github.com/vantor/vantor/pull/46
+* Adding metrics + refactoring consumers by @miguellzzz72-source in https://github.com/vantor/vantor/pull/49
+
+## [0.4.3] - 2025-01-31
+
+* Add Custom Queue / add tracing / fix postgres bin issue / Fastapi integration for multiple profiles (4 PRs in 1 :) )
+
+
+## [0.4.2] - 2025-01-29
+
+* Merge pull request #43 from vantor/fixcomposetype
+* update migration schema
+
+## [0.4.1] - 2025-01-26
+
+* Fix release
+* Update data profiler
+* Update build assets workflow to create static bins
+* Feature/refactor drift profiles
+
+## [0.4.0] - 2025-01-06
+
+* Create custom drift profile
+* Update deps
+
+## [0.3.3] - 2024-11-28
+
+* AddMonitoringContextManager
+* Add PSI logic
+* Psi alerts
