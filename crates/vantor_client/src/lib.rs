@@ -41,6 +41,7 @@ pub use vantor_drift::{
     spc::{generate_alerts, SpcDriftMap, SpcFeatureDrift, SpcMonitor},
     utils::CategoricalFeatureHelpers,
 };
+pub use vantor_events::error::PyEventError;
 pub use vantor_events::producer::{
     kafka::KafkaConfig, rabbitmq::RabbitMQConfig, redis::RedisConfig,
 };
