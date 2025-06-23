@@ -6,10 +6,34 @@ semver_check = true
 publish_timeout = "10m" # set a timeout for `cargo publish`
 git_tag_enable = false
 git_release_enable = false
-publish = true
+publish = false
 repo_url = "https://github.com/vantor/vantor"
 
+[[package]]
+name = "vantor-dispatch"
+publish = true
 
 [[package]]
-name = "py-vantor"
-publish = false
+name = "vantor-drift"
+publish = true
+
+[[package]]
+name = "vantor-events"
+publish = true
+
+[[package]]
+name = "vantor-observability"
+publish = true
+
+[[package]]
+name = "vantor-profile"
+publish = true
+
+[[package]]
+name = "vantor-settings"
+publish = true
+
+[[package]]
+name = "vantor-types"
+publish = true
+
