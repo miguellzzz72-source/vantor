@@ -5,7 +5,7 @@ use pyo3::prelude::*;
 use pyo3::IntoPyObjectExt;
 use vantor_settings::HTTPConfig;
 use vantor_types::TransportType;
-use tracing::{debug, error};
+use tracing::error;
 
 #[derive(Clone, Debug)]
 pub enum TransportConfig {
