@@ -43,7 +43,7 @@ pub use vantor_drift::{
 };
 pub use vantor_events::error::PyEventError;
 pub use vantor_events::producer::{
-    kafka::KafkaConfig, rabbitmq::RabbitMQConfig, redis::RedisConfig,
+    kafka::KafkaConfig, mock::MockConfig, rabbitmq::RabbitMQConfig, redis::RedisConfig,
 };
 pub use vantor_events::queue::{
     custom::CustomMetricFeatureQueue, psi::PsiFeatureQueue, spc::SpcFeatureQueue, QueueBus,
