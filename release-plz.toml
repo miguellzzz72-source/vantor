@@ -45,3 +45,7 @@ publish = true
 name = "vantor-sql"
 publish = true
 
+[[package]]
+name = "vantor-client"
+publish = true
+
