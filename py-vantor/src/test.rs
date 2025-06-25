@@ -1,5 +1,6 @@
 // add test logic
 use pyo3::prelude::*;
+use vantor_client::MockConfig;
 use std::path::PathBuf;
 use thiserror::Error;
 use tracing::debug;
@@ -215,5 +216,6 @@ impl VantorTestServer {
 #[pymodule]
 pub fn test(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<VantorTestServer>()?;
+    m.add_class::<MockConfig>()?;
     Ok(())
 }
