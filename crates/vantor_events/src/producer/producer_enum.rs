@@ -14,7 +14,7 @@ use crate::queue::types::TransportConfig;
 
 use crate::error::EventError;
 use vantor_types::ServerRecords;
-use tracing::debug;
+use tracing::{debug, info};
 
 #[derive(Clone)]
 pub enum ProducerEnum {
@@ -112,6 +112,7 @@ impl RustVantorProducer {
 
     pub async fn publish(&mut self, message: ServerRecords) -> Result<(), EventError> {
         debug!("message length: {}", message.len());
+        info!("message: {:?}", message);
         self.producer.publish(message).await
     }
 
