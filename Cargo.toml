@@ -25,6 +25,7 @@ vantor-client = { path = "crates/vantor_client", version = "0.6.2" }
 vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.6.2" }
 vantor-drift = { path = "crates/vantor_drift", version = "0.6.2", default-features = false }
 vantor-events = { path = "crates/vantor_events", version = "0.6.2", default-features = false }
+vantor-genai = { path = "crates/vantor_genai", version = "0.6.2" }
 vantor-observability = { path = "crates/vantor_observability", version = "0.6.2" }
 vantor-profile = { path = "crates/vantor_profile", version = "0.6.2" }
 vantor-server = { path = "crates/vantor_server", version = "0.6.2" }
@@ -66,6 +67,7 @@ num-traits = "0.*"
 object_store = { version = "0.*", features = ["aws", "azure", "gcp" ] }
 parquet = { version = ">=55.*", features = ["arrow"] }
 password-auth = "1.*"
+potato-head = { git = "https://github.com/vantor/potatohead.git", branch = "main" }
 pyo3 = { version = ">=0.*, <1.0.0", features = ["chrono", "anyhow", "extension-module"] }
 rand = "0.9.*"
 rayon = "1.*"
