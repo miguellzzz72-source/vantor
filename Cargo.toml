@@ -20,12 +20,12 @@ repository = "https://github.com/vantor/vantor"
 
 
 [workspace.dependencies]
+vantor-agents = { path = "crates/vantor_agents", version = "0.6.2" }
 vantor-auth = { path = "crates/vantor_auth", version = "0.6.2" }
 vantor-client = { path = "crates/vantor_client", version = "0.6.2" }
 vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.6.2" }
 vantor-drift = { path = "crates/vantor_drift", version = "0.6.2", default-features = false }
 vantor-events = { path = "crates/vantor_events", version = "0.6.2", default-features = false }
-vantor-genai = { path = "crates/vantor_genai", version = "0.6.2" }
 vantor-observability = { path = "crates/vantor_observability", version = "0.6.2" }
 vantor-profile = { path = "crates/vantor_profile", version = "0.6.2" }
 vantor-server = { path = "crates/vantor_server", version = "0.6.2" }
@@ -94,7 +94,6 @@ statrs = "0.18.0"
 
 # RabbitMQ dependencies
 lapin = { version = "2.*" }
-
 
 [profile.release]
 lto = "fat"
