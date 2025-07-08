@@ -1,5 +1,5 @@
 [package]
-name = "vantor-agents"
+name = "vantor-llm"
 version = { workspace = true }
 edition = { workspace = true }
 repository = { workspace = true }

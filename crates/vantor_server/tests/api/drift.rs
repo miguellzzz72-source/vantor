@@ -17,13 +17,13 @@ use vantor_types::contracts::{
     DriftRequest, GetProfileRequest, ProfileRequest, ProfileStatusRequest,
 };
 use vantor_types::custom::{
-    AlertThreshold, BinnedCustomMetrics, CustomDriftProfile, CustomMetric, CustomMetricAlertConfig,
+    BinnedCustomMetrics, CustomDriftProfile, CustomMetric, CustomMetricAlertConfig,
     CustomMetricDriftConfig,
 };
 use vantor_types::psi::BinnedPsiFeatureMetrics;
 use vantor_types::psi::{PsiAlertConfig, PsiDriftConfig};
 use vantor_types::spc::SpcDriftFeatures;
-use vantor_types::TimeInterval;
+use vantor_types::{AlertThreshold, TimeInterval};
 use tokio::time::sleep;
 
 #[tokio::test]

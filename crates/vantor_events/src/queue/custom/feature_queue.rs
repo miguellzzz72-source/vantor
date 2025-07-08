@@ -102,10 +102,8 @@ impl FeatureQueue for CustomMetricFeatureQueue {
 mod tests {
 
     use super::*;
-    use vantor_types::custom::{
-        AlertThreshold, CustomMetric, CustomMetricAlertConfig, CustomMetricDriftConfig,
-    };
-    use vantor_types::EntityType;
+    use vantor_types::custom::{CustomMetric, CustomMetricAlertConfig, CustomMetricDriftConfig};
+    use vantor_types::{AlertThreshold, EntityType};
     use vantor_types::{Metric, Metrics};
 
     #[test]

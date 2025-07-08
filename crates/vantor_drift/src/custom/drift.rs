@@ -7,7 +7,10 @@ pub mod custom_drifter {
     use vantor_sql::sql::traits::CustomMetricSqlLogic;
     use vantor_sql::PostgresClient;
     use vantor_types::contracts::ServiceInfo;
-    use vantor_types::custom::{AlertThreshold, ComparisonMetricAlert, CustomDriftProfile};
+    use vantor_types::{
+        custom::{ComparisonMetricAlert, CustomDriftProfile},
+        AlertThreshold,
+    };
     use sqlx::{Pool, Postgres};
     use std::collections::{BTreeMap, HashMap};
     use tracing::error;
