@@ -1,5 +1,5 @@
-from vantor import Feature, Features
 from pydantic import BaseModel
+from vantor.queue import Feature, Features
 
 
 class MyFeatures(BaseModel):

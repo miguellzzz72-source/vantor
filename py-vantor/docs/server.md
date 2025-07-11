@@ -101,56 +101,66 @@ cargo build vantor-server --release --features "rabbitmq"
 
 You can set a variety of environment variables to configure the Vantor server to your needs.
 
-<span class="text-primary">**Database Variables**</span>
+### **Database Variables**
 
-| Variable | Description |
-|----------|-------------|
-| DATABASE_URI | The URI of the Postgres database to use for storing and retrieving data. The default is `postgresql://postgres:postgres@localhost:5432/postgres` |
-| MAX_POOL_SIZE | The maximum pool size for sqlx to set for the database. Default is 30 |
-| DATA_RETENTION_PERIOD | The number of days to keep data in the database. The default is 30 days. After this time, data will be pushed to long-term storage via `DataFusion` |
-
-
-<span class="text-primary">**Polling Variables (For background drift detection)**</span>
-
-| Variable | Description |
-|----------|-------------|
-| POLLING_WORKER_COUNT | The number of workers to use to run the background drift and alerting jobs. Default is 4 |
-
-<span class="text-primary">**Kafka Variables (if enabled, for record consumption)**</span>
-
-| Variable | Description |
-|----------|-------------|
-| KAFKA_BROKERS | A comma-separated list of Kafka brokers to use for the event system. The default is `localhost:9092` |
-| KAFKA_WORKER_COUNT | The number of workers to use for consuming events from Kafka. The default is 3 |
-| KAFKA_TOPIC | The topic to use for sending events to Kafka. The default is `vantor_monitoring` |
-| KAFKA_GROUP | The group ID to use for consuming events from Kafka. The default is `vantor` |
-| KAFKA_OFFSET_RESET | The offset reset policy to use for consuming events from Kafka. The default is `earliest` |
-| KAFKA_USERNAME | The username to use for authenticating with Kafka |
-| KAFKA_PASSWORD | The password to use for authenticating with Kafka |
-| KAFKA_SECURITY_PROTOCOL | The security protocol to use for connecting to Kafka. The default is `SASL_SSL` |
-| KAFKA_SASL_MECHANISM | The SASL mechanism to use for authenticating with Kafka. The default is `PLAIN` |
-| KAFKA_CERT_LOCATION | The location of the CA certificate to use for authenticating with Kafka. The default is None |
+| Variable | Description | Feature | Default |
+|----------|-------------|---------|---------|
+| `DATABASE_URI` | Database connection URL | `All` | `postgresql://postgres:postgres@localhost:5432/postgres` |
+| `MAX_POOL_SIZE` | Maximum number of database connections in the pool | `All` | `30` |
+| `DATA_RETENTION_PERIOD` | Number of days to retain data in the database. After this time, data will be pushed to long-term storage via `DataFusion` | `All` | `30` |
 
 
-<span class="text-primary">**RabbitMQ Variables (if enabled, for record consumptio)**</span>
+### **Polling Variables (For background drift detection)**
 
-| Variable | Description |
-|----------|-------------|
-| RABBITMQ_ADDR| The address of the RabbitMQ server to use for the event system. The default is `amqp://guest:guest@localhost:5672/%2f` |
-| RABBITMQ_PREFETCH_COUNT | The number of messages to prefetch from RabbitMQ. The default is 10 |
-| RABBITMQ_CONSUMER_COUNT | The number of consumers to use for consuming events from RabbitMQ. The default is 3 |
-| RABBITMQ_QUEUE | The queue to use for sending events to RabbitMQ. The default is `vantor_monitoring` |
-| RABBITMQ_CONSUMER_TAG | The consumer tag to use for consuming events from RabbitMQ. The default is `vantor` |
+| Variable | Description | Feature | Default |
+|----------|-------------|---------|---------|
+| `POLLING_WORKER_COUNT` | Number of polling workers for processing scheduled tasks and alerting | `All` | `4` |
 
-<span class="text-primary">**ObjectStore Variables (For long-term storage)**</span>
+### **Kafka Variables (if enabled, for record consumption)**
 
-| Variable | Description |
-|----------|-------------|
-| VANTOR_STORAGE_URI | The URI of the object store to use for long-term storage. The default is `./vantor_storage`. Currently, gcs, s3, azure and local storage are supported. If using cloud storage, provide the appropriate prefix and bucket (e.g. gs://vantor, s3://vantor, az://vantor) |
-| AWS_REGION | The AWS region to use for S3 storage. The default is `us-east-1` |
-| GOOGLE_ACCOUNT_JSON_BASE64 | The base64 encoded JSON key file to use for GCS storage. This is an optional environment variable that can be used in addition to how the `object-store` GoogleCloudStorageBuilder retrieves credentials |
+| Variable | Description | Feature | Default |
+|----------|-------------|---------|---------|
+| `KAFKA_BROKERS` | Comma-separated list of Kafka broker addresses | `Kafka` | `localhost:9092` |
+| `KAFKA_TOPIC` | Kafka topic for sending data | `Kafka` | `vantor_monitoring` |
+| `KAFKA_GROUP` | Kafka consumer group ID | `Kafka` | `vantor` |
+| `KAFKA_OFFSET_RESET` | Kafka offset reset policy | `Kafka` | `earliest` |
+| `KAFKA_USERNAME` | Kafka username for authentication | `Kafka` | `None` |
+| `KAFKA_PASSWORD` | Kafka password for authentication | `Kafka` | `None` |
+| `KAFKA_SECURITY_PROTOCOL` | Kafka security protocol (e.g., `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, `SASL_SSL`) | `Kafka` | `SASL_SSL` |
+| `KAFKA_SASL_MECHANISM` | Kafka SASL mechanism | `Kafka` | `PLAIN` |
+| `KAFKA_CERT_LOCATION` | Path to the Kafka CA certificate file | `Kafka` | `None` |
 
-Vantor leverage the [object-store](https://docs.rs/object_store/latest/object_store/index.html) crate for writing to object stores. The following object stores are supported. Please refer to the object-store crate for more information on how to configure each object store.
+
+### **RabbitMQ Variables (if enabled, for record consumption)**
+
+| Variable | Description | Feature | Default |
+|----------|-------------|---------|---------|
+| `RABBITMQ_CONSUMER_COUNT` | Number of RabbitMQ consumers | `RabbitMQ` | `3` |
+| `RABBITMQ_PREFETCH_COUNT` | Number of messages to prefetch per consumer | `RabbitMQ` | `10` |
+| `RABBITMQ_ADDR` | RabbitMQ server address | `RabbitMQ` | `amqp://guest:guest@127.0.0.1:5672/%2f` |
+| `RABBITMQ_QUEUE` | RabbitMQ queue name | `RabbitMQ` | `vantor_monitoring` |
+| `RABBITMQ_CONSUMER_TAG` | RabbitMQ consumer tag | `RabbitMQ` | `vantor` |
+
+
+### **Authentication**
+
+Vantor has built-in authentication support for JWT tokens. You can set the following environment variables to enable authentication:
+
+- `VANTOR_ENCRYPT_SECRET`: Secret key used to sign JWT tokens. If not set, vantor will use a default **deterministic** key. This is not recommended for production use cases. Vantor requires a pbdkdf2::HmacSha256 key with a length of 32 bytes.
+- `VANTOR_REFRESH_SECRET`: Secret key used to sign refresh tokens. If not set, vantor will use a default **deterministic** key. This is not recommended for production use cases. Vantor requires a pbdkdf2::HmacSha256 key with a length of 32 bytes.
+- `VANTOR_BOOTSTRAP_KEY`: Secret key used to bootstrap the server. This is used to create the initial admin user and should be set to a strong random value. If not set, vantor will use a default. This is also a pbdkdf2::HmacSha256 key with a length of 32 bytes. This can be used as a shared key for integration work as well. For example, when setting up an [opsml](https://docs.vantor.dev/opsml/docs/setup/overview/) server, you can user this key to sync user accounts between the two servers.
+
+### **ObjectStore Variables (For long-term storage)**
+
+| Variable | Description | Feature | Default |
+|----------|-------------|---------|---------|
+| `VANTOR_STORAGE_URI` | The URI of the object store to use for long-term storage. The default is `./vantor_storage`. Currently, gcs, s3, azure and local storage are supported. If using cloud storage, provide the appropriate prefix and bucket (e.g. gs://vantor, s3://vantor, az://vantor) | `ObjectStore` | `./vantor_storage` |
+| `AWS_REGION` | The AWS region to use for S3 storage. The default is `us-east-1` | `ObjectStore` | `us-east-1` |
+| `GOOGLE_ACCOUNT_JSON_BASE64` | The base64 encoded JSON key file to use for GCS storage. This is an optional environment variable that can be used in addition to how the `object-store` GoogleCloudStorageBuilder retrieves credentials | `ObjectStore` | `None` |
+
+
+## Object Store Providers
+Vantor leverage's the [object-store](https://docs.rs/object_store/latest/object_store/index.html) crate for writing to object stores. The following object stores are supported. Please refer to the object-store crate for more information on how to configure each object store.
 
 Providers:
 
@@ -158,9 +168,3 @@ Providers:
 - `aws_s3` - [link](https://docs.rs/object_store/latest/object_store/aws/struct.AmazonS3Builder.html)
 - `azure` - [link](https://docs.rs/object_store/latest/object_store/azure/struct.MicrosoftAzureBuilder.html)
 
-<span class="text-primary">**Authentication**</span>
-
-| Variable | Description |
-|----------|-------------|
-| VANTOR_ENCRYPT_SECRET | The master secret key to use for secure access to the Vantor server. If not set, vantor will use a default **deterministic** key. This is not recommended for production use cases. Souter requires a pbdkdf2::HmacSha256 key with a length of 32 bytes  |
-| VANTOR_REFRESH_SECRET | The refresh key to use for secure access to the Vantor server. If not set, vantor will use a default **deterministic** key. This is not recommended for production use cases. Souter requires a pbdkdf2::HmacSha256 key with a length of 32 bytes  |
