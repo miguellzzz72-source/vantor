@@ -84,3 +84,4 @@ py-vantor/python/vantor/alert/_alert.pyi
 py-vantor/python/vantor/client/_client.pyi
 py-vantor/python/vantor/profile/_profile.pyi
 py-vantor/python/vantor/types/_types.pyi
+py-vantor/python/vantor/drift/_drift.pyi
