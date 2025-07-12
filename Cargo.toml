@@ -20,7 +20,6 @@ repository = "https://github.com/vantor/vantor"
 
 
 [workspace.dependencies]
-vantor-llm = { path = "crates/vantor_llm", version = "0.6.2" }
 vantor-auth = { path = "crates/vantor_auth", version = "0.6.2" }
 vantor-client = { path = "crates/vantor_client", version = "0.6.2" }
 vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.6.2" }
