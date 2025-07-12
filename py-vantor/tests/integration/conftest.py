@@ -1,5 +1,5 @@
 import pytest
-from vantor.test import VantorTestServer
+from vantor.mock import VantorTestServer
 
 
 @pytest.fixture()

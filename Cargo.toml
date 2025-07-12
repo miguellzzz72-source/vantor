@@ -32,6 +32,7 @@ vantor-settings = { path = "crates/vantor_settings", version = "0.6.2" }
 vantor-dataframe = { path = "crates/vantor_dataframe", version = "0.6.2" }
 vantor-sql = { path = "crates/vantor_sql", version = "0.6.2" }
 vantor-types = { path = "crates/vantor_types", version = "0.6.2" }
+vantor-mocks = { path = "crates/vantor_mocks" }
 
 anyhow = "1.*"
 axum = ">=0.8, <1.0"

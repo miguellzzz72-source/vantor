@@ -19,6 +19,7 @@ reqwest = { workspace = true, optional = true }
 rusty-logging = { workspace = true }
 vantor-client = { workspace = true }
 vantor-server = { workspace = true , optional = true, features = ["kafka", "rabbitmq", "redis_events"] }
+vantor-mocks = { workspace = true}
 thiserror = { workspace = true }
 tokio = { workspace = true,  optional = true }
 tracing-subscriber = { workspace = true }
@@ -27,8 +28,7 @@ tracing = { workspace = true }
 
 [features]
 default = []
-mock = ["potato-head"]
-server = ["vantor-server", "tokio", "reqwest"]
+server = ["vantor-server", "tokio", "reqwest", "vantor-mocks/server"]
 
 [profile.release]
 lto = "fat"
