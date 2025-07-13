@@ -68,7 +68,7 @@ impl VantorTestServer {
     pub fn set_env_vars_for_client(&self, port: u16) -> PyResult<()> {
         #[cfg(feature = "server")]
         {
-            std::env::set_var("VANTOR_SERVER_URI", format!("http://localhost:{}", port));
+            std::env::set_var("VANTOR_SERVER_URI", format!("http://localhost:{port}"));
             std::env::set_var("APP_ENV", "dev_client");
             Ok(())
         }
@@ -122,11 +122,11 @@ impl VantorTestServer {
 
             while attempts < max_attempts {
                 println!(
-                    "Checking if Vantor Server is running at http://localhost:{}/vantor/healthcheck",
-                    port
+                    "Checking if Vantor Server is running at http://localhost:{port}/vantor/healthcheck",
+
                 );
                 let res = client
-                    .get(format!("http://localhost:{}/vantor/healthcheck", port))
+                    .get(format!("http://localhost:{port}/vantor/healthcheck"))
                     .send();
                 if let Ok(response) = res {
                     if response.status() == 200 {
@@ -136,7 +136,7 @@ impl VantorTestServer {
                     }
                 } else {
                     let resp_msg = res.unwrap_err().to_string();
-                    println!("Vantor Server not yet ready: {}", resp_msg);
+                    println!("Vantor Server not yet ready: {resp_msg}");
                 }
 
                 attempts += 1;
