@@ -9,7 +9,10 @@ SELECT
     context, 
     prompt, 
     status, 
-    id
+    id,
+    updated_at,
+    processing_started_at,
+    processing_ended_at
 FROM vantor.llm_drift_record 
 WHERE 1=1
   AND space = $1
