@@ -5,7 +5,6 @@ use crate::sql::traits::{
 
 use crate::sql::error::SqlError;
 use vantor_settings::DatabaseSettings;
-
 use vantor_types::{RecordType, ServerRecords, ToDriftRecords};
 
 use sqlx::{postgres::PgPoolOptions, Pool, Postgres};

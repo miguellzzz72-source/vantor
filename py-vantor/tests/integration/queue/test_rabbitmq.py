@@ -14,7 +14,7 @@ from vantor import (  # type: ignore
 )
 from vantor.alert import AlertThreshold, CustomMetricAlertConfig
 from vantor.client import (
-    BinnedCustomMetrics,
+    BinnedMetrics,
     DriftAlertRequest,
     DriftRequest,
     ProfileStatusRequest,
@@ -84,7 +84,7 @@ def test_custom_monitor_pandas_rabbitmq(rabbitmq_vantor_server):
         drift_type=DriftType.Custom,
     )
 
-    binned_records: BinnedCustomMetrics = client.get_binned_drift(request)  # type: ignore
+    binned_records: BinnedMetrics = client.get_binned_drift(request)  # type: ignore
 
     assert len(binned_records.metrics["mae"].stats) > 0
 
