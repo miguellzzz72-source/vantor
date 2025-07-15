@@ -114,5 +114,5 @@ build-backend = "maturin"
 
 [tool.maturin]
 python-source = "python"
-module-name = "vantor.vantor"
+module-name = "vantor"
 cargo-extra-args = "--features extension-module"
