@@ -29,10 +29,10 @@ pub use vantor_types::{
     AlertDispatchType, AlertThreshold, BinnedMetric, BinnedMetricStats, BinnedMetrics,
     ConsoleDispatchConfig, CustomMetricServerRecord, DataType, DriftAlertRequest, DriftProfile,
     DriftRequest, DriftType, EntityType, Feature, FeatureMap, Features, GetProfileRequest,
-    LatencyMetrics, Metric, Metrics, ObservabilityMetrics, OpsGenieDispatchConfig, ProfileRequest,
-    ProfileStatusRequest, PsiServerRecord, RecordType, RouteMetrics, VantorResponse,
-    VantorServerError, ServerRecord, ServerRecords, SlackDispatchConfig, SpcServerRecord,
-    TimeInterval, UpdateAlertResponse, UpdateAlertStatus,
+    LLMRecord, LatencyMetrics, Metric, Metrics, ObservabilityMetrics, OpsGenieDispatchConfig,
+    ProfileRequest, ProfileStatusRequest, PsiServerRecord, RecordType, RouteMetrics,
+    VantorResponse, VantorServerError, ServerRecord, ServerRecords, SlackDispatchConfig,
+    SpcServerRecord, TimeInterval, UpdateAlertResponse, UpdateAlertStatus,
 };
 
 pub use crate::http::{PyVantorClient, VantorClient};
@@ -47,8 +47,8 @@ pub use vantor_events::producer::{
     kafka::KafkaConfig, mock::MockConfig, rabbitmq::RabbitMQConfig, redis::RedisConfig,
 };
 pub use vantor_events::queue::{
-    custom::CustomMetricFeatureQueue, psi::PsiFeatureQueue, spc::SpcFeatureQueue, QueueBus,
-    VantorQueue,
+    custom::CustomMetricFeatureQueue, llm::LLMRecordQueue, psi::PsiFeatureQueue,
+    spc::SpcFeatureQueue, QueueBus, VantorQueue,
 };
 
 pub use vantor_observability::Observer;

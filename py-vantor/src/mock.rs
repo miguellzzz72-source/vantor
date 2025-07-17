@@ -19,7 +19,7 @@ pub fn mock(m: &Bound<'_, PyModule>) -> PyResult<()> {
 
     #[cfg(not(feature = "server"))]
     {
-        m.add_class::<vantor_mocks::MockPyAgent>()?;
+        m.add_class::<vantor_mocks::MockAgent>()?;
         m.add_class::<vantor_mocks::MockWorkflow>()?;
         m.add_class::<vantor_mocks::MockTask>()?;
         m.add_class::<vantor_mocks::MockPrompt>()?;
