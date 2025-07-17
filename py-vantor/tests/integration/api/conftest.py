@@ -8,7 +8,14 @@ from pydantic import BaseModel
 from vantor import HTTPConfig, KafkaConfig, VantorQueue  # type: ignore[attr-defined]
 from vantor.alert import SpcAlertConfig
 from vantor.client import VantorClient
-from vantor.drift import Drifter, SpcDriftConfig, SpcDriftProfile
+from vantor.drift import (
+    Drifter,
+    SpcDriftConfig,
+    SpcDriftProfile,
+    LLMDriftProfile,
+    LLMDriftConfig,
+    LLMMetric,
+)
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.util import FeatureMixin
 
@@ -38,6 +45,28 @@ def create_and_register_drift_profile(
 ) -> SpcDriftProfile:
     data = generate_data()
 
+    # create drift config (usually associated with a model name, space name, version)
+    config = SpcDriftConfig(
+        space="vantor",
+        name=name,
+        version="0.1.0",
+        alert_config=SpcAlertConfig(features_to_monitor=data.columns.tolist()),
+    )
+
+    # create drifter
+    drifter = Drifter()
+
+    # create drift profile
+    profile = drifter.create_drift_profile(data, config)
+    client.register_profile(profile, True)
+
+    return profile
+
+
+def create_and_register_llm_drift_profile(
+    client: VantorClient,
+    name: str,
+) -> List[LLMDriftProfile]:
     # create drift config (usually associated with a model name, space name, version)
     config = SpcDriftConfig(
         space="vantor",
