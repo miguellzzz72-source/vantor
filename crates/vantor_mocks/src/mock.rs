@@ -212,5 +212,14 @@ impl VantorTestServer {
     }
 }
 
+<<<<<<<< HEAD:crates/vantor_mocks/src/mock.rs
 #[pyclass(name = "OpenAITestServer")]
 pub struct OpenAITestServer;
+========
+#[pymodule]
+pub fn mock(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_class::<VantorTestServer>()?;
+    m.add_class::<MockConfig>()?;
+    Ok(())
+}
+>>>>>>>> cleanup/env-vars:py-vantor/src/mock.rs
