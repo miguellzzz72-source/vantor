@@ -3,7 +3,7 @@ from typing import Iterator
 from unittest import mock
 
 import pytest
-from vantor.test import MockConfig
+from vantor.mock import MockConfig
 
 
 @dataclass
