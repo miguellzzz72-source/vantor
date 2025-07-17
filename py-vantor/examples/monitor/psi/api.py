@@ -18,10 +18,9 @@ from vantor import (  # type: ignore
     VantorClient,
     VantorQueue,
     QuantileBinning,
-    EqualWidthBinning
+    EqualWidthBinning, Manual, Scott
 )
 from vantor.alert import SlackDispatchConfig
-from vantor.drift import EqualWidthMethod
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.util import FeatureMixin
 
@@ -98,11 +97,11 @@ def create_psi_profile() -> Path:
             ],
             dispatch_config=SlackDispatchConfig(channel="test")
         ),
-        categorical_features=["category"]
+        categorical_features=["category"],
+        binning_strategy=EqualWidthBinning(method=Scott())
     )
 
     # create psi profile
-    breakpoint()
     print(psi_config.binning_strategy)
     psi_profile = drifter.create_drift_profile(data, psi_config)
 
