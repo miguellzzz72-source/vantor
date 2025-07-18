@@ -214,7 +214,7 @@ impl VantorTestServer {
 }
 
 #[pymodule]
-pub fn test(m: &Bound<'_, PyModule>) -> PyResult<()> {
+pub fn mock(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<VantorTestServer>()?;
     m.add_class::<MockConfig>()?;
     Ok(())

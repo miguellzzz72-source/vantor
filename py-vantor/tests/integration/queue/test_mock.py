@@ -5,8 +5,8 @@ from pathlib import Path
 import pandas as pd
 from vantor.client import HTTPConfig, VantorClient
 from vantor.drift import Drifter, PsiDriftConfig
+from vantor.mock import MockConfig
 from vantor.queue import Feature, Features, VantorQueue
-from vantor.test import MockConfig
 
 semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 100)}"
 
@@ -43,3 +43,11 @@ def test_mock_config(
     queue.shutdown()
 
     assert isinstance(queue.transport_config, MockConfig)
+
+
+def test_mock_config_kwargs():
+    MockConfig(
+        kafka_brokers="localhost:9092",
+        kafka_topic="test_topic",
+        kafka_compression_type="gzip",
+    )
