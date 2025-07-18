@@ -270,7 +270,9 @@ impl PyVantorClient {
             DriftType::Custom => {
                 PyVantorClient::get_custom_binned_drift(py, &self.client.client, drift_request)
             }
-            _ => todo!("LLM drift not implemented yet"),
+            DriftType::LLM => {
+                PyVantorClient::get_llm_metric_binned_drift(py, &self.client.client, drift_request)
+            }
         }
     }
 
@@ -370,6 +372,32 @@ impl PyVantorClient {
 
         let response = client.request(
             Routes::CustomDrift,
+            RequestType::Get,
+            None,
+            Some(query_string),
+            None,
+        )?;
+
+        if response.status().is_client_error() || response.status().is_server_error() {
+            return Err(ClientError::GetDriftDataError);
+        }
+
+        let body = response.bytes()?;
+
+        let results: BinnedMetrics = serde_json::from_slice(&body)?;
+
+        Ok(results.into_bound_py_any(py).unwrap())
+    }
+
+    fn get_llm_metric_binned_drift<'py>(
+        py: Python<'py>,
+        client: &HTTPClient,
+        drift_request: DriftRequest,
+    ) -> Result<Bound<'py, PyAny>, ClientError> {
+        let query_string = serde_qs::to_string(&drift_request)?;
+
+        let response = client.request(
+            Routes::LLMDrift,
             RequestType::Get,
             None,
             Some(query_string),
