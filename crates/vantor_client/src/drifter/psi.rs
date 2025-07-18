@@ -6,7 +6,6 @@ use vantor_drift::error::DriftError;
 use vantor_drift::{psi::PsiMonitor, CategoricalFeatureHelpers};
 use vantor_types::psi::{PsiDriftConfig, PsiDriftMap, PsiDriftProfile};
 use std::collections::HashMap;
-use std::fmt::Debug;
 use tracing::instrument;
 
 #[derive(Default)]
