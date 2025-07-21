@@ -3,6 +3,6 @@ from .. import mock
 
 VantorTestServer = mock.VantorTestServer
 MockConfig = mock.MockConfig
-OpenAITestServer = mock.OpenAITestServer
+LLMTestServer = mock.LLMTestServer
 
-__all__ = ["VantorTestServer", "MockConfig", "OpenAITestServer"]
+__all__ = ["VantorTestServer", "MockConfig", "LLMTestServer"]

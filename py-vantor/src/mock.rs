@@ -1,11 +1,11 @@
 use pyo3::prelude::*;
 use vantor_client::MockConfig;
-use vantor_mocks::{OpenAITestServer, VantorTestServer};
+use vantor_mocks::{LLMTestServer, VantorTestServer};
 
 #[pymodule]
 pub fn mock(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<VantorTestServer>()?;
-    m.add_class::<OpenAITestServer>()?;
+    m.add_class::<LLMTestServer>()?;
     m.add_class::<MockConfig>()?;
 
     Ok(())
