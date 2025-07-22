@@ -5,14 +5,8 @@ import pytest
 from pydantic import BaseModel
 from vantor.alert import AlertThreshold
 from vantor.drift import LLMDriftConfig, LLMDriftProfile, LLMMetric
-from vantor.mock import (  # type: ignore
-    Agent,
-    LLMTestServer,
-    Prompt,
-    Score,
-    Task,
-    Workflow,
-)
+from vantor.llm import Agent, Prompt, Score, Task, Workflow
+from vantor.mock import LLMTestServer
 
 
 class TaskOutput(BaseModel):
