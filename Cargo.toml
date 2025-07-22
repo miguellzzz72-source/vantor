@@ -9,7 +9,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "0.6.4"
+version = "0.7.0"
 authors = [
       "João <support@vantor.dev>",
       "miguellzzz72-source <support@vantor.dev>",
@@ -20,18 +20,18 @@ repository = "https://github.com/vantor/vantor"
 
 
 [workspace.dependencies]
-vantor-auth = { path = "crates/vantor_auth", version = "0.6.4" }
-vantor-client = { path = "crates/vantor_client", version = "0.6.4" }
-vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.6.4" }
-vantor-drift = { path = "crates/vantor_drift", version = "0.6.4", default-features = false }
-vantor-events = { path = "crates/vantor_events", version = "0.6.4", default-features = false }
-vantor-observability = { path = "crates/vantor_observability", version = "0.6.4" }
-vantor-profile = { path = "crates/vantor_profile", version = "0.6.4" }
-vantor-server = { path = "crates/vantor_server", version = "0.6.4" }
-vantor-settings = { path = "crates/vantor_settings", version = "0.6.4" }
-vantor-dataframe = { path = "crates/vantor_dataframe", version = "0.6.4" }
-vantor-sql = { path = "crates/vantor_sql", version = "0.6.4" }
-vantor-types = { path = "crates/vantor_types", version = "0.6.4" }
+vantor-auth = { path = "crates/vantor_auth", version = "0.7.0" }
+vantor-client = { path = "crates/vantor_client", version = "0.7.0" }
+vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.7.0" }
+vantor-drift = { path = "crates/vantor_drift", version = "0.7.0", default-features = false }
+vantor-events = { path = "crates/vantor_events", version = "0.7.0", default-features = false }
+vantor-observability = { path = "crates/vantor_observability", version = "0.7.0" }
+vantor-profile = { path = "crates/vantor_profile", version = "0.7.0" }
+vantor-server = { path = "crates/vantor_server", version = "0.7.0" }
+vantor-settings = { path = "crates/vantor_settings", version = "0.7.0" }
+vantor-dataframe = { path = "crates/vantor_dataframe", version = "0.7.0" }
+vantor-sql = { path = "crates/vantor_sql", version = "0.7.0" }
+vantor-types = { path = "crates/vantor_types", version = "0.7.0" }
 vantor-mocks = { path = "crates/vantor_mocks" }
 
 anyhow = "1.*"
