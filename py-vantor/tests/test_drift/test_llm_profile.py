@@ -9,7 +9,6 @@ from vantor.drift import (
     LLMDriftProfile,
     LLMMetric,
     Drifter,
-    LLMDriftMap,
 )
 from vantor.queue import LLMRecord
 from vantor.llm import Agent, Prompt, Score, Task, Workflow
