@@ -18,6 +18,7 @@ vantor-sql = { workspace = true, optional = true }
 vantor-types = { workspace = true }
 
 cron = { workspace = true }
+futures = { workspace = true }
 pyo3 = { workspace = true }
 serde = { workspace = true }
 itertools = { workspace = true }
