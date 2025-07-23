@@ -1,6 +1,7 @@
+use potato_head::LLMTestServer;
 use pyo3::prelude::*;
 use vantor_client::MockConfig;
-use vantor_mocks::{LLMTestServer, VantorTestServer};
+use vantor_mocks::VantorTestServer;
 
 #[pymodule]
 pub fn mock(m: &Bound<'_, PyModule>) -> PyResult<()> {
