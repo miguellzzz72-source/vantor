@@ -4,15 +4,10 @@ from tempfile import TemporaryDirectory
 import pytest
 from pydantic import BaseModel
 from vantor.alert import AlertThreshold
-from vantor.drift import (
-    LLMDriftConfig,
-    LLMDriftProfile,
-    LLMMetric,
-    Drifter,
-)
-from vantor.queue import LLMRecord
+from vantor.drift import Drifter, LLMDriftConfig, LLMDriftProfile, LLMMetric
 from vantor.llm import Agent, Prompt, Score, Task, Workflow
 from vantor.mock import LLMTestServer
+from vantor.queue import LLMRecord
 
 
 class TaskOutput(BaseModel):
@@ -288,3 +283,7 @@ def test_llm_drifter():
 
         drifter = Drifter()
         results = drifter.compute_drift(record, profile)
+
+        assert len(results.records) == 1
+        assert results.records[0].metric == "relevance"
+        assert results.records[0].value == 5.0
