@@ -1,11 +1,11 @@
 ### The following example shows how to compute drift from a list of LLM records using the `compute_drift` method in python
 ### You would typically let the server handle this, but this is to demonstrate the functionality.
 
-from vantor.llm import Prompt, Agent, Provider, Score
-from vantor.drift import LLMDriftProfile, LLMDriftConfig, LLMMetric, Drifter
-from vantor.queue import LLMRecord
 from vantor.alert import AlertThreshold
-from vantor.logging import RustyLogger, LoggingConfig, LogLevel
+from vantor.drift import Drifter, LLMDriftConfig, LLMDriftProfile, LLMMetric
+from vantor.llm import Agent, Prompt, Provider, Score
+from vantor.logging import LoggingConfig, LogLevel, RustyLogger
+from vantor.queue import LLMRecord
 
 RustyLogger.setup_logging(LoggingConfig(log_level=LogLevel.Debug))
 
