@@ -1,7 +1,7 @@
 #![allow(clippy::useless_conversion)]
 use crate::error::{ProfileError, TypeError};
 use crate::spc::alert::SpcAlertConfig;
-use crate::util::{json_to_pyobject, pyobject_to_json};
+use crate::util::{json_to_pyobject, pyobject_to_json, vantor_version};
 use crate::{
     DispatchDriftConfig, DriftArgs, DriftType, FeatureMap, FileName, ProfileArgs, ProfileBaseArgs,
     ProfileFuncs, ProfileRequest, MISSING,
@@ -257,16 +257,11 @@ pub struct SpcDriftProfile {
 }
 
 impl SpcDriftProfile {
-    pub fn new(
-        features: HashMap<String, SpcFeatureDriftProfile>,
-        config: SpcDriftConfig,
-        vantor_version: Option<String>,
-    ) -> Self {
-        let vantor_version = vantor_version.unwrap_or(env!("CARGO_PKG_VERSION").to_string());
+    pub fn new(features: HashMap<String, SpcFeatureDriftProfile>, config: SpcDriftConfig) -> Self {
         Self {
             features,
             config,
-            vantor_version,
+            vantor_version: vantor_version(),
         }
     }
 }
