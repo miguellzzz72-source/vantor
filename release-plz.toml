@@ -38,6 +38,10 @@ name = "vantor-settings"
 publish = true
 
 [[package]]
+name = "vantor-semver"
+publish = true
+
+[[package]]
 name = "vantor-types"
 publish = true
 
