@@ -3,7 +3,12 @@ from typing import Iterator
 from unittest import mock
 
 import pytest
+from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.mock import MockConfig
+
+logger = RustyLogger.get_logger(
+    LoggingConfig(log_level=LogLevel.Debug),
+)
 
 
 @dataclass
