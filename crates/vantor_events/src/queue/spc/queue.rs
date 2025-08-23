@@ -10,11 +10,11 @@ use vantor_types::spc::SpcDriftProfile;
 use vantor_types::Features;
 use std::sync::Arc;
 use std::sync::RwLock;
-use tokio::sync::Mutex;
+
 pub struct SpcQueue {
     queue: Arc<ArrayQueue<Features>>,
     feature_queue: Arc<SpcFeatureQueue>,
-    producer: Arc<Mutex<RustVantorProducer>>,
+    producer: RustVantorProducer,
     last_publish: Arc<RwLock<DateTime<Utc>>>,
     capacity: usize,
 }
@@ -28,7 +28,7 @@ impl SpcQueue {
         let queue = Arc::new(ArrayQueue::new(sample_size * 2)); // Add extra space for buffer
         let feature_queue = Arc::new(SpcFeatureQueue::new(drift_profile));
         let last_publish: Arc<RwLock<DateTime<Utc>>> = Arc::new(RwLock::new(Utc::now()));
-        let producer = Arc::new(Mutex::new(RustVantorProducer::new(config).await?));
+        let producer = RustVantorProducer::new(config).await?;
 
         Ok(SpcQueue {
             queue,
@@ -49,8 +49,8 @@ impl QueueMethods for SpcQueue {
         self.capacity
     }
 
-    fn get_producer(&mut self) -> Arc<Mutex<RustVantorProducer>> {
-        self.producer.clone()
+    fn get_producer(&mut self) -> &mut RustVantorProducer {
+        &mut self.producer
     }
 
     fn queue(&self) -> Arc<ArrayQueue<Self::ItemType>> {
@@ -70,8 +70,7 @@ impl QueueMethods for SpcQueue {
     }
 
     async fn flush(&mut self) -> Result<(), EventError> {
-        let producer = self.producer.lock().await;
-        producer.flush().await?;
+        self.producer.flush().await?;
         Ok(())
     }
 }
