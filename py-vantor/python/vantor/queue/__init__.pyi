@@ -625,6 +625,10 @@ class Queue:
             ```
         """
 
+    @property
+    def identifier(self) -> str:
+        """Return the identifier of the queue"""
+
 class VantorQueue:
     """Main queue class for Vantor. Publishes drift records to the configured transport"""
 
