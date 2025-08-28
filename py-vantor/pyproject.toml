@@ -6,7 +6,8 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
 ]
-version = "0.9.0"
+license = "MIT"
+version = "0.10.0"
 description = ""
 authors = [
     {name = "João", email = "<support@vantor.dev>"},
@@ -115,4 +116,3 @@ build-backend = "maturin"
 [tool.maturin]
 python-source = "python"
 module-name = "vantor.vantor"
-cargo-extra-args = "--features extension-module"
