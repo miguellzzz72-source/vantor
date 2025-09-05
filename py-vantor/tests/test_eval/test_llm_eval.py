@@ -1,6 +1,6 @@
 import pandas as pd
 import polars as pl
-from vantor.llm.evaluate import LLMEvalMetric, LLMEvalRecord, evaluate_llm
+from vantor.evaluate import LLMEvalMetric, LLMEvalRecord, evaluate_llm
 from vantor.mock import LLMTestServer
 
 
