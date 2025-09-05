@@ -15,6 +15,7 @@ pub use vantor_types::{
         CustomDriftProfile, CustomMetric, CustomMetricAlertCondition, CustomMetricAlertConfig,
         CustomMetricDriftConfig,
     },
+    eval::LLMEvalMetric,
     llm::{
         LLMAlertConfig, LLMDriftConfig, LLMDriftMap, LLMDriftProfile, LLMMetric,
         LLMMetricAlertCondition, PaginationCursor, PaginationResponse,
@@ -68,3 +69,5 @@ pub use vantor_drift::error::DriftError;
 pub use vantor_events::error::EventError;
 pub use vantor_profile::error::DataProfileError;
 pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeError, UtilError};
+
+pub use vantor_evaluate::llm::{evaluate_llm, EvalResult, LLMEvalRecord, LLMEvalResults};

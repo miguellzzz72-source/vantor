@@ -5090,6 +5090,7 @@ dependencies = [
  "reqwest",
  "vantor-dispatch",
  "vantor-drift",
+ "vantor-evaluate",
  "vantor-events",
  "vantor-observability",
  "vantor-profile",
