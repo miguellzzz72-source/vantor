@@ -1,0 +1,20 @@
+[package]
+name = "vantor-evaluate"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+description = "LLM Evaluation logic for Vantor"
+
+[lib]
+doctest = false
+
+[dependencies]
+vantor-types = { workspace = true }
+
+pyo3 = { workspace = true }
+potato-head = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }

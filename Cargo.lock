@@ -5178,6 +5178,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "vantor-evaluate"
+version = "0.11.0"
+dependencies = [
+ "potato-head",
+ "pyo3",
+ "vantor-types",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.16",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "vantor-events"
 version = "0.11.0"
 dependencies = [
