@@ -72,5 +72,5 @@ pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeErro
 
 pub use vantor_evaluate::{
     llm::evaluate_llm,
-    types::{EvalResult, LLMEvalRecord, LLMEvalResults},
+    types::{Embedding, LLMEvalRecord, LLMEvalResults, LLMEvalTaskResult, MetricResult},
 };
