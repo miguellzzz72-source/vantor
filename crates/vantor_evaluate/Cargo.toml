@@ -9,6 +9,7 @@ description = "LLM Evaluation logic for Vantor"
 doctest = false
 
 [dependencies]
+vantor-profile = { workspace = true }
 vantor-types = { workspace = true }
 itertools = { workspace = true }
 ndarray = { workspace = true }
