@@ -17,8 +17,8 @@ from vantor.client import VantorClient
 from vantor.drift import (
     Drifter,
     LLMDriftConfig,
-    LLMDriftProfile,
     LLMDriftMetric,
+    LLMDriftProfile,
     SpcDriftConfig,
     SpcDriftProfile,
 )
