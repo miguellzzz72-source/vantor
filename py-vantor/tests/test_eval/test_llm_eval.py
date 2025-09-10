@@ -4,17 +4,15 @@ from vantor.evaluate import (  # type: ignore
     EvaluationConfig,
     LLMEvalMetric,
     LLMEvalRecord,
-    evaluate_llm,
     LLMEvalResults,
+    evaluate_llm,
 )
 from vantor.llm import Embedder, Provider  # type: ignore
 from vantor.llm.openai import OpenAIEmbeddingConfig  # type: ignore
 from vantor.mock import LLMTestServer
 
 
-def test_llm_eval_no_embedding(
-    reformulation_evaluation_prompt, relevancy_evaluation_prompt
-) -> None:
+def test_llm_eval_no_embedding(reformulation_evaluation_prompt, relevancy_evaluation_prompt) -> None:
     with LLMTestServer():
         records = []
         for i in range(10):
@@ -51,9 +49,7 @@ def test_llm_eval_no_embedding(
         assert isinstance(result_polars_df, pl.DataFrame)
 
 
-def test_llm_eval_embedding(
-    reformulation_evaluation_prompt, relevancy_evaluation_prompt
-) -> None:
+def test_llm_eval_embedding(reformulation_evaluation_prompt, relevancy_evaluation_prompt) -> None:
     with LLMTestServer():
         records = []
 
