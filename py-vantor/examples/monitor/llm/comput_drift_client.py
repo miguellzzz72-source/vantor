@@ -2,7 +2,7 @@
 ### You would typically let the server handle this, but this is to demonstrate the functionality.
 
 from vantor.alert import AlertThreshold
-from vantor.drift import Drifter, LLMDriftConfig, LLMDriftProfile, LLMMetric
+from vantor.drift import Drifter, LLMDriftConfig, LLMDriftProfile, LLMDriftMetric
 from vantor.llm import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import LLMRecord
@@ -77,7 +77,7 @@ def create_llm_drift_profile() -> LLMDriftProfile:
     profile = LLMDriftProfile(
         config=LLMDriftConfig(),
         metrics=[
-            LLMMetric(
+            LLMDriftMetric(
                 name="reformulation_quality",
                 prompt=eval_prompt,
                 value=3.0,

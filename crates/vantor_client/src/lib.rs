@@ -17,7 +17,7 @@ pub use vantor_types::{
     },
     eval::LLMEvalMetric,
     llm::{
-        LLMAlertConfig, LLMDriftConfig, LLMDriftMap, LLMDriftProfile, LLMMetric,
+        LLMAlertConfig, LLMDriftConfig, LLMDriftMap, LLMDriftMetric, LLMDriftProfile,
         LLMMetricAlertCondition, PaginationCursor, PaginationResponse,
     },
     psi::{
