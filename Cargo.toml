@@ -32,6 +32,7 @@ vantor-server = { path = "crates/vantor_server", version = "0.11.0" }
 vantor-semver = { path = "crates/vantor_semver", version = "0.11.0" }
 vantor-settings = { path = "crates/vantor_settings", version = "0.11.0" }
 vantor-dataframe = { path = "crates/vantor_dataframe", version = "0.11.0" }
+vantor-state = { path = "crates/vantor_state", version = "0.11.0" }
 vantor-sql = { path = "crates/vantor_sql", version = "0.11.0" }
 vantor-types = { path = "crates/vantor_types", version = "0.11.0" }
 vantor-mocks = { path = "crates/vantor_mocks" }

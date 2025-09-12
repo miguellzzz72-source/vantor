@@ -53,3 +53,6 @@ publish = true
 name = "vantor-client"
 publish = true
 
+name = "vantor-state"
+publish = true
+
