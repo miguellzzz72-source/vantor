@@ -5452,6 +5452,7 @@ dependencies = [
  "vantor-observability",
  "vantor-profile",
  "vantor-settings",
+ "vantor-state",
  "vantor-types",
  "serde",
  "serde_json",
