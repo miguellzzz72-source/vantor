@@ -1,6 +1,6 @@
 """Vantor: ML monitoring and drift detection library."""
 
-# pylint: disable=no-name-in-module
+# pylint: disable=no-name-in-module,import-error
 
 from .vantor import (  # type: ignore
     alert,
