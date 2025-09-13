@@ -45,7 +45,7 @@ pub struct VantorSetupComponents {
 
 impl VantorSetupComponents {
     pub async fn new() -> AnyhowResult<Self> {
-        let config = Arc::new(VantorServerConfig::default());
+        let config = Arc::new(VantorServerConfig::new().await);
 
         // start logging
         let logging = Self::setup_logging().await;
