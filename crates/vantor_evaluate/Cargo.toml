@@ -10,6 +10,7 @@ doctest = false
 
 [dependencies]
 vantor-profile = { workspace = true }
+vantor-state = { workspace = true }
 vantor-types = { workspace = true }
 itertools = { workspace = true }
 ndarray = { workspace = true }
