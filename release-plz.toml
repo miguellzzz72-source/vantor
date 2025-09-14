@@ -54,6 +54,10 @@ name = "vantor-client"
 publish = true
 
 [[package]]
+name = "vantor-evaluate"
+publish = true
+
+[[package]]
 name = "vantor-state"
 publish = true
 
