@@ -56,6 +56,10 @@ test.llm:
 test.dispatch:
 	cargo test -p vantor-dispatch -- --nocapture --test-threads=1
 
+.PHONY: test.evaluate
+test.evaluate:
+	cargo test -p vantor-evaluate -- --nocapture --test-threads=1
+
 .PHONY: test.drift
 test.drift:
 	cargo test -p vantor-drift --all-features -- --nocapture --test-threads=1 --skip test_drift_executor
