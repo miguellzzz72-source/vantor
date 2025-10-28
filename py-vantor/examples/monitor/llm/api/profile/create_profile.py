@@ -2,7 +2,7 @@ from pathlib import Path
 
 from vantor.alert import AlertThreshold
 from vantor.client import VantorClient
-from vantor.drift import GenAIDriftConfig, LLMDriftMetric, LLMDriftProfile
+from vantor.drift import GenAIDriftConfig, LLMDriftMetric, GenAIDriftProfile
 from vantor.llm import Prompt, Score
 
 
@@ -99,7 +99,7 @@ reformulation = LLMDriftMetric(
     alert_threshold=AlertThreshold.Above,
 )
 
-profile = LLMDriftProfile(
+profile = GenAIDriftProfile(
     config=GenAIDriftConfig(
         space="vantor",
         name="llm_metrics",
