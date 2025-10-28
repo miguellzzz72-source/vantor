@@ -10,7 +10,7 @@ use crate::util::{
 use potato_head::{Agent, Provider, Task, Workflow, WorkflowError};
 use pyo3::prelude::*;
 use vantor_state::app_state;
-use vantor_types::eval::LLMEvalMetric;
+use vantor_types::genai::eval::LLMEvalMetric;
 use serde::{Deserialize, Serialize};
 use std::collections::hash_map::Entry;
 use std::collections::HashMap;
