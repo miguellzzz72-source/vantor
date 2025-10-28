@@ -16,7 +16,7 @@ from vantor.alert import AlertThreshold, LLMAlertConfig, SpcAlertConfig
 from vantor.client import VantorClient
 from vantor.drift import (
     Drifter,
-    LLMDriftConfig,
+    GenAIDriftConfig,
     LLMDriftMetric,
     LLMDriftProfile,
     SpcDriftConfig,
@@ -120,7 +120,7 @@ def create_and_register_llm_drift_profile(
     name: str,
 ) -> LLMDriftProfile:
     # create drift config (usually associated with a model name, space name, version)
-    config = LLMDriftConfig(
+    config = GenAIDriftConfig(
         space="vantor",
         name=name,
         version="0.1.0",
