@@ -187,7 +187,7 @@ mod tests {
     use rand::Rng;
     use vantor_semver::VersionType;
     use vantor_settings::ObjectStorageSettings;
-    use vantor_types::llm::PaginationRequest;
+    use vantor_types::genai::PaginationRequest;
     use vantor_types::psi::{Bin, BinType, PsiDriftConfig, PsiFeatureDriftProfile};
     use vantor_types::spc::SpcDriftProfile;
     use vantor_types::*;
