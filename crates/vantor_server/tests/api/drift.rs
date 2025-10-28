@@ -17,8 +17,8 @@ use vantor_types::contracts::{DriftRequest, GetProfileRequest, ProfileStatusRequ
 use vantor_types::custom::{
     CustomDriftProfile, CustomMetric, CustomMetricAlertConfig, CustomMetricDriftConfig,
 };
-use vantor_types::llm::PaginationRequest;
-use vantor_types::llm::PaginationResponse;
+use vantor_types::genai::PaginationRequest;
+use vantor_types::genai::PaginationResponse;
 use vantor_types::psi::BinnedPsiFeatureMetrics;
 use vantor_types::psi::{PsiAlertConfig, PsiDriftConfig};
 use vantor_types::spc::SpcDriftFeatures;
@@ -403,7 +403,7 @@ fn test_llm_server_records() {
         version: VERSION.to_string(),
         time_interval: TimeInterval::FiveMinutes,
         max_data_points: 100,
-        drift_type: DriftType::LLM,
+        drift_type: DriftType::GenAI,
         ..Default::default()
     };
 

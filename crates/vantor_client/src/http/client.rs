@@ -288,7 +288,7 @@ impl PyVantorClient {
             DriftType::Custom => {
                 PyVantorClient::get_custom_binned_drift(py, &self.client.client, drift_request)
             }
-            DriftType::LLM => {
+            DriftType::GenAI => {
                 PyVantorClient::get_llm_metric_binned_drift(py, &self.client.client, drift_request)
             }
         }
