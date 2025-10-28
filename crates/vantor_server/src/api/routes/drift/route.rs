@@ -11,11 +11,11 @@ use vantor_auth::permission::UserPermissions;
 use vantor_drift::psi::PsiDrifter;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::traits::{
-    CustomMetricSqlLogic, LLMDriftSqlLogic, ProfileSqlLogic, SpcSqlLogic,
+    CustomMetricSqlLogic, GenAIDriftSqlLogic, ProfileSqlLogic, SpcSqlLogic,
 };
 use vantor_sql::PostgresClient;
 use vantor_types::{
-    llm::PaginationResponse,
+    genai::PaginationResponse,
     psi::{BinnedPsiFeatureMetrics, PsiDriftProfile},
     spc::SpcDriftFeatures,
     BinnedMetrics, DriftType, LLMDriftRecordPaginationRequest, LLMDriftServerRecord, ServerRecords,
