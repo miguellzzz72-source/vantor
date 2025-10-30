@@ -2,7 +2,7 @@ use vantor_types::contracts::{
     GetProfileRequest, ProfileRequest, ProfileStatusRequest, RegisteredProfileResponse,
     VantorResponse, VantorServerError,
 };
-
+use vantor_types::ListedProfile;
 use vantor_types::{DriftProfile, ListProfilesRequest};
 
 use axum::{
