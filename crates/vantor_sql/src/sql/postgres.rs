@@ -7,7 +7,6 @@ use crate::sql::error::SqlError;
 use vantor_settings::DatabaseSettings;
 use vantor_types::{RecordType, ServerRecords, ToDriftRecords};
 
-use vantor_types::traits::RecordExt;
 use sqlx::ConnectOptions;
 use sqlx::{postgres::PgConnectOptions, Pool, Postgres};
 use std::result::Result::Ok;
