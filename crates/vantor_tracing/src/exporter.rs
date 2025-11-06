@@ -11,6 +11,8 @@ use vantor_types::records::{MessageRecord, TraceServerRecord};
 #[derive(Debug)]
 pub struct VantorSpanExporter {
     pub space: String,
+    pub name: String,
+    pub version: String,
 }
 
 impl SpanExporter for VantorSpanExporter {
@@ -22,6 +24,8 @@ impl SpanExporter for VantorSpanExporter {
         let message_record = MessageRecord::TraceServerRecord(TraceServerRecord {
             request: req,
             space: self.space.clone(),
+            name: self.name.clone(),
+            version: self.version.clone(),
         });
         Ok(())
     }
