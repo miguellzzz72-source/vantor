@@ -1,7 +1,7 @@
 use flume::Sender;
 use vantor_auth::auth::AuthManager;
 use vantor_settings::VantorServerConfig;
-use vantor_types::{MessageRecord, ServerRecords};
+use vantor_types::MessageRecord;
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;
 
