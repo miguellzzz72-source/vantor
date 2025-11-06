@@ -8,7 +8,7 @@ pub mod redis_consumer {
     use redis::{Msg, RedisResult};
     use vantor_settings::RedisSettings;
     use vantor_sql::MessageHandler;
-    use vantor_types::{MessageRecord, ServerRecords};
+    use vantor_types::MessageRecord;
     use sqlx::{Pool, Postgres};
     use tokio::sync::watch;
     use tokio::task::JoinHandle;
