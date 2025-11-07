@@ -225,6 +225,25 @@ mod tests {
 
             DELETE
             FROM vantor.llm_drift;
+
+            DELETE
+            FROM vantor.traces;
+
+            DELETE
+            FROM vantor.spans;
+
+            DELETE
+            FROM vantor.trace_baggage;
+
+            # delete view
+            DROP VIEW IF EXISTS vantor.trace_summary
+
+            # delete function
+            DROP FUNCTION IF EXISTS vantor.get_trace_metrics
+
+            DROP FUNCTION IF EXISTS vantor.get_traces_paginated
+
+            DROP FUNCTION IF EXISTS vantor.get_trace_spans
             "#,
         )
         .fetch_all(pool)
