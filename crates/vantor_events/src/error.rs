@@ -188,9 +188,6 @@ pub enum PyEventError {
     #[error(transparent)]
     PyErr(#[from] pyo3::PyErr),
 
-    #[error("Invalid compressions type")]
-    InvalidCompressionTypeError,
-
     #[error(transparent)]
     TypeError(#[from] vantor_types::error::TypeError),
 
