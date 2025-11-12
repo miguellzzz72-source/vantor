@@ -5,8 +5,7 @@ use opentelemetry_sdk::{
     error::OTelSdkResult,
     trace::{SpanData, SpanExporter},
 };
-
-use vantor_types::records::TraceServerRecord;
+use vantor_types::TraceServerRecord;
 
 #[derive(Debug)]
 pub struct VantorSpanExporter {
