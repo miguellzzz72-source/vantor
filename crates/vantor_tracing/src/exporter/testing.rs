@@ -9,7 +9,7 @@ use opentelemetry_sdk::{
     trace::{SpanData, SpanExporter},
 };
 use pyo3::prelude::*;
-use vantor_types::{records::TraceServerRecord, TraceBaggageRecord, TraceRecord, TraceSpanRecord};
+use vantor_types::{TraceBaggageRecord, TraceRecord, TraceServerRecord, TraceSpanRecord};
 use std::sync::{Arc, RwLock};
 
 #[derive(Debug)]
