@@ -7,11 +7,11 @@ use axum::{
     routing::get,
     Json, Router,
 };
-use vantor_sql::sql::traits::AlertSqlLogic;
+use vantor_sql::sql::traits::TagSqlLogic;
 use vantor_sql::PostgresClient;
-use vantor_types::alert::Alerts;
-use vantor_types::contracts::{
-    DriftAlertRequest, VantorServerError, UpdateAlertResponse, UpdateAlertStatus,
+use vantor_types::TagRequest;
+use vantor_types::{
+    contracts::VantorServerError, InsertTagRequest, VantorResponse, TagsResponse,
 };
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
@@ -19,64 +19,51 @@ use tracing::error;
 
 pub async fn get_tags(
     State(data): State<Arc<AppState>>,
-    Query(params): Query<DriftAlertRequest>,
-) -> Result<Json<Alerts>, (StatusCode, Json<VantorServerError>)> {
-    let alerts = PostgresClient::get_drift_alerts(&data.db_pool, &params)
+    Query(params): Query<TagRequest>,
+) -> Result<Json<TagsResponse>, (StatusCode, Json<VantorServerError>)> {
+    let tags = PostgresClient::get_tags(&data.db_pool, &params.entity_type, &params.entity_id)
         .await
         .map_err(|e| {
-            error!("Failed to query drift alerts: {:?}", e);
+            error!("Failed to query tags: {:?}", e);
             (
                 StatusCode::INTERNAL_SERVER_ERROR,
-                Json(VantorServerError::query_alerts_error(e)),
+                Json(VantorServerError::query_tags_error(e)),
             )
         })?;
 
-    Ok(Json(Alerts {
-        alerts: alerts.clone(),
+    Ok(Json(TagsResponse { tags }))
+}
+
+pub async fn insert_tags(
+    State(data): State<Arc<AppState>>,
+    Json(body): Json<InsertTagRequest>,
+) -> Result<Json<VantorResponse>, (StatusCode, Json<VantorServerError>)> {
+    let tags = PostgresClient::insert_tag_batch(&data.db_pool, &body.tags)
+        .await
+        .map_err(|e| {
+            error!("Failed to insert tags: {:?}", e);
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(VantorServerError::insert_tags_error(e)),
+            )
+        })?;
+
+    Ok(Json(VantorResponse {
+        status: "success".to_string(),
+        message: format!("Inserted {} tags", tags.rows_affected()),
     }))
 }
 
-pub async fn update_alert_status(
-    State(data): State<Arc<AppState>>,
-    Json(body): Json<UpdateAlertStatus>,
-) -> Result<Json<UpdateAlertResponse>, (StatusCode, Json<VantorServerError>)> {
-    let query_result = PostgresClient::update_drift_alert_status(&data.db_pool, &body)
-        .await
-        .map_err(|e| {
-            error!("Failed to update drift alert status: {:?}", e);
-            (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(VantorServerError::new(format!(
-                    "Failed to update drift alert status: {e:?}"
-                ))),
-            )
-        })?;
-
-    if query_result.active == body.active {
-        Ok(Json(UpdateAlertResponse { updated: true }))
-    } else {
-        Err((
-            StatusCode::BAD_REQUEST,
-            Json(VantorServerError::new(format!(
-                "Failed to update drift alert status: {query_result:?}"
-            ))),
-        ))
-    }
-}
-
-pub async fn get_alert_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
+pub async fn get_tag_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
     let result = catch_unwind(AssertUnwindSafe(|| {
-        Router::new().route(
-            &format!("{prefix}/alerts"),
-            get(get_drift_alerts).put(update_alert_status),
-        )
+        Router::new().route(&format!("{prefix}/tags"), get(get_tags).post(insert_tags))
     }));
 
     match result {
         Ok(router) => Ok(router),
         Err(_) => {
             // panic
-            Err(anyhow::anyhow!("Failed to create drift router"))
+            Err(anyhow::anyhow!("Failed to create tag router"))
                 .context("Panic occurred while creating the router")
         }
     }
