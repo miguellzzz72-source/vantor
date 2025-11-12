@@ -4,9 +4,8 @@ use crate::sql::query::Queries;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use itertools::multiunzip;
-use vantor_types::sql::TraceFilters;
-use vantor_types::sql::TraceListItem;
-use vantor_types::{TraceBaggageRecord, TraceRecord, TraceSpan, TraceSpanRecord};
+use vantor_types::sql::{TraceFilters, TraceListItem, TraceSpan};
+use vantor_types::{TraceBaggageRecord, TraceRecord, TraceSpanRecord};
 use sqlx::{postgres::PgQueryResult, types::Json, Pool, Postgres};
 
 #[async_trait]
