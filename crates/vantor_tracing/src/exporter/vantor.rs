@@ -29,13 +29,15 @@ impl fmt::Debug for VantorSpanExporter {
 }
 
 impl VantorSpanExporter {
-    pub async fn new(
+    pub fn new(
         space: String,
         name: String,
         version: String,
         transport_config: TransportConfig,
     ) -> Result<Self, TraceError> {
-        let producer = RustVantorProducer::new(transport_config).await?;
+        let producer = vantor_state::block_on_safe(async {
+            RustVantorProducer::new(transport_config).await
+        })?;
         Ok(VantorSpanExporter {
             space,
             name,
