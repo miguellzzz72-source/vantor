@@ -62,7 +62,7 @@ impl SpanExporter for VantorSpanExporter {
         };
         let message = MessageRecord::TraceServerRecord(record);
         self.producer.publish(message).await.map_err(|e| {
-            let msg = format!("Failed to publish message to vantor: {}", e.to_string());
+            let msg = format!("Failed to publish message to vantor: {}", e);
             error!("{}", msg);
             OTelSdkError::InternalFailure(msg)
         })?;
