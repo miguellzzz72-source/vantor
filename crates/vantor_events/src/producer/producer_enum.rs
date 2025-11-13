@@ -14,7 +14,7 @@ pub use crate::producer::rabbitmq::RabbitMQConfig;
 use crate::queue::types::TransportConfig;
 
 use crate::error::EventError;
-use vantor_types::{MessageRecord, ServerRecords};
+use vantor_types::MessageRecord;
 use tracing::debug;
 
 #[derive(Clone)]
