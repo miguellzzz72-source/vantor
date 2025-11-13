@@ -7,7 +7,7 @@ use vantor_types::ServiceInfo;
 use vantor_events::producer::redis::{producer::redis_producer::RedisProducer, RedisConfig};
 use vantor_sql::sql::traits::SpcSqlLogic;
 use vantor_sql::PostgresClient;
-use vantor_types::{ServerRecord, ServerRecords, SpcServerRecord};
+use vantor_types::{MessageRecord, ServerRecord, ServerRecords, SpcServerRecord};
 use std::time::{Duration, Instant};
 use utils::TestHelper;
 
@@ -41,7 +41,10 @@ impl RedisMQSetup for TestHelper {
                 }
 
                 let server_records = ServerRecords { records };
-                producer.publish(server_records).await.unwrap();
+                producer
+                    .publish(MessageRecord::ServerRecords(server_records))
+                    .await
+                    .unwrap();
             }
         });
     }
