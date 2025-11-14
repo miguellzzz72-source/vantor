@@ -1,6 +1,4 @@
 import time
-
-import asyncio
 from fastapi.testclient import TestClient
 from vantor.client import DriftRequest, VantorClient, TimeInterval
 from vantor.types import DriftType
