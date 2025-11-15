@@ -1,6 +1,6 @@
 import time
 from fastapi.testclient import TestClient
-from vantor.client import DriftRequest, VantorClient, TimeInterval
+from vantor.client import DriftRequest, VantorClient, TimeInterval, TraceFilters
 from vantor.types import DriftType
 
 from tests.integration.api.conftest import PredictRequest
@@ -116,3 +116,8 @@ def test_api_http(http_vantor_server):
 
     # delete the drift_path
     drift_path.unlink()
+
+    # get traces
+    traces = vantor_client.get_paginated_traces(
+        TraceFilters(),
+    )
