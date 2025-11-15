@@ -1,7 +1,7 @@
 import pytest
 from pydantic import BaseModel
-from vantor.tracing import TestSpanExporter, get_tracer, init_tracer
 from vantor.mock import MockConfig
+from vantor.tracing import TestSpanExporter, get_tracer, init_tracer
 
 
 class ChatInput(BaseModel):

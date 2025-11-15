@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 from pathlib import Path
 from textwrap import dedent
@@ -12,7 +13,6 @@ from vantor import (  # type: ignore[attr-defined]
     Queue,
     VantorQueue,
 )
-import asyncio
 from vantor.alert import AlertThreshold, LLMAlertConfig, SpcAlertConfig
 from vantor.client import VantorClient
 from vantor.drift import (
@@ -26,15 +26,15 @@ from vantor.drift import (
 from vantor.llm import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import LLMRecord
-from vantor.util import FeatureMixin
 from vantor.tracing import (
+    BatchConfig,
     TestSpanExporter,
+    flush_tracer,
     get_tracer,
     init_tracer,
-    flush_tracer,
     shutdown_tracer,
-    BatchConfig,
 )
+from vantor.util import FeatureMixin
 
 logger = RustyLogger.get_logger(
     LoggingConfig(log_level=LogLevel.Info),
