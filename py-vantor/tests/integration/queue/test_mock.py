@@ -3,7 +3,8 @@ import tempfile
 from pathlib import Path
 
 import pandas as pd
-from vantor.client import HTTPConfig, VantorClient
+from vantor.transport import HTTPConfig
+from vantor.client import VantorClient
 from vantor.drift import Drifter, PsiDriftConfig
 from vantor.mock import MockConfig
 from vantor.queue import Feature, Features, VantorQueue
@@ -34,7 +35,10 @@ def test_mock_config(
     records = pandas_dataframe.to_dict(orient="records")
     for record in records[:10]:
         features = Features(
-            features=[Feature.float(column_name, record[column_name]) for column_name in pandas_dataframe.columns]
+            features=[
+                Feature.float(column_name, record[column_name])
+                for column_name in pandas_dataframe.columns
+            ]
         )
         # 3. Send records to Vantor
         queue["a"].insert(features)

@@ -8,10 +8,10 @@ import pandas as pd
 from vantor.client import (
     BinnedPsiFeatureMetrics,
     DriftRequest,
-    HTTPConfig,
     VantorClient,
     TimeInterval,
 )
+from vantor.transport import HTTPConfig
 from vantor.drift import Drifter, PsiDriftConfig
 from vantor.queue import Features, VantorQueue
 from vantor.types import DriftType
