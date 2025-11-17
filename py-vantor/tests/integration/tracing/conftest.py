@@ -1,5 +1,7 @@
 # type: ignore
 
+from datetime import datetime, timedelta
+
 import pytest
 import requests
 from vantor.mock import VantorTestServer
@@ -11,7 +13,6 @@ from vantor.tracing import (
     init_tracer,
     shutdown_tracer,
 )
-from datetime import datetime, timedelta
 
 
 @pytest.fixture()
