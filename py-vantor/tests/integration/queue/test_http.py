@@ -11,9 +11,9 @@ from vantor.client import (
     VantorClient,
     TimeInterval,
 )
-from vantor.transport import HTTPConfig
 from vantor.drift import Drifter, PsiDriftConfig
 from vantor.queue import Features, VantorQueue
+from vantor.transport import HTTPConfig
 from vantor.types import DriftType
 
 semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 100)}"

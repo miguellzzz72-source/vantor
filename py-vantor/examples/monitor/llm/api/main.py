@@ -3,10 +3,10 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from vantor.transport import HTTPConfig
 from vantor.llm import Agent, Prompt
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import LLMRecord, Queue, VantorQueue
+from vantor.transport import HTTPConfig
 
 from .assets.prompts import prompt_state
 from .models import Answer, Question
