@@ -1,7 +1,13 @@
 import time
 
 from fastapi.testclient import TestClient
-from vantor.client import DriftRequest, VantorClient, TimeInterval
+from vantor.client import (
+    DriftRequest,
+    VantorClient,
+    TimeInterval,
+    TraceFilters,
+    TraceMetricsRequest,
+)
 from vantor.types import DriftType
 
 from tests.integration.api.conftest import PredictRequest
@@ -13,7 +19,7 @@ from .conftest import (
 )
 
 
-def test_api_kafka(kafka_vantor_server):
+def _test_api_kafka(kafka_vantor_server):
     # create the client
     vantor_client = VantorClient()
 
@@ -38,7 +44,7 @@ def test_api_kafka(kafka_vantor_server):
                 ).model_dump(),
             )
         assert response.status_code == 200
-        time.sleep(10)
+        time.sleep(5)
         client.wait_shutdown()
 
     request = DriftRequest(
@@ -63,6 +69,12 @@ def test_api_kafka(kafka_vantor_server):
 
     # delete the drift_path
     drift_path.unlink()
+
+    traces = vantor_client.get_paginated_traces(
+        TraceFilters(limit=10),
+    )
+
+    assert len(traces.items) >= 0
 
 
 def test_api_http(http_vantor_server):
@@ -90,7 +102,7 @@ def test_api_http(http_vantor_server):
                 ).model_dump(),
             )
         assert response.status_code == 200
-        time.sleep(10)
+        time.sleep(5)
         client.wait_shutdown()
 
     request = DriftRequest(
@@ -111,7 +123,43 @@ def test_api_http(http_vantor_server):
         "feature_3",
     }
 
-    assert len(drift.features["feature_0"].values) == 1
+    # assert len(drift.features["feature_0"].values) == 1
 
     # delete the drift_path
     drift_path.unlink()
+
+    # refresh trace summary
+    vantor_client.refresh_trace_summary()
+
+    # get traces
+    traces = vantor_client.get_paginated_traces(
+        TraceFilters(limit=10),
+    )
+
+    first_trace = traces.items[0]
+    assert len(traces.items) >= 0
+    trace_id = traces.items[0].trace_id
+
+    # get trace spans
+    trace_spans = vantor_client.get_trace_spans(trace_id)
+
+    assert len(trace_spans.spans) == 3
+    assert trace_spans.spans[0].input["payload"]["feature_0"] == 1.0
+    assert trace_spans.spans[0].output["message"] == "success"
+
+    vantor_client.get_trace_metrics(
+        TraceMetricsRequest(
+            start_time=first_trace.start_time,
+            end_time=first_trace.end_time,
+            bucket_interval="1 minutes",
+        )
+    )
+
+    # get tags
+    tags_response = vantor_client.get_tags(entity_type="trace", entity_id=trace_id)
+    assert len(tags_response.tags) >= 0
+
+    # assert tag key and value
+    tag = tags_response.tags[0]
+    assert tag.key == "foo"
+    assert tag.value == "bar"

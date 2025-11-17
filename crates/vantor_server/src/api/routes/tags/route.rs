@@ -9,9 +9,9 @@ use axum::{
 };
 use vantor_sql::sql::traits::TagSqlLogic;
 use vantor_sql::PostgresClient;
-use vantor_types::TagRequest;
+use vantor_types::TagsRequest;
 use vantor_types::{
-    contracts::VantorServerError, InsertTagRequest, VantorResponse, TagsResponse,
+    contracts::VantorServerError, InsertTagsRequest, VantorResponse, TagsResponse,
 };
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
@@ -19,7 +19,7 @@ use tracing::error;
 
 pub async fn get_tags(
     State(data): State<Arc<AppState>>,
-    Query(params): Query<TagRequest>,
+    Query(params): Query<TagsRequest>,
 ) -> Result<Json<TagsResponse>, (StatusCode, Json<VantorServerError>)> {
     let tags = PostgresClient::get_tags(&data.db_pool, &params.entity_type, &params.entity_id)
         .await
@@ -36,7 +36,7 @@ pub async fn get_tags(
 
 pub async fn insert_tags(
     State(data): State<Arc<AppState>>,
-    Json(body): Json<InsertTagRequest>,
+    Json(body): Json<InsertTagsRequest>,
 ) -> Result<Json<VantorResponse>, (StatusCode, Json<VantorServerError>)> {
     let tags = PostgresClient::insert_tag_batch(&data.db_pool, &body.tags)
         .await
