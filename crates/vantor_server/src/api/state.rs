@@ -1,7 +1,7 @@
 use flume::Sender;
 use vantor_auth::auth::AuthManager;
 use vantor_settings::VantorServerConfig;
-use vantor_types::ServerRecords;
+use vantor_types::MessageRecord;
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;
 
@@ -12,7 +12,7 @@ pub struct AppState {
     pub auth_manager: AuthManager,
     pub task_manager: TaskManager,
     pub config: Arc<VantorServerConfig>,
-    pub http_consumer_tx: Sender<ServerRecords>,
+    pub http_consumer_tx: Sender<MessageRecord>,
 }
 
 impl AppState {
