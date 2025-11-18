@@ -4,9 +4,6 @@ from .. import queue  # noqa: F401
 
 VantorQueue = queue.VantorQueue
 Queue = queue.Queue
-KafkaConfig = queue.KafkaConfig
-RabbitMQConfig = queue.RabbitMQConfig
-RedisConfig = queue.RedisConfig
 SpcServerRecord = queue.SpcServerRecord
 PsiServerRecord = queue.PsiServerRecord
 CustomMetricServerRecord = queue.CustomMetricServerRecord
@@ -24,9 +21,6 @@ LLMRecord = queue.LLMRecord
 __all__ = [
     "VantorQueue",
     "Queue",
-    "KafkaConfig",
-    "RabbitMQConfig",
-    "RedisConfig",
     "SpcServerRecord",
     "PsiServerRecord",
     "CustomMetricServerRecord",

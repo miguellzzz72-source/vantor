@@ -1,0 +1,37 @@
+[package]
+name = "vantor-tracing"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+
+authors = [
+  "João <miguellzzz72-source@users.noreply.github.com>"
+]
+
+license = "MIT"
+description = "Helper crate for tracing instrumentation"
+
+[dependencies]
+chrono = { workspace = true }
+opentelemetry = { workspace = true }
+opentelemetry-stdout = { workspace = true }
+opentelemetry_sdk = { workspace = true }
+opentelemetry-otlp = { workspace = true }
+opentelemetry-proto = { workspace = true }
+potato-head = { workspace = true }
+pyo3 = { workspace = true }
+pyo3-async-runtimes = { workspace = true }
+vantor-events = { workspace = true }
+vantor-settings = { workspace = true }
+vantor-state = { workspace = true }
+vantor-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true

@@ -32,7 +32,7 @@ use vantor_events::consumer::redis::RedisConsumerManager;
 
 use vantor_events::consumer::http::consumer::HttpConsumerManager;
 use vantor_settings::events::HttpConsumerSettings;
-use vantor_types::ServerRecords;
+use vantor_types::MessageRecord;
 
 use crate::api::task_manager::TaskManager;
 
@@ -40,7 +40,7 @@ pub struct VantorSetupComponents {
     pub server_config: Arc<VantorServerConfig>,
     pub db_pool: Pool<Postgres>,
     pub task_manager: TaskManager,
-    pub http_consumer_tx: Sender<ServerRecords>,
+    pub http_consumer_tx: Sender<MessageRecord>,
 }
 
 impl VantorSetupComponents {
@@ -252,6 +252,7 @@ impl VantorSetupComponents {
     }
 
     /// Get that database going!
+    #[instrument(skip_all)]
     async fn setup_database(db_settings: &DatabaseSettings) -> AnyhowResult<Pool<Postgres>> {
         let db_pool = PostgresClient::create_db_pool(db_settings)
             .await
