@@ -1,7 +1,7 @@
 # type: ignore
 
 from .alert import CustomMetricAlertConfig, PsiAlertConfig, SpcAlertConfig
-from .client import HTTPConfig, VantorClient
+from .client import VantorClient
 from .drift import (
     CustomDriftProfile,
     CustomMetric,
@@ -14,17 +14,8 @@ from .drift import (
 )
 from .evaluate import LLMEvalMetric, LLMEvalRecord, LLMEvalResults, evaluate_llm
 from .profile import DataProfile, DataProfiler
-from .queue import (
-    Feature,
-    Features,
-    KafkaConfig,
-    Metric,
-    Metrics,
-    Queue,
-    RabbitMQConfig,
-    RedisConfig,
-    VantorQueue,
-)
+from .queue import Feature, Features, Metric, Metrics, Queue, VantorQueue
+from .transport import HTTPConfig, KafkaConfig, RabbitMQConfig, RedisConfig
 from .types import CommonCrons
 
 __all__ = [

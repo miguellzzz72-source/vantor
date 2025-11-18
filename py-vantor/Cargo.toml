@@ -20,6 +20,7 @@ potato-head = { workspace = true, features = ["mock"] }
 vantor-client = { workspace = true }
 vantor-server = { workspace = true , optional = true, features = ["kafka", "rabbitmq", "redis_events"] }
 vantor-mocks = { workspace = true}
+vantor-tracing = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true,  optional = true }
 tracing-subscriber = { workspace = true }
