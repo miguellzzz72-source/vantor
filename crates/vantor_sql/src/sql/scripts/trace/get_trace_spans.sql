@@ -15,5 +15,7 @@ SELECT
     depth,
     path,
     root_span_id,
+    input,
+    output,
     span_order
 FROM vantor.get_trace_spans($1);

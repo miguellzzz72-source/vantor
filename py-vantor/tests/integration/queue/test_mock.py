@@ -3,10 +3,11 @@ import tempfile
 from pathlib import Path
 
 import pandas as pd
-from vantor.client import HTTPConfig, VantorClient
+from vantor.client import VantorClient
 from vantor.drift import Drifter, PsiDriftConfig
 from vantor.mock import MockConfig
 from vantor.queue import Feature, Features, VantorQueue
+from vantor.transport import HTTPConfig
 
 semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 100)}"
 
