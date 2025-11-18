@@ -8,12 +8,12 @@ import pandas as pd
 from vantor.client import (
     BinnedPsiFeatureMetrics,
     DriftRequest,
-    HTTPConfig,
     VantorClient,
     TimeInterval,
 )
 from vantor.drift import Drifter, PsiDriftConfig
 from vantor.queue import Features, VantorQueue
+from vantor.transport import HTTPConfig
 from vantor.types import DriftType
 
 semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 100)}"
