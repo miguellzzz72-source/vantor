@@ -9,22 +9,27 @@ lints:
 # build for kafka
 .PHONY: build.kafka
 build.kafka:
-	docker compose down
+	docker compose down -v
 	docker compose up -d --build init-kafka --wait
 
 # For tests that need postgres
 .PHONY: build.sql
 build.sql:
-	docker compose down
+	docker compose down -v
 	docker compose up --build postgres --wait
-	
+
 .PHONY: test.sql
 test.sql:
-	cargo test -p vantor-sql test_postgres -- --nocapture --test-threads=1
+	cargo test -p vantor-sql test_postgres --all-features -- --nocapture --test-threads=1
 
 .PHONY: test.server
 test.server:
-	cargo test -p vantor-server --all-features -- --nocapture --test-threads=1 --skip test_storage_integration_cloud
+	cargo test -p vantor-server --all-features -- --nocapture --test-threads=1 --skip test_storage_integration_cloud --skip test_data_archive_llm
+
+.PHONY: test.server.archive.llm
+test.server.archive.llm:
+	cargo test -p vantor-server test_data_archive_llm --all-features -- --nocapture --test-threads=1
+
 
 .PHONY: test.server.cloud
 test.server.cloud: build.all_backends
@@ -35,12 +40,17 @@ test.drift.executor:
 	cargo test -p vantor-drift test_drift_executor --all-features -- --nocapture --test-threads=1
 
 .PHONY: test.needs_sql
-test.needs_sql: test.sql test.server test.drift.executor
+test.needs_sql: test.sql test.server test.server.archive.llm test.drift.executor
 
 #### Unit tests
 .PHONY: test.types
 test.types:
-	cargo test -p vantor-types -- --nocapture --test-threads=1
+	cargo test -p vantor-types --all-features -- --nocapture --test-threads=1
+
+#### LLM profile tests
+.PHONY: test.llm
+test.llm:
+	cargo test -p vantor-types test_llm --all-features -- --nocapture --test-threads=1
 
 .PHONY: test.dispatch
 test.dispatch:
@@ -72,13 +82,17 @@ test.events: test.kafka_events test.rabbitmq_events
 test.dataframe:
 	cargo test -p vantor-dataframe -- --nocapture --test-threads=1
 
+.PHONY: test.agents
+test.agents:
+	cargo test -p vantor-llm --all-features -- --nocapture --test-threads=1
+
 .PHONY: test
 test: build.all_backends test.needs_sql test.unit build.shutdown
 
 ###### Server tests
 .PHONY: build.all_backends
 build.all_backends:
-	docker compose down
+	docker compose down -v
 	docker compose up --build server-backends --wait
 
 .PHONE: start.server
@@ -91,7 +105,7 @@ start.server: stop.server build.all_backends
 
 .PHONY: build.shutdown_backends
 build.shutdown:
-	docker compose down
+	docker compose down -v
 
 .PHONE: stop.server
 stop.server:

@@ -16,10 +16,12 @@ chrono = { workspace = true }
 reqwest = { workspace = true}
 vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, default-features = false }
+vantor-evaluate = { workspace = true }
 vantor-events = { workspace = true, features = ["kafka-vendored", "rabbitmq", "redis_events"], default-features = false }
 vantor-observability = { workspace = true }
 vantor-profile = { workspace = true }
 vantor-settings = { workspace = true }
+vantor-state = { workspace = true }
 vantor-types = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }

@@ -5,13 +5,18 @@ use axum::{
     http::{header, Request, StatusCode},
 };
 
+use crate::common::VERSION;
+use http_body_util::BodyExt;
 use vantor_drift::spc::SpcMonitor;
-use vantor_types::spc::SpcAlertConfig;
-use vantor_types::spc::SpcDriftConfig;
-use vantor_types::DriftType;
-
-use vantor_types::contracts::{GetProfileRequest, ProfileRequest, ProfileStatusRequest};
-
+use vantor_types::custom::CustomMetricDriftConfig;
+use vantor_types::{
+    contracts::{GetProfileRequest, ProfileStatusRequest},
+    ListProfilesRequest,
+};
+use vantor_types::{custom::CustomDriftProfile, spc::SpcAlertConfig};
+use vantor_types::{custom::CustomMetric, spc::SpcDriftConfig, AlertThreshold};
+use vantor_types::{custom::CustomMetricAlertConfig, ListedProfile};
+use vantor_types::{DriftType, RegisteredProfileResponse};
 #[tokio::test]
 async fn test_create_spc_profile() {
     let helper = TestHelper::new(false, false).await.unwrap();
@@ -34,12 +39,7 @@ async fn test_create_spc_profile() {
         .create_2d_drift_profile(&features, &array.view(), &config.unwrap())
         .unwrap();
 
-    let request = ProfileRequest {
-        space: profile.config.space.clone(),
-        profile: profile.model_dump_json(),
-        drift_type: DriftType::Spc,
-    };
-
+    let request = profile.create_profile_request().unwrap();
     let body = serde_json::to_string(&request).unwrap();
 
     let request = Request::builder()
@@ -59,11 +59,7 @@ async fn test_create_spc_profile() {
 
     assert_eq!(profile.config.sample_size, 100);
 
-    let request = ProfileRequest {
-        space: profile.config.space.clone(),
-        profile: profile.model_dump_json(),
-        drift_type: DriftType::Spc,
-    };
+    let request = profile.create_profile_request().unwrap();
 
     let body = serde_json::to_string(&request).unwrap();
 
@@ -123,4 +119,94 @@ async fn test_create_spc_profile() {
 
     //assert response
     assert_eq!(response.status(), StatusCode::OK);
+}
+
+#[tokio::test]
+async fn test_profile_versions() {
+    let helper = TestHelper::new(false, false).await.unwrap();
+    let metrics = CustomMetric::new("mae", 10.0, AlertThreshold::Below, None).unwrap();
+    let alert_config = CustomMetricAlertConfig::default();
+    let config =
+        CustomMetricDriftConfig::new(SPACE, NAME, VERSION, 25, alert_config, None).unwrap();
+    let profile = CustomDriftProfile::new(config, vec![metrics]).unwrap();
+
+    let request = profile.create_profile_request().unwrap();
+    let body = serde_json::to_string(&request).unwrap();
+
+    let request = Request::builder()
+        .uri("/vantor/profile")
+        .method("POST")
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(body))
+        .unwrap();
+
+    let response = helper.send_oneshot(request).await;
+
+    //assert response
+    assert_eq!(response.status(), StatusCode::OK);
+    // deserialise for RegisteredProfileResponse
+
+    let body = response.into_body().collect().await.unwrap().to_bytes();
+
+    let results: RegisteredProfileResponse = serde_json::from_slice(&body).unwrap();
+
+    assert_eq!(results.version, "1.0.0");
+
+    // do it again
+    let metrics = CustomMetric::new("mae", 10.0, AlertThreshold::Below, None).unwrap();
+    let alert_config = CustomMetricAlertConfig::default();
+    let config =
+        CustomMetricDriftConfig::new(SPACE, NAME, VERSION, 25, alert_config, None).unwrap();
+    let profile = CustomDriftProfile::new(config, vec![metrics]).unwrap();
+
+    let mut request = profile.create_profile_request().unwrap();
+    request.active = true;
+    request.deactivate_others = true;
+    let body = serde_json::to_string(&request).unwrap();
+
+    let request = Request::builder()
+        .uri("/vantor/profile")
+        .method("POST")
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(body))
+        .unwrap();
+
+    let response = helper.send_oneshot(request).await;
+
+    //assert response
+    assert_eq!(response.status(), StatusCode::OK);
+    // deserialise for RegisteredProfileResponse
+
+    let body = response.into_body().collect().await.unwrap().to_bytes();
+
+    let results: RegisteredProfileResponse = serde_json::from_slice(&body).unwrap();
+
+    assert_eq!(results.version, "1.1.0");
+    assert!(results.active);
+
+    // list profiles
+    let list_request = ListProfilesRequest {
+        space: SPACE.to_string(),
+        name: NAME.to_string(),
+        version: results.version,
+    };
+
+    let request = Request::builder()
+        .uri("/vantor/profiles")
+        .method("POST")
+        .header(header::CONTENT_TYPE, "application/json")
+        .body(Body::from(serde_json::to_string(&list_request).unwrap()))
+        .unwrap();
+
+    let response = helper.send_oneshot(request).await;
+
+    //assert response
+    assert_eq!(response.status(), StatusCode::OK);
+
+    let body = response.into_body().collect().await.unwrap().to_bytes();
+
+    let results: Vec<ListedProfile> = serde_json::from_slice(&body).unwrap();
+
+    assert_eq!(results.len(), 1);
+    assert!(results[0].active);
 }

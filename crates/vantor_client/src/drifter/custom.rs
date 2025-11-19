@@ -13,12 +13,7 @@ impl CustomDrifter {
         &mut self,
         config: CustomMetricDriftConfig,
         comparison_metrics: Vec<CustomMetric>,
-        vantor_version: Option<String>,
     ) -> Result<CustomDriftProfile, DriftError> {
-        Ok(CustomDriftProfile::new(
-            config,
-            comparison_metrics,
-            vantor_version,
-        )?)
+        Ok(CustomDriftProfile::new(config, comparison_metrics)?)
     }
 }

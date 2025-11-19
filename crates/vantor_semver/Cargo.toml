@@ -1,0 +1,16 @@
+[package]
+name = "vantor-semver"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+license = "MIT"
+description = "Vantor semver logic"
+
+[lib]
+doctest = false
+
+[dependencies]
+pyo3 = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }

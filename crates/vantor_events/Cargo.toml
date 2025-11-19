@@ -23,17 +23,21 @@ ndarray = { workspace = true }
 pyo3 = { workspace = true }
 reqwest = { workspace = true }
 rusty-logging = { workspace = true }
+rand = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 vantor-drift = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-sql = { workspace = true, optional = true }
+vantor-state = { workspace = true }
 vantor-types = { workspace = true }
 sqlx = { workspace = true, optional = true }
 time = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true }
 tokio-stream = { workspace = true }
+tokio-util = { workspace = true }
+
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 
@@ -47,6 +51,7 @@ rdkafka = { version = "0.*", features = ["cmake-build", "ssl-vendored"] , option
 
 [dev-dependencies]
 ndarray-rand = { workspace = true }
+potato-head = { workspace = true, features = ["mock"] }
 
 [features]
 default = ["sql"]
