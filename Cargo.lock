@@ -5735,6 +5735,7 @@ dependencies = [
  "vantor-settings",
  "vantor-sql",
  "vantor-types",
+ "semver",
  "serde",
  "serde_json",
  "sqlx",
