@@ -1,8 +1,9 @@
 use vantor_types::contracts::{
-    GetProfileRequest, ProfileRequest, ProfileStatusRequest, VantorResponse, VantorServerError,
+    GetProfileRequest, ProfileRequest, ProfileStatusRequest, RegisteredProfileResponse,
+    VantorResponse, VantorServerError,
 };
-
-use vantor_types::DriftProfile;
+use vantor_types::ListedProfile;
+use vantor_types::{DriftProfile, ListProfilesRequest};
 
 use axum::{
     extract::{Query, State},
@@ -30,7 +31,7 @@ pub async fn insert_drift_profile(
     State(data): State<Arc<AppState>>,
     Extension(perms): Extension<UserPermissions>,
     Json(request): Json<ProfileRequest>,
-) -> Result<Json<VantorResponse>, (StatusCode, Json<VantorServerError>)> {
+) -> Result<Json<RegisteredProfileResponse>, (StatusCode, Json<VantorServerError>)> {
     if !perms.has_write_permission(&request.space) {
         return Err((
             StatusCode::FORBIDDEN,
@@ -58,13 +59,49 @@ pub async fn insert_drift_profile(
         }
     };
 
-    match PostgresClient::insert_drift_profile(&data.db_pool, &body).await {
-        Ok(_) => Ok(Json(VantorResponse {
+    // get versions
+    let base_args = body.get_base_args();
+
+    let version = match PostgresClient::get_next_profile_version(
+        &data.db_pool,
+        &base_args,
+        request.version_request.version_type,
+        request.version_request.pre_tag,
+        request.version_request.build_tag,
+    )
+    .await
+    {
+        Ok(version) => version,
+        Err(e) => {
+            error!("Failed to get next profile version: {:?}", e);
+            return Err((
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(VantorServerError::new(format!(
+                    "Failed to get next profile version: {e:?}",
+                ))),
+            ));
+        }
+    };
+
+    match PostgresClient::insert_drift_profile(
+        &data.db_pool,
+        &body,
+        &base_args,
+        &version,
+        &request.active,
+        &request.deactivate_others,
+    )
+    .await
+    {
+        Ok(_) => Ok(Json(RegisteredProfileResponse {
+            space: base_args.space,
+            name: base_args.name,
+            version: version.to_string(),
             status: "success".to_string(),
-            message: "Drift profile inserted successfully".to_string(),
+            active: request.active,
         })),
         Err(e) => {
-            error!("Failed to insert monitor profile: {:?}", e);
+            error!("Failed to insert drift profile: {:?}", e);
 
             Err((
                 StatusCode::INTERNAL_SERVER_ERROR,
@@ -186,6 +223,54 @@ pub async fn get_profile(
         }
     }
 }
+
+/// Retrieve a drift profile from the database
+///
+/// # Arguments
+///
+/// * `data` - Arc<AppState> - Application state
+/// * `params` - Query<ServiceInfo> - Query parameters
+///
+/// # Returns
+///
+/// * `Result<impl IntoResponse, (StatusCode, Json<serde_json::Value>)>` - Result of the request
+#[instrument(skip_all)]
+#[axum::debug_handler]
+pub async fn list_profiles(
+    State(data): State<Arc<AppState>>,
+    Extension(perms): Extension<UserPermissions>,
+    Json(request): Json<ListProfilesRequest>,
+) -> Result<Json<Vec<ListedProfile>>, (StatusCode, Json<VantorServerError>)> {
+    if !perms.has_read_permission(&request.space) {
+        return Err((
+            StatusCode::FORBIDDEN,
+            Json(VantorServerError::permission_denied()),
+        ));
+    }
+
+    let profile_value = match PostgresClient::list_drift_profiles(&data.db_pool, &request).await {
+        Ok(profiles) => {
+            if profiles.is_empty() {
+                return Err((
+                    StatusCode::NOT_FOUND,
+                    Json(VantorServerError::new(
+                        "No drift profiles found".to_string(),
+                    )),
+                ));
+            }
+            profiles
+        }
+        Err(e) => {
+            error!("Failed to query drift profiles: {:?}", e);
+            return Err((
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(VantorServerError::query_profile_error(e)),
+            ));
+        }
+    };
+
+    Ok(Json(profile_value))
+}
 /// Update drift profile status
 ///
 /// # Arguments
@@ -248,6 +333,7 @@ pub async fn get_profile_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
                 &format!("{prefix}/profile/status"),
                 put(update_drift_profile_status),
             )
+            .route(&format!("{prefix}/profiles"), post(list_profiles))
     }));
 
     match result {

@@ -1,0 +1,29 @@
+[package]
+name = "vantor-evaluate"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+description = "LLM Evaluation logic for Vantor"
+
+[lib]
+doctest = false
+
+[dependencies]
+vantor-profile = { workspace = true }
+vantor-state = { workspace = true }
+vantor-types = { workspace = true }
+itertools = { workspace = true }
+ndarray = { workspace = true }
+num-traits = { workspace = true }
+pyo3 = { workspace = true }
+potato-head = { workspace = true }
+linfa = { workspace = true }
+linfa-clustering = { workspace = true }
+linfa-reduction = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+simsimd = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }

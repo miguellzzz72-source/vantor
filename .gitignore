@@ -85,3 +85,8 @@ py-vantor/python/vantor/client/_client.pyi
 py-vantor/python/vantor/profile/_profile.pyi
 py-vantor/python/vantor/types/_types.pyi
 py-vantor/python/vantor/drift/_drift.pyi
+py-vantor/python/vantor/llm/_llm.pyi
+py-vantor/python/vantor/llm/openai/_openai.pyi
+py-vantor/python/vantor/llm/gemini/_gemini.pyi
+py-vantor/python/vantor/evaluate/_evaluate.pyi
+
