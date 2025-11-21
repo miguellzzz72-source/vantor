@@ -2,11 +2,11 @@
 from .. import types
 
 CommonCrons = types.CommonCrons
-DataType = types.DataType
+DataType = types.VantorDataType
 DriftType = types.DriftType
 
 __all__ = [
     "DriftType",
     "CommonCrons",
-    "DataType",
+    "VantorDataType",
 ]

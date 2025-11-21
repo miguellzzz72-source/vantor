@@ -26,12 +26,12 @@ class CommonCrons:
     def get_next(self) -> str:
         """Return the next cron time"""
 
-class DataType:
-    Pandas: "DataType"
-    Polars: "DataType"
-    Numpy: "DataType"
-    Arrow: "DataType"
-    LLM: "DataType"
+class VantorDataType:
+    Pandas: "VantorDataType"
+    Polars: "VantorDataType"
+    Numpy: "VantorDataType"
+    Arrow: "VantorDataType"
+    LLM: "VantorDataType"
 
 class CompressionType:
     NA: "CompressionType"
