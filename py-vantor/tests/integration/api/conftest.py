@@ -23,7 +23,7 @@ from vantor.drift import (
     SpcDriftConfig,
     SpcDriftProfile,
 )
-from vantor.llm import Agent, Prompt, Provider, Score
+from vantor.genai import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import LLMRecord
 from vantor.tracing import (

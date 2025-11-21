@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict
-from vantor.llm import Agent, Prompt, Provider
-from vantor.llm.google import GeminiSettings, GenerationConfig, ThinkingConfig
+from vantor.genai import Agent, Prompt, Provider
+from vantor.genai.google import GeminiSettings, GenerationConfig, ThinkingConfig
 
 # take user input and reformulate it into a question for the LLM
 reformulation_template = """

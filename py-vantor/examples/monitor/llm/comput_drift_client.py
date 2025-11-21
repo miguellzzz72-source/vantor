@@ -3,7 +3,7 @@
 
 from vantor.alert import AlertThreshold
 from vantor.drift import Drifter, LLMDriftConfig, LLMDriftMetric, LLMDriftProfile
-from vantor.llm import Agent, Prompt, Provider, Score
+from vantor.genai import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import LLMRecord
 
