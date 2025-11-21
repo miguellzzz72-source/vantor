@@ -1,1 +1,1 @@
-::: vantor._vantor
+::: vantor.stubs
