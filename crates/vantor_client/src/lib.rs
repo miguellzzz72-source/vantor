@@ -80,3 +80,12 @@ pub use vantor_evaluate::{
     llm::{async_evaluate_llm, evaluate_llm, workflow_from_eval_metrics},
     types::{EvaluationConfig, LLMEvalRecord, LLMEvalResults, LLMEvalTaskResult},
 };
+pub use vantor_tracing::exporter::{
+    processor::BatchConfig, GrpcSpanExporter, HttpSpanExporter, StdoutSpanExporter,
+    TestSpanExporter,
+};
+pub use vantor_tracing::tracer::*;
+pub use vantor_tracing::utils::{
+    get_function_type, ExportConfig, FunctionType, GrpcConfig, OtelHttpConfig, OtelProtocol,
+    SpanKind,
+};
