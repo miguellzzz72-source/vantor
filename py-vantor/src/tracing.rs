@@ -1,13 +1,9 @@
 use pyo3::prelude::*;
-use vantor_client::{TraceBaggageRecord, TraceRecord, TraceSpanRecord};
-use vantor_tracing::exporter::processor::BatchConfig;
-use vantor_tracing::exporter::{
-    GrpcSpanExporter, HttpSpanExporter, StdoutSpanExporter, TestSpanExporter,
-};
-use vantor_tracing::tracer::*;
-use vantor_tracing::utils::{
-    get_function_type, ExportConfig, FunctionType, GrpcConfig, OtelHttpConfig, OtelProtocol,
-    SpanKind,
+use vantor_client::{
+    flush_tracer, get_function_type, init_tracer, shutdown_tracer, ActiveSpan, BaseTracer,
+    BatchConfig, ExportConfig, FunctionType, GrpcConfig, GrpcSpanExporter, HttpSpanExporter,
+    OtelHttpConfig, OtelProtocol, SpanKind, StdoutSpanExporter, TestSpanExporter,
+    TraceBaggageRecord, TraceRecord, TraceSpanRecord,
 };
 
 pub fn add_tracing_module(m: &Bound<'_, PyModule>) -> PyResult<()> {

@@ -22,6 +22,7 @@ vantor-observability = { workspace = true }
 vantor-profile = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-state = { workspace = true }
+vantor-tracing = { workspace = true }
 vantor-types = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
