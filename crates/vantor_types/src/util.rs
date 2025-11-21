@@ -560,7 +560,7 @@ pub trait ValidateAlertConfig {
     }
 }
 
-#[pyclass(eq)]
+#[pyclass(eq, name = "VantorDataType")]
 #[derive(PartialEq, Debug)]
 pub enum DataType {
     Pandas,

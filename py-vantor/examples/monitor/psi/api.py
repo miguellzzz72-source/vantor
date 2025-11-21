@@ -7,18 +7,13 @@ import pandas as pd
 import uvicorn
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
-from vantor import (  # type: ignore
-    CommonCrons,
-    Drifter,
-    Feature,
-    Features,
-    HTTPConfig,
-    PsiAlertConfig,
-    PsiDriftConfig,
-    VantorClient,
-    VantorQueue,
-)
+from vantor.alert import PsiAlertConfig
+from vantor.client import VantorClient
+from vantor.drift import Drifter, PsiDriftConfig
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
+from vantor.queue import Feature, Features, VantorQueue
+from vantor.transport import HttpConfig
+from vantor.types import CommonCrons
 from vantor.util import FeatureMixin
 
 logger = RustyLogger.get_logger(
@@ -113,7 +108,7 @@ if __name__ == "__main__":
     profile_path = create_psi_profile()
 
     # Setup the FastAPI app
-    config = HTTPConfig()
+    config = HttpConfig()
 
     # Setup api lifespan
     @asynccontextmanager

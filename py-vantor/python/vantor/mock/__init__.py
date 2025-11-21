@@ -1,8 +1,9 @@
-# type: ignore
-from .. import mock
+# mypy: disable-error-code="attr-defined"
 
-VantorTestServer = mock.VantorTestServer
-MockConfig = mock.MockConfig
-LLMTestServer = mock.LLMTestServer
+from .._vantor import LLMTestServer, MockConfig, VantorTestServer
 
-__all__ = ["VantorTestServer", "MockConfig", "LLMTestServer"]
+__all__ = [
+    "VantorTestServer",
+    "MockConfig",
+    "LLMTestServer",
+]

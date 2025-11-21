@@ -5,7 +5,7 @@ import pytest
 from pydantic import BaseModel
 from vantor.alert import AlertThreshold
 from vantor.drift import Drifter, LLMDriftConfig, LLMDriftMetric, LLMDriftProfile
-from vantor.llm import Agent, Prompt, Score, Task, Workflow
+from vantor.genai import Agent, Prompt, Score, Task, Workflow
 from vantor.mock import LLMTestServer
 from vantor.queue import LLMRecord
 

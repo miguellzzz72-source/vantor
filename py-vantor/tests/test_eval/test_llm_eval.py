@@ -7,8 +7,8 @@ from vantor.evaluate import (  # type: ignore
     LLMEvalResults,
     evaluate_llm,
 )
-from vantor.llm import Embedder, Provider  # type: ignore
-from vantor.llm.openai import OpenAIEmbeddingConfig  # type: ignore
+from vantor.genai import Embedder, Provider  # type: ignore
+from vantor.genai.openai import OpenAIEmbeddingConfig  # type: ignore
 from vantor.mock import LLMTestServer
 
 
