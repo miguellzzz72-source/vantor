@@ -7,12 +7,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
-from vantor import (
-    HttpConfig,
-    KafkaConfig,
-    Queue,
-    VantorQueue,
-)
+from vantor import HttpConfig, KafkaConfig, Queue, VantorQueue
 from vantor.alert import AlertThreshold, LLMAlertConfig, SpcAlertConfig
 from vantor.client import VantorClient
 from vantor.drift import (
