@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from vantor.llm import Agent, Prompt
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import LLMRecord, Queue, VantorQueue
-from vantor.transport import HTTPConfig
+from vantor.transport import HttpConfig
 
 from .assets.prompts import prompt_state
 from .models import Answer, Question
@@ -22,7 +22,7 @@ async def lifespan(app: FastAPI):
 
     app.state.queue = VantorQueue.from_path(
         path={"llm": Path("api/assets/llm_drift_profile.json")},
-        transport_config=HTTPConfig(),
+        transport_config=HttpConfig(),
     )
     app.state.prompt_state = prompt_state
 
