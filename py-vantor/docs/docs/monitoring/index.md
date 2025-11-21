@@ -47,7 +47,7 @@ import pandas as pd
 import uvicorn
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
-from vantor import (  # type: ignore
+from vantor import (
     CommonCrons,
     Drifter,
     HTTPConfig,

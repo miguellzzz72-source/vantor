@@ -90,3 +90,4 @@ py-vantor/python/vantor/llm/openai/_openai.pyi
 py-vantor/python/vantor/llm/gemini/_gemini.pyi
 py-vantor/python/vantor/evaluate/_evaluate.pyi
 
+py-vantor/python/vantor/stubs.pyi
