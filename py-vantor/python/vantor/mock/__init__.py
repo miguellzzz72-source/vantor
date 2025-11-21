@@ -1,10 +1,6 @@
 # mypy: disable-error-code="attr-defined"
 
-from .._vantor import (
-    VantorTestServer,
-    MockConfig,
-    LLMTestServer,
-)
+from .._vantor import LLMTestServer, MockConfig, VantorTestServer
 
 __all__ = [
     "VantorTestServer",

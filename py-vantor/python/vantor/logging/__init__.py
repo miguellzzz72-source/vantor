@@ -1,12 +1,6 @@
 # mypy: disable-error-code="attr-defined"
 
-from .._vantor import (
-    LogLevel,
-    WriteLevel,
-    LoggingConfig,
-    RustyLogger,
-)
-
+from .._vantor import LoggingConfig, LogLevel, RustyLogger, WriteLevel
 
 __all__ = [
     "LogLevel",
