@@ -1,5 +1,5 @@
 import pytest
-from vantor.llm import Prompt, Score
+from vantor.genai import Prompt, Score
 
 
 @pytest.fixture
