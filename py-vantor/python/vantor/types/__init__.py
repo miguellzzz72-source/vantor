@@ -1,9 +1,11 @@
-# type: ignore
-from .. import types
+# mypy: disable-error-code="attr-defined"
 
-CommonCrons = types.CommonCrons
-DataType = types.VantorDataType
-DriftType = types.DriftType
+from .._vantor import (
+    DriftType,
+    CommonCrons,
+    VantorDataType,
+)
+
 
 __all__ = [
     "DriftType",

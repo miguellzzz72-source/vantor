@@ -5,7 +5,7 @@ import pytest
 from pydantic import BaseModel
 from vantor.alert import AlertThreshold
 from vantor.drift import Drifter, LLMDriftConfig, LLMDriftMetric, LLMDriftProfile
-from vantor.llm import Agent, Prompt, Score, Task, Workflow
+from vantor.genai import Agent, Prompt, Score, Task, Workflow
 from vantor.mock import LLMTestServer
 from vantor.queue import LLMRecord
 
@@ -128,7 +128,9 @@ def test_llm_drift_profile_from_metrics_fail():
         )
 
         # Drift profile with no required parameters should raise an error
-        with pytest.raises(RuntimeError, match="LLM Metric requires at least one bound parameter"):
+        with pytest.raises(
+            RuntimeError, match="LLM Metric requires at least one bound parameter"
+        ):
             _profile = LLMDriftProfile(
                 config=LLMDriftConfig(),
                 metrics=[metric1],
@@ -184,7 +186,9 @@ def test_llm_drift_profile_from_workflow_fail():
             alert_threshold=AlertThreshold.Below,
         )
 
-        with pytest.raises(RuntimeError, match="LLM Metric requires at least one bound parameter"):
+        with pytest.raises(
+            RuntimeError, match="LLM Metric requires at least one bound parameter"
+        ):
             _profile = LLMDriftProfile(
                 config=LLMDriftConfig(),
                 workflow=workflow,
