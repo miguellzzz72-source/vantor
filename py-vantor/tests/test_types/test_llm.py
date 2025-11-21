@@ -1,4 +1,4 @@
-from vantor.llm.google import GeminiSettings
+from vantor.genai.google import GeminiSettings
 
 
 def test_settings():

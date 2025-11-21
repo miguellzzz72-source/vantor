@@ -7,12 +7,7 @@ import numpy as np
 import pandas as pd
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
-from vantor import (  # type: ignore[attr-defined]
-    HTTPConfig,
-    KafkaConfig,
-    Queue,
-    VantorQueue,
-)
+from vantor import HttpConfig, KafkaConfig, Queue, VantorQueue
 from vantor.alert import AlertThreshold, LLMAlertConfig, SpcAlertConfig
 from vantor.client import VantorClient
 from vantor.drift import (
@@ -23,7 +18,7 @@ from vantor.drift import (
     SpcDriftConfig,
     SpcDriftProfile,
 )
-from vantor.llm import Agent, Prompt, Provider, Score
+from vantor.genai import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import LLMRecord
 from vantor.tracing import (
@@ -267,7 +262,7 @@ def create_kafka_llm_app(profile_path: Path) -> FastAPI:
 
 
 def create_http_app(profile_path: Path) -> FastAPI:
-    config = HTTPConfig()
+    config = HttpConfig()
     init_tracer(
         service_name="test-service",
         exporter=TestSpanExporter(batch_export=True),

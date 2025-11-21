@@ -13,7 +13,7 @@ from vantor.client import (
 )
 from vantor.drift import Drifter, PsiDriftConfig
 from vantor.queue import Features, VantorQueue
-from vantor.transport import HTTPConfig
+from vantor.transport import HttpConfig
 from vantor.types import DriftType
 
 semver = f"{random.randint(0, 10)}.{random.randint(0, 10)}.{random.randint(0, 100)}"
@@ -35,7 +35,7 @@ def test_psi_monitor_pandas_http(
 
         ### Workflow
         # 1. Create a VantorQueue from path
-        queue = VantorQueue.from_path({"a": path}, HTTPConfig())
+        queue = VantorQueue.from_path({"a": path}, HttpConfig())
 
     # 2. Simulate records
     records = pandas_dataframe.to_dict(orient="records")

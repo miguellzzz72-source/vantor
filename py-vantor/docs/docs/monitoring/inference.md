@@ -14,14 +14,14 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from pydantic import BaseModel
-from vantor import VantorQueue, HTTPConfig
+from vantor import VantorQueue, HttpConfig
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.queue = VantorQueue.from_path( #(1)
         path={"psi": profile_path},
-        transport_config=HTTPConfig(), #(2)
+        transport_config=HttpConfig(), #(2)
     )
     yield
     # Shutdown the queue

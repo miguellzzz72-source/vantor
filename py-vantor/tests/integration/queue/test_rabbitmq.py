@@ -3,7 +3,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from vantor import (  # type: ignore
+from vantor import (
     CustomMetric,
     CustomMetricDriftConfig,
     Drifter,
