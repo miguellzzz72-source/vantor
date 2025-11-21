@@ -1,5 +1,5 @@
 # pylint: disable=dangerous-default-value,redefined-builtin,missing-param-doc
-
+# python/vantor/_vantor.pyi
 from datetime import datetime, timedelta
 from pathlib import Path
 from types import TracebackType
