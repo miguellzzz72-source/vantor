@@ -6,7 +6,7 @@ pub mod profiler;
 
 pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
-pub use vantor_settings::HTTPConfig;
+pub use vantor_settings::HttpConfig;
 pub use vantor_types::{
     alert::{Alert, Alerts, CompressionType},
     create_feature_map,
