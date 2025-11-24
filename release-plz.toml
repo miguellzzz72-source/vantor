@@ -14,6 +14,10 @@ name = "vantor-dataframe"
 publish = true
 
 [[package]]
+name = "vantor-tracing"
+publish = true
+
+[[package]]
 name = "vantor-evaluate"
 publish = true
 
