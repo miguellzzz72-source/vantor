@@ -18,31 +18,16 @@ CREATE TABLE IF NOT EXISTS vantor.entities (
     space TEXT NOT NULL,
     name TEXT NOT NULL,
     version TEXT NOT NULL,
+    drift_type TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
-    UNIQUE (space, name, version)
+    UNIQUE (space, name, version, drift_type)
 );
 
-CREATE INDEX idx_entities_lookup ON vantor.entities (space, name, version);
+CREATE INDEX idx_entities_lookup ON vantor.entities (space, name, version, drift_type);
 
-INSERT INTO vantor.entities (space, name, version)
-SELECT DISTINCT space, name, version FROM vantor.drift_profile
-UNION
-SELECT DISTINCT space, name, version FROM vantor.traces
-UNION
-SELECT DISTINCT space, name, version FROM vantor.spans
-UNION
-SELECT DISTINCT space, name, version FROM vantor.observability_metric
-UNION
-SELECT DISTINCT space, name, version FROM vantor.llm_drift
-UNION
-SELECT DISTINCT space, name, version FROM vantor.psi_drift
-UNION
-SELECT DISTINCT space, name, version FROM vantor.custom_drift
-UNION
-SELECT DISTINCT space, name, version FROM vantor.spc_drift
-UNION
-SELECT DISTINCT space, name, version FROM vantor.drift_alert
-ON CONFLICT (space, name, version) DO NOTHING;
+INSERT INTO vantor.entities (space, name, version, drift_type)
+SELECT DISTINCT space, name, version, drift_type FROM vantor.drift_profile
+ON CONFLICT (space, name, version, drift_type) DO NOTHING;
 
 
 UPDATE vantor.entities e
