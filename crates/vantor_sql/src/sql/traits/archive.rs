@@ -5,7 +5,7 @@ use crate::sql::utils::pg_rows_to_server_records;
 use chrono::{DateTime, Utc};
 
 use crate::sql::error::SqlError;
-use vantor_types::{InternalServerRecords, RecordType, ServerRecords};
+use vantor_types::{InternalServerRecords, RecordType};
 
 use sqlx::{Pool, Postgres};
 
