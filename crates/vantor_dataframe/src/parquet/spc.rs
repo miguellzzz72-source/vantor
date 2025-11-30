@@ -14,7 +14,7 @@ use datafusion::prelude::SessionContext;
 use vantor_settings::ObjectStorageSettings;
 use vantor_types::spc::{SpcDriftFeature, SpcDriftFeatures};
 use vantor_types::{InternalServerRecords, SpcInternalRecord};
-use vantor_types::{StorageType, ToDriftRecords};
+use vantor_types::{StorageType, ToInternalDriftRecords};
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
