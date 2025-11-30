@@ -11,7 +11,9 @@ use chrono::{DateTime, Utc};
 use datafusion::dataframe::DataFrame;
 use datafusion::prelude::SessionContext;
 use vantor_settings::ObjectStorageSettings;
-use vantor_types::{InternalServerRecords, LLMMetricInternalRecord, StorageType, ToDriftRecords};
+use vantor_types::{
+    InternalServerRecords, LLMMetricInternalRecord, StorageType, ToInternalDriftRecords,
+};
 use std::sync::Arc;
 
 pub struct LLMMetricDataFrame {

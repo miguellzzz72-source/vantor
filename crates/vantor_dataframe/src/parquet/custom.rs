@@ -13,7 +13,7 @@ use datafusion::prelude::SessionContext;
 use vantor_settings::ObjectStorageSettings;
 
 use vantor_types::{
-    CustomMetricInternalRecord, InternalServerRecords, StorageType, ToDriftRecords,
+    CustomMetricInternalRecord, InternalServerRecords, StorageType, ToInternalDriftRecords,
 };
 use std::sync::Arc;
 
