@@ -1,216 +1,135 @@
--- Add migration script here
 -- =================================================================
--- STEP 1: DROP DEPENDENCIES
--- =================================================================
-
-DROP MATERIALIZED VIEW IF EXISTS vantor.trace_summary;
-DROP FUNCTION IF EXISTS vantor.get_trace_metrics;
-DROP FUNCTION IF EXISTS vantor.get_traces_paginated;
-DROP FUNCTION IF EXISTS vantor.get_trace_spans;
-
--- =================================================================
--- STEP 2: CREATE AND SEED ENTITIES TABLE
+-- SERVICE ENTITIES MIGRATION
+-- Separates service tracking from entity tracking for traces/spans
 -- =================================================================
 
-CREATE TABLE IF NOT EXISTS vantor.entities (
+-- =================================================================
+-- STEP 1: DROP EXISTING DEPENDENCIES
+-- =================================================================
+
+DROP MATERIALIZED VIEW IF EXISTS vantor.trace_summary CASCADE;
+DROP FUNCTION IF EXISTS vantor.get_trace_metrics CASCADE;
+DROP FUNCTION IF EXISTS vantor.get_traces_paginated CASCADE;
+DROP FUNCTION IF EXISTS vantor.get_trace_spans CASCADE;
+
+-- =================================================================
+-- STEP 2: CREATE SERVICE ENTITIES TABLE
+-- =================================================================
+
+CREATE TABLE IF NOT EXISTS vantor.service_entities (
     id SERIAL PRIMARY KEY,
-    uid TEXT UNIQUE DEFAULT gen_random_uuid(),
-    space TEXT NOT NULL,
-    name TEXT NOT NULL,
-    version TEXT NOT NULL,
-    drift_type TEXT,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    UNIQUE (space, name, version, drift_type)
+    service_name TEXT UNIQUE NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
 );
 
-CREATE INDEX idx_entities_lookup ON vantor.entities (space, name, version, drift_type);
+CREATE INDEX idx_service_entities_name ON vantor.service_entities (service_name);
 
-INSERT INTO vantor.entities (space, name, version, drift_type)
-SELECT DISTINCT space, name, version, drift_type FROM vantor.drift_profile
-ON CONFLICT (space, name, version, drift_type) DO NOTHING;
-
-
-UPDATE vantor.entities e
-SET uid = dp.uid
-FROM vantor.drift_profile dp
-WHERE e.space = dp.space AND e.name = dp.name AND e.version = dp.version;
-
-DO $$
+-- Helper function to get or create service_id
+CREATE OR REPLACE FUNCTION vantor.get_or_create_service_id(p_service_name TEXT)
+RETURNS INTEGER
+LANGUAGE plpgsql
+AS $$
 DECLARE
-    -- Standard tables
-    target_tables TEXT[] := ARRAY[
-        'vantor.drift_profile',
-        'vantor.observability_metric',
-        'vantor.llm_drift',
-        'vantor.llm_drift_record',
-        'vantor.spc_drift',
-        'vantor.drift_alert',
-        'vantor.custom_drift',
-        'vantor.psi_drift',
-        'vantor.traces',
-        'vantor.spans'
-    ]::TEXT[];
-
-    -- Template tables (for pg_partman future partitions)
-    template_tables TEXT[] := ARRAY[
-        'vantor.template_vantor_custom_drift',
-        'vantor.template_vantor_drift_alert',
-        'vantor.template_vantor_llm_drift',
-        'vantor.template_vantor_llm_drift_record',
-        'vantor.template_vantor_observability_metric',
-        'vantor.template_vantor_psi_drift',
-        'vantor.template_vantor_spans',
-        'vantor.template_vantor_spc_drift',
-        'vantor.template_vantor_traces'
-    ]::TEXT[];
-
-    tbl TEXT;
+    v_service_id INTEGER;
 BEGIN
-    -- 1. Handle Active Tables (Add Column -> Backfill -> Drop Old)
-    FOREACH tbl IN ARRAY target_tables LOOP
-        RAISE NOTICE 'Migrating Active Table: %', tbl;
-
-        -- Add entity_id
-        EXECUTE format('ALTER TABLE %s ADD COLUMN IF NOT EXISTS entity_id INTEGER', tbl);
-
-        -- Backfill (Heavy Operation)
-        -- Joins on the composite key to find the new ID
-        EXECUTE format('
-            UPDATE %s t
-            SET entity_id = e.id
-            FROM vantor.entities e
-            WHERE t.space = e.space
-              AND t.name = e.name
-              AND t.version = e.version
-              AND t.entity_id IS NULL
-        ', tbl);
-
-        -- Enforce Constraints (Traces/Spans can be NULL, others NOT NULL)
-        IF tbl = 'vantor.traces' OR tbl = 'vantor.spans' THEN
-            -- Allowed to be NULL
-        ELSE
-            -- Delete bad data or enforcement will fail
-            EXECUTE format('DELETE FROM %s WHERE entity_id IS NULL', tbl);
-            EXECUTE format('ALTER TABLE %s ALTER COLUMN entity_id SET NOT NULL', tbl);
-        END IF;
-
-        -- Drop Old Columns
-        BEGIN
-            EXECUTE format('ALTER TABLE %s DROP COLUMN IF EXISTS space, DROP COLUMN IF EXISTS name, DROP COLUMN IF EXISTS version CASCADE', tbl);
-        EXCEPTION WHEN OTHERS THEN
-            RAISE NOTICE 'Constraints dropping handled via CASCADE or manual cleanup for %', tbl;
-        END;
-    END LOOP;
-
-    -- 2. Handle Partman Templates (Add Column -> Drop Old)
-    FOREACH tbl IN ARRAY template_tables LOOP
-        RAISE NOTICE 'Updating Template: %', tbl;
-
-        EXECUTE format('ALTER TABLE %s ADD COLUMN IF NOT EXISTS entity_id INTEGER', tbl);
-
-        IF tbl NOT LIKE '%traces' AND tbl NOT LIKE '%spans' THEN
-             EXECUTE format('ALTER TABLE %s ALTER COLUMN entity_id SET NOT NULL', tbl);
-        END IF;
-
-        EXECUTE format('ALTER TABLE %s DROP COLUMN IF EXISTS space, DROP COLUMN IF EXISTS name, DROP COLUMN IF EXISTS version CASCADE', tbl);
-    END LOOP;
-
-END $$;
+    IF p_service_name IS NULL THEN
+        RETURN NULL;
+    END IF;
+    
+    -- Try to get existing service_id
+    SELECT id INTO v_service_id
+    FROM vantor.service_entities
+    WHERE service_name = p_service_name;
+    
+    -- If not found, insert and return new id
+    IF v_service_id IS NULL THEN
+        INSERT INTO vantor.service_entities (service_name)
+        VALUES (p_service_name)
+        ON CONFLICT (service_name) DO UPDATE
+        SET updated_at = NOW()
+        RETURNING id INTO v_service_id;
+    END IF;
+    
+    RETURN v_service_id;
+END;
+$$;
 
 -- =================================================================
--- STEP 4: CLEANUP OLD COLUMNS & CONSTRAINTS
+-- STEP 3: SEED SERVICE ENTITIES FROM EXISTING TRACES
 -- =================================================================
 
--- add entity_uid to llm_drift_record
-ALTER TABLE vantor.llm_drift_record ADD COLUMN IF NOT EXISTS entity_uid TEXT;
--- rename record_uid to entity_uid in llm_drift_record
-ALTER TABLE vantor.llm_drift RENAME COLUMN record_uid TO uid;
-ALTER TABLE vantor.llm_drift ADD COLUMN IF NOT EXISTS entity_uid TEXT;
-
--- 1. Observability Metric
-DROP INDEX IF EXISTS vantor.observability_metric_created_at_space_name_version_idx;
-ALTER TABLE vantor.observability_metric DROP CONSTRAINT IF EXISTS observability_metric_created_at_name_space_version_key;
-ALTER TABLE vantor.observability_metric ADD UNIQUE (created_at, entity_id);
-
--- 2. LLM Drift
-DROP INDEX IF EXISTS vantor.idx_llm_drift_created_at_space_name_version_metric;
-ALTER TABLE vantor.llm_drift DROP CONSTRAINT IF EXISTS llm_drift_created_at_space_name_version_key;
-
--- 3. LLM Drift Record
-DROP INDEX IF EXISTS vantor.idx_llm_drift_record_created_at_space_name_version;
-DROP INDEX IF EXISTS vantor.idx_llm_drift_record_pagination;
-ALTER TABLE vantor.llm_drift_record DROP CONSTRAINT IF EXISTS llm_drift_record_created_at_name_space_version_key;
-
--- 4. SPC Drift
-DROP INDEX IF EXISTS vantor.idx_spc_drift_created_at_space_name_version_feature;
-ALTER TABLE vantor.spc_drift DROP CONSTRAINT IF EXISTS spc_drift_created_at_name_space_feature_value_version_key;
-ALTER TABLE vantor.spc_drift ADD UNIQUE (created_at, entity_id, feature, value);
-
--- 6. Custom Drift
-DROP INDEX IF EXISTS vantor.idx_custom_drift_created_at_space_name_version_metric;
-ALTER TABLE vantor.custom_drift DROP CONSTRAINT IF EXISTS custom_drift_created_at_name_space_version_key;
-ALTER TABLE vantor.custom_drift ADD UNIQUE (created_at, entity_id);
-
--- 7. PSI Drift
-DROP INDEX IF EXISTS vantor.idx_psi_drift_created_at_space_name_version_feature;
-ALTER TABLE vantor.psi_drift DROP CONSTRAINT IF EXISTS psi_drift_created_at_name_space_version_feature_bin_id_key;
-ALTER TABLE vantor.psi_drift ADD UNIQUE (created_at, entity_id, feature, bin_id);
-
--- 8. Drift Alert
-DROP INDEX IF EXISTS vantor.idx_drift_alert_created_at_space_name_version;
-ALTER TABLE vantor.drift_alert DROP CONSTRAINT IF EXISTS drift_alert_created_at_name_space_version_key;
-ALTER TABLE vantor.drift_alert ADD UNIQUE (entity_id, created_at);
-
--- 9. Traces
--- Drop constraints
-ALTER TABLE vantor.traces DROP CONSTRAINT IF EXISTS traces_created_at_trace_id_space_name_version_key;
--- Drop indexes
-DROP INDEX IF EXISTS vantor.idx_traces_entity_lookup;
-DROP INDEX IF EXISTS vantor.idx_traces_created_at;
-DROP INDEX IF EXISTS vantor.idx_traces_duration_analysis;
-DROP INDEX IF EXISTS vantor.idx_traces_time_covering;
-DROP INDEX IF EXISTS vantor.idx_traces_entity_covering;
-
--- 10. Spans
-DROP INDEX IF EXISTS vantor.idx_spans_entity_lookup;
-DROP INDEX IF EXISTS vantor.idx_spans_error_analysis;
+INSERT INTO vantor.service_entities (service_name)
+SELECT DISTINCT service_name
+FROM vantor.traces
+WHERE service_name IS NOT NULL
+ON CONFLICT (service_name) DO NOTHING;
 
 -- =================================================================
--- STEP 5: RECREATE INDEXES (Optimized for Entity ID)
+-- STEP 4: ADD service_id COLUMNS TO TRACES AND SPANS
 -- =================================================================
 
--- TRACES
-CREATE INDEX idx_traces_entity_lookup ON vantor.traces (entity_id, created_at DESC) WHERE entity_id IS NOT NULL;
-CREATE INDEX idx_traces_created_at ON vantor.traces (created_at DESC);
-CREATE INDEX idx_traces_duration_analysis ON vantor.traces (entity_id, duration_ms DESC) WHERE duration_ms IS NOT NULL;
-CREATE INDEX idx_traces_entity_covering ON vantor.traces (entity_id, created_at DESC)
-INCLUDE (trace_id, start_time, end_time, duration_ms, status_code, span_count);
+ALTER TABLE vantor.traces ADD COLUMN IF NOT EXISTS service_id INTEGER;
+ALTER TABLE vantor.spans ADD COLUMN IF NOT EXISTS service_id INTEGER;
 
--- SPANS
-CREATE INDEX idx_spans_entity_lookup ON vantor.spans (entity_id, created_at DESC) WHERE entity_id IS NOT NULL;
-CREATE INDEX idx_spans_error_analysis ON vantor.spans (entity_id, status_code, created_at DESC) WHERE status_code = 2;
-CREATE INDEX idx_spans_parent_tree ON vantor.spans (parent_span_id, trace_id)
-WHERE parent_span_id IS NOT NULL;
+-- Backfill traces with service_id
+UPDATE vantor.traces t
+SET service_id = se.id
+FROM vantor.service_entities se
+WHERE t.service_name = se.service_name
+  AND t.service_id IS NULL;
 
--- LLM DRIFT
-CREATE INDEX idx_llm_drift_lookup ON vantor.llm_drift (created_at, entity_id, metric);
-ALTER TABLE vantor.llm_drift ADD UNIQUE (created_at, entity_id);
+-- Backfill spans with service_id and service_name from parent trace
+UPDATE vantor.spans s
+SET 
+    service_id = t.service_id,
+    service_name = t.service_name
+FROM vantor.traces t
+WHERE s.trace_id = t.trace_id
+  AND s.service_id IS NULL;
 
--- LLM RECORD
-CREATE INDEX idx_llm_drift_record_lookup ON vantor.llm_drift_record (entity_id, created_at);
-CREATE INDEX idx_llm_drift_record_pagination ON vantor.llm_drift_record (entity_id, id DESC);
+-- =================================================================
+-- STEP 5: UPDATE TEMPLATE TABLES (for pg_partman)
+-- =================================================================
 
--- OBSERVABILITY
-CREATE INDEX idx_observability_lookup ON vantor.observability_metric (created_at, entity_id);
+ALTER TABLE vantor.template_vantor_traces ADD COLUMN IF NOT EXISTS service_id INTEGER;
+ALTER TABLE vantor.template_vantor_spans ADD COLUMN IF NOT EXISTS service_id INTEGER;
 
+-- =================================================================
+-- STEP 6: CREATE OPTIMIZED INDEXES
+-- =================================================================
 
-CREATE MATERIALIZED VIEW IF NOT EXISTS vantor.trace_summary AS
+-- Drop old indexes
+DROP INDEX IF EXISTS vantor.idx_traces_service_lookup;
+DROP INDEX IF EXISTS vantor.idx_spans_service_lookup;
+
+-- Create optimized indexes using service_id
+CREATE INDEX idx_traces_service_id_time ON vantor.traces (service_id, created_at DESC) 
+    WHERE service_id IS NOT NULL;
+CREATE INDEX idx_traces_service_id_status ON vantor.traces (service_id, status_code, created_at DESC) 
+    WHERE service_id IS NOT NULL;
+
+-- Keep service_name index for fallback during transition
+CREATE INDEX idx_traces_service_name_lookup ON vantor.traces (service_name, created_at DESC) 
+    WHERE service_name IS NOT NULL;
+
+-- Span indexes
+CREATE INDEX idx_spans_service_id_time ON vantor.spans (service_id, created_at DESC) 
+    WHERE service_id IS NOT NULL;
+CREATE INDEX idx_spans_service_id_errors ON vantor.spans (service_id, status_code, created_at DESC) 
+    WHERE service_id IS NOT NULL AND status_code != 2;
+CREATE INDEX idx_spans_service_name_lookup ON vantor.spans (service_name, created_at DESC) 
+    WHERE service_name IS NOT NULL;
+
+-- =================================================================
+-- STEP 7: RECREATE TRACE_SUMMARY WITHOUT ENTITY_ID
+-- =================================================================
+
+CREATE MATERIALIZED VIEW vantor.trace_summary AS
 SELECT
     t.trace_id,
-    t.entity_id,
-    e.space,
-    e.name,
-    e.version,
+    t.service_id,
+    t.service_name,
     t.scope,
     span_stats.start_time,
     span_stats.end_time,
@@ -219,7 +138,6 @@ SELECT
     t.status_message,
     t.span_count,
     t.created_at,
-    t.service_name,
     root_span.span_name as root_operation,
     root_span.span_kind as root_span_kind,
     CASE WHEN t.status_code != 2 THEN true ELSE false END as has_errors,
@@ -227,8 +145,6 @@ SELECT
     span_stats.avg_span_duration,
     span_stats.max_span_duration
 FROM vantor.traces t
--- LEFT JOIN because entity_id can be NULL
-LEFT JOIN vantor.entities e ON t.entity_id = e.id
 LEFT JOIN vantor.spans root_span ON (
     t.trace_id = root_span.trace_id
     AND t.root_span_id = root_span.span_id
@@ -246,8 +162,8 @@ LEFT JOIN (
 LEFT JOIN (
     SELECT
         trace_id,
-        min(start_time) as start_time,
-        max(end_time) as end_time,
+        MIN(start_time) as start_time,
+        MAX(end_time) as end_time,
         AVG(duration_ms) as avg_span_duration,
         MAX(duration_ms) as max_span_duration
     FROM vantor.spans
@@ -257,19 +173,23 @@ LEFT JOIN (
 ) span_stats ON t.trace_id = span_stats.trace_id
 WHERE t.created_at >= NOW() - INTERVAL '7 days';
 
-CREATE UNIQUE INDEX IF NOT EXISTS idx_trace_summary_unique
-ON vantor.trace_summary (trace_id, scope);
+-- Indexes for trace_summary
+CREATE UNIQUE INDEX idx_trace_summary_unique ON vantor.trace_summary (trace_id, scope);
+CREATE INDEX idx_trace_summary_service_id ON vantor.trace_summary (service_id, created_at DESC) 
+    WHERE service_id IS NOT NULL;
+CREATE INDEX idx_trace_summary_service_name ON vantor.trace_summary (service_name, created_at DESC) 
+    WHERE service_name IS NOT NULL;
 
-CREATE INDEX IF NOT EXISTS idx_trace_summary_entity
-ON vantor.trace_summary (entity_id, created_at DESC);
-
--- Refresh Schedule
+-- Schedule refresh
 SELECT cron.schedule('refresh-trace-summary', '*/5 * * * *',
     $$REFRESH MATERIALIZED VIEW CONCURRENTLY vantor.trace_summary$$);
 
+-- =================================================================
+-- STEP 8: RECREATE QUERY FUNCTIONS
+-- =================================================================
 
 CREATE OR REPLACE FUNCTION vantor.get_trace_metrics(
-    p_entity_id INTEGER DEFAULT NULL,
+    p_service_name TEXT DEFAULT NULL,
     p_start_time TIMESTAMPTZ DEFAULT NOW() - INTERVAL '1 hour',
     p_end_time TIMESTAMPTZ DEFAULT NOW(),
     p_bucket_interval INTERVAL DEFAULT '5 minutes'
@@ -286,6 +206,11 @@ RETURNS TABLE (
 LANGUAGE SQL
 STABLE
 AS $$
+    WITH service_filter AS (
+        SELECT id as service_id
+        FROM vantor.service_entities
+        WHERE p_service_name IS NULL OR service_name = p_service_name
+    )
     SELECT
         date_bin(
             p_bucket_interval,
@@ -298,20 +223,18 @@ AS $$
         PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY ts.duration_ms) as p95_duration_ms,
         PERCENTILE_CONT(0.99) WITHIN GROUP (ORDER BY ts.duration_ms) as p99_duration_ms,
         (
-            COUNT(*) FILTER (WHERE ts.has_errors = true) * 100.0 / COUNT(*)
+            COUNT(*) FILTER (WHERE ts.has_errors = true) * 100.0 / NULLIF(COUNT(*), 0)
         ) as error_rate
     FROM vantor.trace_summary ts
     WHERE
-        (p_entity_id IS NULL OR ts.entity_id = p_entity_id)
+        (p_service_name IS NULL OR ts.service_id IN (SELECT service_id FROM service_filter))
         AND ts.start_time >= p_start_time
         AND ts.start_time <= p_end_time
     GROUP BY bucket_start
     ORDER BY bucket_start DESC;
 $$;
 
-
 CREATE OR REPLACE FUNCTION vantor.get_traces_paginated(
-    p_entity_id INTEGER DEFAULT NULL,
     p_service_name TEXT DEFAULT NULL,
     p_has_errors BOOLEAN DEFAULT NULL,
     p_status_code INTEGER DEFAULT NULL,
@@ -324,12 +247,9 @@ CREATE OR REPLACE FUNCTION vantor.get_traces_paginated(
 )
 RETURNS TABLE (
     trace_id TEXT,
-    entity_id INTEGER,
-    space TEXT,
-    name TEXT,
-    version TEXT,
-    scope TEXT,
+    service_id INTEGER,
     service_name TEXT,
+    scope TEXT,
     root_operation TEXT,
     start_time TIMESTAMPTZ,
     end_time TIMESTAMPTZ,
@@ -344,15 +264,17 @@ RETURNS TABLE (
 LANGUAGE SQL
 STABLE
 AS $$
+    WITH service_filter AS (
+        SELECT id as service_id
+        FROM vantor.service_entities
+        WHERE p_service_name IS NULL OR service_name = p_service_name
+    )
     SELECT * FROM (
         SELECT
             ts.trace_id,
-            ts.entity_id,
-            ts.space,
-            ts.name,
-            ts.version,
-            ts.scope,
+            ts.service_id,
             ts.service_name,
+            ts.scope,
             ts.root_operation,
             ts.start_time,
             ts.end_time,
@@ -365,8 +287,7 @@ AS $$
             ts.created_at
         FROM vantor.trace_summary ts
         WHERE
-            (p_entity_id IS NULL OR ts.entity_id = p_entity_id)
-            AND (p_service_name IS NULL OR ts.service_name = p_service_name)
+            (p_service_name IS NULL OR ts.service_id IN (SELECT service_id FROM service_filter))
             AND (p_has_errors IS NULL OR ts.has_errors = p_has_errors)
             AND (p_status_code IS NULL OR ts.status_code = p_status_code)
             AND ts.start_time >= p_start_time
@@ -400,7 +321,7 @@ $$;
 
 CREATE OR REPLACE FUNCTION vantor.get_trace_spans(
     p_trace_id TEXT,
-    p_entity_id INTEGER DEFAULT NULL
+    p_service_name TEXT DEFAULT NULL
 )
 RETURNS TABLE (
     trace_id TEXT,
@@ -426,8 +347,15 @@ RETURNS TABLE (
 LANGUAGE SQL
 STABLE
 AS $$
-    WITH RECURSIVE span_tree AS (
-        -- Anchor: Find root spans (no parent)
+   
+    WITH service_filter AS (
+        SELECT id as service_id
+        FROM vantor.service_entities
+        WHERE p_service_name IS NULL OR service_name = p_service_name
+        LIMIT 1
+    ),
+    RECURSIVE span_tree AS (
+      
         SELECT
             s.trace_id,
             s.span_id,
@@ -450,11 +378,10 @@ AS $$
         FROM vantor.spans s
         WHERE s.trace_id = p_trace_id
           AND s.parent_span_id IS NULL
-          AND (p_entity_id IS NULL OR s.entity_id = p_entity_id)
+          AND (p_service_name IS NULL OR s.service_id = (SELECT service_id FROM service_filter))
 
         UNION ALL
 
-        -- Recursive: Walk down the span tree
         SELECT
             s.trace_id,
             s.span_id,
@@ -478,7 +405,7 @@ AS $$
         INNER JOIN span_tree st ON s.parent_span_id = st.span_id
         WHERE s.trace_id = p_trace_id
           AND st.depth < 20
-          AND (p_entity_id IS NULL OR s.entity_id = p_entity_id)
+          AND (p_service_name IS NULL OR s.service_id = (SELECT service_id FROM service_filter))
     )
     SELECT
         st.trace_id,
