@@ -7,7 +7,6 @@ pub mod redis_consumer {
     use redis::aio::PubSub;
     use redis::{Msg, RedisResult};
     use vantor_settings::RedisSettings;
-    use vantor_sql::sql::cache::EntityCache;
     use vantor_sql::MessageHandler;
     use vantor_types::MessageRecord;
     use sqlx::{Pool, Postgres};

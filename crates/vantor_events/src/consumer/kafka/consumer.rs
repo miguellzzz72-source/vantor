@@ -8,7 +8,6 @@ pub mod kafka_consumer {
     use rdkafka::message::BorrowedMessage;
     use rdkafka::message::Message;
     use vantor_settings::KafkaSettings;
-    use vantor_sql::sql::cache::EntityCache;
     use vantor_sql::MessageHandler;
     use vantor_types::MessageRecord;
     use sqlx::Pool;
