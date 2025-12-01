@@ -2,7 +2,6 @@
 use crate::api::error::ServerError;
 use vantor_drift::llm::LLMPoller;
 use vantor_settings::PollingSettings;
-use vantor_sql::sql::cache::EntityCache;
 use sqlx::{Pool, Postgres};
 use tokio::sync::watch;
 use tokio::task::JoinHandle;
