@@ -3,7 +3,7 @@ use crate::error::DriftError;
 use potato_head::ResponseLogProbs;
 use potato_head::{calculate_weighted_score, Score, StructuredOutput, TaskStatus, Workflow};
 use vantor_types::llm::LLMDriftProfile;
-use vantor_types::{LLMMetricRecord, LLMRecord, LLMTaskRecord};
+use vantor_types::{LLMMetricRecord, LLMTaskRecord};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::RwLock;

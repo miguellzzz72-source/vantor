@@ -4,10 +4,7 @@ use vantor_types::psi::DistributionData;
 use vantor_types::BoxedLLMDriftInternalRecord;
 use vantor_types::DriftType;
 use vantor_types::LLMDriftInternalRecord;
-use vantor_types::{
-    alert::Alert, get_utc_datetime, psi::FeatureBinProportionResult, BinnedMetric,
-    BinnedMetricStats, RecordType,
-};
+use vantor_types::{alert::Alert, get_utc_datetime, BinnedMetric, BinnedMetricStats, RecordType};
 use semver::{BuildMetadata, Prerelease, Version};
 use serde::{Deserialize, Serialize};
 use sqlx::{postgres::PgRow, Error, FromRow, Row};

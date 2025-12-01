@@ -8,12 +8,12 @@ use itertools::multiunzip;
 use vantor_dataframe::parquet::BinnedMetricsExtractor;
 use vantor_dataframe::parquet::ParquetDataFrame;
 use vantor_settings::ObjectStorageSettings;
-use vantor_types::contracts::{DriftRequest, ServiceInfo};
+use vantor_types::contracts::DriftRequest;
 use vantor_types::{
     llm::{PaginationCursor, PaginationRequest, PaginationResponse},
     BinnedMetrics, LLMDriftRecord, RecordType,
 };
-use vantor_types::{LLMDriftInternalRecord, LLMRecord, LLMTaskRecord};
+use vantor_types::{LLMDriftInternalRecord, LLMTaskRecord};
 use vantor_types::{LLMMetricRecord, Status};
 use sqlx::types::Json;
 use sqlx::{postgres::PgQueryResult, Pool, Postgres, Row};
@@ -390,7 +390,7 @@ pub trait LLMDriftSqlLogic {
     #[instrument(skip_all)]
     async fn update_llm_drift_record_status(
         pool: &Pool<Postgres>,
-        record: &LLMRecord,
+        record: &LLMTaskRecord,
         status: Status,
         workflow_duration: Option<i32>, // Duration in seconds
     ) -> Result<(), SqlError> {

@@ -2,11 +2,11 @@
 use crate::error::DriftError;
 use crate::llm::evaluator::LLMEvaluator;
 use potato_head::Score;
-use vantor_sql::sql::cache::{entity_cache, EntityCache};
+use vantor_sql::sql::cache::entity_cache;
 use vantor_sql::sql::traits::{LLMDriftSqlLogic, ProfileSqlLogic};
 use vantor_sql::PostgresClient;
 use vantor_types::llm::LLMDriftProfile;
-use vantor_types::{DriftType, GetProfileRequest, LLMRecord, LLMTaskRecord, Status};
+use vantor_types::{DriftType, LLMTaskRecord, Status};
 use sqlx::{Pool, Postgres};
 use std::collections::HashMap;
 use std::time::Duration;
