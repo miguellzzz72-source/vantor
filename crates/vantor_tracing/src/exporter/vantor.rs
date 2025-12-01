@@ -14,36 +14,21 @@ use std::fmt;
 use std::sync::Arc;
 use tracing::{debug, error, instrument};
 pub struct VantorSpanExporter {
-    space: String,
-    name: String,
-    version: String,
     producer: Arc<RustVantorProducer>,
 }
 
 impl fmt::Debug for VantorSpanExporter {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("VantorSpanExporter")
-            .field("space", &self.space)
-            .field("name", &self.name)
-            .field("version", &self.version)
-            .finish()
+        f.debug_struct("VantorSpanExporter").finish()
     }
 }
 
 impl VantorSpanExporter {
-    pub fn new(
-        space: String,
-        name: String,
-        version: String,
-        transport_config: TransportConfig,
-    ) -> Result<Self, TraceError> {
+    pub fn new(transport_config: TransportConfig) -> Result<Self, TraceError> {
         let producer = app_state()
             .handle()
             .block_on(async { RustVantorProducer::new(transport_config).await })?;
         Ok(VantorSpanExporter {
-            space,
-            name,
-            version,
             producer: Arc::new(producer),
         })
     }
@@ -53,9 +38,6 @@ impl SpanExporter for VantorSpanExporter {
     #[instrument(name = "VantorSpanExporter::export", skip_all)]
     async fn export(&self, batch: Vec<SpanData>) -> OTelSdkResult {
         let producer = self.producer.clone(); // Requires RustVantorProducer: Clone
-        let space = self.space.clone();
-        let name = self.name.clone();
-        let version = self.version.clone();
 
         debug!("Preparing to export {} spans to Vantor", batch.len());
         let export_future = async move {
@@ -65,12 +47,7 @@ impl SpanExporter for VantorSpanExporter {
             let req = ExportTraceServiceRequest { resource_spans };
 
             // Note: `self` is consumed by the async move block.
-            let record = TraceServerRecord {
-                request: req,
-                space,
-                name,
-                version,
-            };
+            let record = TraceServerRecord { request: req };
             let message = MessageRecord::TraceServerRecord(record);
 
             // This fallible call requires the block to resolve to a Result
