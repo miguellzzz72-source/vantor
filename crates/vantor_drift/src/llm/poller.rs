@@ -5,7 +5,7 @@ use potato_head::Score;
 use vantor_sql::sql::traits::{LLMDriftSqlLogic, ProfileSqlLogic};
 use vantor_sql::PostgresClient;
 use vantor_types::llm::LLMDriftProfile;
-use vantor_types::{DriftType, LLMTaskRecord, Status};
+use vantor_types::{LLMTaskRecord, Status};
 use sqlx::{Pool, Postgres};
 use std::collections::HashMap;
 use std::time::Duration;
@@ -66,8 +66,7 @@ impl LLMPoller {
         info!("Processing llm drift record for profile: {}", task.uid);
 
         let mut llm_profile = if let Some(profile) =
-            PostgresClient::get_drift_profile(&self.db_pool, &task.entity_id, &DriftType::LLM)
-                .await?
+            PostgresClient::get_drift_profile(&self.db_pool, &task.entity_id).await?
         {
             let llm_profile: LLMDriftProfile =
                 serde_json::from_value(profile).inspect_err(|e| {
