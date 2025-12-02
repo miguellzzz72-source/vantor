@@ -1,5 +1,5 @@
 SELECT id
-FROM vantor.entities
+FROM vantor.drift_entities
 WHERE space = $1
     AND name = $2
     AND version = $3;
