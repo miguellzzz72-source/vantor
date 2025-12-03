@@ -9,8 +9,8 @@ use vantor_auth::util::generate_recovery_codes_with_hashes;
 use vantor_settings::{
     DatabaseSettings, KafkaSettings, PollingSettings, RabbitMQSettings, VantorServerConfig,
 };
+use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
-use vantor_sql::sql::{cache::init_entity_cache, schema::User};
 use vantor_sql::PostgresClient;
 use sqlx::{Pool, Postgres};
 use std::str::FromStr;
@@ -259,9 +259,6 @@ impl VantorSetupComponents {
             .with_context(|| "Failed to create Postgres client")?;
 
         Self::initialize_default_user(&db_pool).await?;
-
-        // setup entity cache
-        init_entity_cache(db_pool.clone(), 1000);
 
         Ok(db_pool)
     }
