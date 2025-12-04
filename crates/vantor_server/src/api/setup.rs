@@ -14,7 +14,6 @@ use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
 use sqlx::{Pool, Postgres};
 use std::str::FromStr;
-use std::sync::Arc;
 use tracing::{debug, info, instrument};
 
 #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
@@ -30,11 +29,11 @@ use vantor_events::consumer::rabbitmq::{
 #[cfg(feature = "redis_events")]
 use vantor_events::consumer::redis::RedisConsumerManager;
 
+use crate::api::task_manager::TaskManager;
 use vantor_events::consumer::http::consumer::HttpConsumerManager;
 use vantor_settings::events::HttpConsumerSettings;
 use vantor_types::MessageRecord;
-
-use crate::api::task_manager::TaskManager;
+use std::sync::Arc;
 
 pub struct VantorSetupComponents {
     pub server_config: Arc<VantorServerConfig>,
@@ -122,7 +121,7 @@ impl VantorSetupComponents {
             server_config: config,
             db_pool,
             task_manager,
-            http_consumer_tx: http_consumer_manager.tx,
+            http_consumer_tx: http_consumer_manager.tx.clone(),
         })
     }
 
@@ -345,7 +344,6 @@ impl VantorSetupComponents {
     async fn setup_http_consumer_manager(
         settings: &HttpConsumerSettings,
         db_pool: &Pool<Postgres>,
-
         task_manager: &mut TaskManager,
     ) -> AnyhowResult<HttpConsumerManager> {
         let (tx, rx) = flume::bounded(1000);
