@@ -20,6 +20,7 @@ vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, features = ["sql"] }
 vantor-observability = { workspace = true }
 vantor-sql = { workspace = true }
+test-utils = { workspace = true }
 
 anyhow = {workspace = true}
 axum = {workspace = true}

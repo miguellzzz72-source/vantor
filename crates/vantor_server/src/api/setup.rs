@@ -14,7 +14,6 @@ use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
 use sqlx::{Pool, Postgres};
 use std::str::FromStr;
-use std::sync::Arc;
 use tracing::{debug, info, instrument};
 
 #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
@@ -30,11 +29,11 @@ use vantor_events::consumer::rabbitmq::{
 #[cfg(feature = "redis_events")]
 use vantor_events::consumer::redis::RedisConsumerManager;
 
+use crate::api::task_manager::TaskManager;
 use vantor_events::consumer::http::consumer::HttpConsumerManager;
 use vantor_settings::events::HttpConsumerSettings;
 use vantor_types::MessageRecord;
-
-use crate::api::task_manager::TaskManager;
+use std::sync::Arc;
 
 pub struct VantorSetupComponents {
     pub server_config: Arc<VantorServerConfig>,
@@ -122,7 +121,7 @@ impl VantorSetupComponents {
             server_config: config,
             db_pool,
             task_manager,
-            http_consumer_tx: http_consumer_manager.tx,
+            http_consumer_tx: http_consumer_manager.tx.clone(),
         })
     }
 
@@ -320,6 +319,7 @@ impl VantorSetupComponents {
             let consumer = create_rabbitmq_consumer(settings).await?;
             let rabbit_db_pool = db_pool.clone();
             let shutdown_rx = task_manager.get_shutdown_receiver();
+
             task_manager.spawn(async move {
                 RabbitMQConsumerManager::start_worker(id, consumer, rabbit_db_pool, shutdown_rx)
                     .await;
@@ -404,6 +404,7 @@ impl VantorSetupComponents {
     async fn setup_background_llm_drift_workers(
         db_pool: &Pool<Postgres>,
         poll_settings: &PollingSettings,
+
         shutdown_rx: tokio::sync::watch::Receiver<()>,
     ) -> AnyhowResult<()> {
         BackgroundLLMDriftManager::start_workers(db_pool, poll_settings, shutdown_rx).await?;
@@ -427,6 +428,7 @@ impl VantorSetupComponents {
     pub async fn setup_redis(
         settings: &vantor_settings::RedisSettings,
         db_pool: &Pool<Postgres>,
+
         shutdown_rx: tokio::sync::watch::Receiver<()>,
     ) -> AnyhowResult<()> {
         RedisConsumerManager::start_workers(settings, db_pool, shutdown_rx).await?;
