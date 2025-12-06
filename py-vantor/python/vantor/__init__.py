@@ -38,6 +38,7 @@ from ._vantor import (
     LLMEvalMetric,
     LLMEvalRecord,
     LLMEvalResults,
+    LoggingConfig,
     Manual,
     Metric,
     Metrics,
@@ -53,6 +54,7 @@ from ._vantor import (
     RabbitMQConfig,
     RedisConfig,
     Rice,
+    RustyLogger,
     Scott,
     VantorClient,
     VantorQueue,
@@ -65,11 +67,12 @@ from ._vantor import (
     SquareRoot,
     Sturges,
     TerrellScott,
+    _get_log_level,
+    _log_json,
     evaluate_llm,
 )
 
-from ._vantor import LoggingConfig, RustyLogger, _get_log_level, _log_json
-
+# Configure Rust logging for Python based on environment variables
 RustyLogger.setup_logging(
     LoggingConfig(
         log_level=_get_log_level(),
