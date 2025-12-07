@@ -18,4 +18,4 @@ SELECT
     input,
     output,
     span_order
-FROM vantor.get_trace_spans($1);
+FROM vantor.get_trace_spans($1, $2);

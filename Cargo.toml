@@ -37,6 +37,7 @@ vantor-sql = { path = "crates/vantor_sql", version = "0.13.0" }
 vantor-tracing = { path = "crates/vantor_tracing", version = "0.13.0" }
 vantor-types = { path = "crates/vantor_types", version = "0.13.0" }
 vantor-mocks = { path = "crates/vantor_mocks" }
+test-utils = { path = "crates/test_utils" }
 
 anyhow = "1.*"
 axum = { version = "0.*", features = ["macros"] }
@@ -63,6 +64,7 @@ metrics = { version = "0.*", default-features = false }
 metrics-exporter-prometheus = { version = "0.*", default-features = false }
 mimalloc = { version = "*", features = ["secure"] }
 mockito = "1.*"
+mini-moka = "0.*"
 ndarray = { version = "0.16.1", features = ["rayon"] }
 ndarray-rand = "0.15"
 ndarray-stats = "0.*"

@@ -1,30 +1,24 @@
 # mypy: disable-error-code="attr-defined"
 
 from .._vantor import (
-    CustomMetricServerRecord,
+    CustomMetricRecord,
     EntityType,
     Features,
     LLMRecord,
     Metric,
     Metrics,
-    PsiServerRecord,
+    PsiRecord,
     Queue,
 )
 from .._vantor import QueueFeature as Feature
-from .._vantor import (
-    RecordType,
-    VantorQueue,
-    ServerRecord,
-    ServerRecords,
-    SpcServerRecord,
-)
+from .._vantor import RecordType, VantorQueue, ServerRecord, ServerRecords, SpcRecord
 
 __all__ = [
     "VantorQueue",
     "Queue",
-    "SpcServerRecord",
-    "PsiServerRecord",
-    "CustomMetricServerRecord",
+    "SpcRecord",
+    "PsiRecord",
+    "CustomMetricRecord",
     "ServerRecord",
     "ServerRecords",
     "Feature",
