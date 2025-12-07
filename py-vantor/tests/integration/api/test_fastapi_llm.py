@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 from fastapi.testclient import TestClient
-from vantor.client import BinnedMetrics, DriftRequest, VantorClient, TimeInterval
+from vantor.client import DriftRequest, VantorClient, TimeInterval
 from vantor.types import DriftType
 
 from tests.integration.api.conftest import ChatRequest
@@ -43,15 +43,16 @@ def test_llm_api_kafka(kafka_vantor_openai_server):
     time.sleep(10)
 
     request = DriftRequest(
-        name=profile.config.name,
+        uid=profile.uid,
         space=profile.config.space,
-        version=profile.config.version,
         time_interval=TimeInterval.FiveMinutes,
         max_data_points=1,
-        drift_type=DriftType.LLM,
     )
 
-    metrics: BinnedMetrics = vantor_client.get_binned_drift(request)  # type: ignore
+    metrics = vantor_client.get_binned_drift(
+        request,
+        drift_type=DriftType.LLM,
+    )
 
     assert len(metrics["coherence"].stats) == 1
     assert metrics["coherence"].stats[0].avg > 0

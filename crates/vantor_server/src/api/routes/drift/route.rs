@@ -10,17 +10,18 @@ use axum::{
 use vantor_auth::permission::UserPermissions;
 use vantor_drift::psi::PsiDrifter;
 use vantor_settings::VantorServerConfig;
-use vantor_sql::sql::traits::{
-    CustomMetricSqlLogic, LLMDriftSqlLogic, ProfileSqlLogic, SpcSqlLogic,
+use vantor_sql::sql::{
+    cache::entity_cache,
+    traits::{CustomMetricSqlLogic, LLMDriftSqlLogic, ProfileSqlLogic, SpcSqlLogic},
 };
 use vantor_sql::PostgresClient;
 use vantor_types::{
     llm::PaginationResponse,
     psi::{BinnedPsiFeatureMetrics, PsiDriftProfile},
     spc::SpcDriftFeatures,
-    BinnedMetrics, DriftType, LLMDriftRecordPaginationRequest, LLMDriftServerRecord, MessageRecord,
+    BinnedMetrics, LLMDriftRecord, LLMDriftRecordPaginationRequest, MessageRecord,
 };
-use vantor_types::{DriftRequest, GetProfileRequest, VantorResponse, VantorServerError};
+use vantor_types::{DriftRequest, VantorResponse, VantorServerError};
 use sqlx::{Pool, Postgres};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
@@ -43,11 +44,14 @@ pub async fn get_spc_drift(
         ));
     }
 
+    let entity_id = data.get_entity_id_for_request(&params.uid).await?;
+
     let query_result = PostgresClient::get_binned_spc_drift_records(
         &data.db_pool,
         &params,
         &data.config.database_settings.retention_period,
         &data.config.storage_settings,
+        &entity_id,
     )
     .await;
 
@@ -72,14 +76,11 @@ async fn get_binned_psi_feature_metrics(
 ) -> Result<BinnedPsiFeatureMetrics, ServerError> {
     debug!("Querying drift records: {:?}", params);
 
-    let profile_request = GetProfileRequest {
-        name: params.name.clone(),
-        space: params.space.clone(),
-        version: params.version.clone(),
-        drift_type: DriftType::Psi,
-    };
+    let entity_id = entity_cache()
+        .get_entity_id_from_uid(db_pool, &params.uid)
+        .await?;
 
-    let value = PostgresClient::get_drift_profile(db_pool, &profile_request)
+    let value = PostgresClient::get_drift_profile(db_pool, &entity_id)
         .await
         .inspect_err(|e| {
             error!("Failed to get drift profile: {:?}", e);
@@ -99,6 +100,7 @@ async fn get_binned_psi_feature_metrics(
             db_pool,
             &config.database_settings.retention_period,
             &config.storage_settings,
+            &entity_id,
         )
         .await
         .inspect_err(|e| {
@@ -157,11 +159,13 @@ pub async fn get_custom_drift(
         ));
     }
 
+    let entity_id = data.get_entity_id_for_request(&params.uid).await?;
     let metrics = PostgresClient::get_binned_custom_drift_records(
         &data.db_pool,
         &params,
         &data.config.database_settings.retention_period,
         &data.config.storage_settings,
+        &entity_id,
     )
     .await;
 
@@ -184,8 +188,7 @@ pub async fn get_llm_drift_records(
     State(data): State<Arc<AppState>>,
     Extension(perms): Extension<UserPermissions>,
     Json(params): Json<LLMDriftRecordPaginationRequest>,
-) -> Result<Json<PaginationResponse<LLMDriftServerRecord>>, (StatusCode, Json<VantorServerError>)>
-{
+) -> Result<Json<PaginationResponse<LLMDriftRecord>>, (StatusCode, Json<VantorServerError>)> {
     // validate time window
 
     if !perms.has_read_permission(&params.service_info.space) {
@@ -195,9 +198,13 @@ pub async fn get_llm_drift_records(
         ));
     }
 
+    let entity_id = data
+        .get_entity_id_for_request(&params.service_info.uid)
+        .await?;
+
     let metrics = PostgresClient::get_llm_drift_records_pagination(
         &data.db_pool,
-        &params.service_info,
+        &entity_id,
         params.status,
         params.pagination,
     )
@@ -231,11 +238,14 @@ pub async fn get_llm_drift_metrics(
         ));
     }
 
+    let entity_id = data.get_entity_id_for_request(&params.uid).await?;
+
     let metrics = PostgresClient::get_binned_llm_metric_values(
         &data.db_pool,
         &params,
         &data.config.database_settings.retention_period,
         &data.config.storage_settings,
+        &entity_id,
     )
     .await;
 
@@ -255,16 +265,8 @@ pub async fn get_llm_drift_metrics(
 #[instrument(skip_all)]
 pub async fn insert_drift(
     State(data): State<Arc<AppState>>,
-    Extension(perms): Extension<UserPermissions>,
     Json(body): Json<MessageRecord>,
 ) -> Result<Json<VantorResponse>, (StatusCode, Json<VantorServerError>)> {
-    if !perms.has_write_permission(&body.space()) {
-        return Err((
-            StatusCode::FORBIDDEN,
-            Json(VantorServerError::permission_denied()),
-        ));
-    }
-
     match data.http_consumer_tx.send_async(body).await {
         Ok(_) => Ok(Json(VantorResponse {
             status: "success".to_string(),
