@@ -185,6 +185,7 @@ ON CONFLICT (service_name) DO NOTHING;
 
 -- 3.4: Add service_id column to traces and spans
 ALTER TABLE vantor.traces ADD COLUMN IF NOT EXISTS service_id INTEGER;
+ALTER TABLE vantor.traces ADD COLUMN IF NOT EXISTS process_attributes JSONB;
 ALTER TABLE vantor.spans ADD COLUMN IF NOT EXISTS service_id INTEGER;
 ALTER TABLE vantor.spans ADD COLUMN IF NOT EXISTS service_name TEXT;
 
