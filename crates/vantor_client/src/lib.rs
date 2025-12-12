@@ -42,7 +42,7 @@ pub use vantor_types::{
     SpcRecord, SquareRoot, Sturges, TagRecord, TagsResponse, TerrellScott, TimeInterval,
     TraceBaggageRecord, TraceBaggageResponse, TraceMetricsRequest, TraceMetricsResponse,
     TracePaginationResponse, TraceRecord, TraceRequest, TraceSpanRecord, TraceSpansResponse,
-    UpdateAlertResponse, UpdateAlertStatus, VersionRequest,
+    UpdateAlertResponse, UpdateAlertStatus, VersionRequest, VANTOR_TAG_PREFIX,
 };
 
 pub use crate::http::{PyVantorClient, VantorClient};
