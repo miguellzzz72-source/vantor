@@ -87,6 +87,6 @@ pub use vantor_tracing::exporter::{
 };
 pub use vantor_tracing::tracer::*;
 pub use vantor_tracing::utils::{
-    get_function_type, ExportConfig, FunctionType, GrpcConfig, OtelHttpConfig, OtelProtocol,
-    SpanKind,
+    get_current_active_span, get_function_type, ExportConfig, FunctionType, GrpcConfig,
+    OtelHttpConfig, OtelProtocol, SpanKind,
 };
