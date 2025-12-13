@@ -35,6 +35,8 @@ pub const BAGGAGE_PREFIX: &str = "baggage";
 pub const TRACE_START_TIME_KEY: &str = "vantor.tracing.start_time";
 pub const VANTOR_SCOPE: &str = "vantor.scope";
 pub const VANTOR_SCOPE_DEFAULT: &str = concat!("vantor.tracer.", env!("CARGO_PKG_VERSION"));
+pub const SPAN_ERROR: &str = "span.error";
+pub const EXCEPTION_TRACEBACK: &str = "exception.traceback";
 
 #[derive(Clone, Debug, Serialize, Deserialize, Default)]
 #[pyclass]
