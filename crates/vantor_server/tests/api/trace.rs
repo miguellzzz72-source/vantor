@@ -142,7 +142,7 @@ async fn test_tracing() {
     };
 
     let request = Request::builder()
-        .uri(format!("/vantor/trace/metrics"))
+        .uri("/vantor/trace/metrics".to_string())
         .method("POST")
         .body(Body::from(serde_json::to_string(&metrics_request).unwrap()))
         .unwrap();
