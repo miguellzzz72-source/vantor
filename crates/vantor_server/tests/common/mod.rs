@@ -82,9 +82,6 @@ pub async fn cleanup_tables(pool: &Pool<Postgres>) -> Result<(), anyhow::Error> 
         FROM vantor.trace_baggage;
 
         DELETE
-        FROM vantor.traces;
-
-        DELETE
         FROM vantor.tags;
         "#,
     )
