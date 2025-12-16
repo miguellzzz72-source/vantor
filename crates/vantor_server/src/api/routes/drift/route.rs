@@ -16,10 +16,10 @@ use vantor_sql::sql::{
 };
 use vantor_sql::PostgresClient;
 use vantor_types::{
-    llm::LLMDriftRecordPaginationResponse,
     psi::{BinnedPsiFeatureMetrics, PsiDriftProfile},
     spc::SpcDriftFeatures,
-    BinnedMetrics, LLMDriftRecordPaginationRequest, MessageRecord,
+    BinnedMetrics, LLMDriftRecordPaginationRequest, LLMDriftRecordPaginationResponse,
+    MessageRecord,
 };
 use vantor_types::{DriftRequest, VantorResponse, VantorServerError};
 use sqlx::{Pool, Postgres};
