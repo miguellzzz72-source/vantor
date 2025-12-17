@@ -16,12 +16,13 @@ use vantor_drift::spc::SpcMonitor;
 use vantor_server::api::grpc::start_grpc_server;
 use vantor_server::api::state::AppState;
 use vantor_server::{create_app_state, create_http_router};
+use vantor_settings::grpc::GrpcConfig;
 use vantor_settings::ObjectStorageSettings;
 use vantor_settings::{DatabaseSettings, VantorServerConfig};
 use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::sql::traits::EntitySqlLogic;
 use vantor_sql::PostgresClient;
-use vantor_tonic::MessageServiceClient;
+use vantor_tonic::GrpcClient;
 use vantor_types::spc::SpcDriftConfig;
 use vantor_types::spc::{SpcAlertConfig, SpcDriftProfile};
 use vantor_types::DriftType;
@@ -39,7 +40,7 @@ use sqlx::{PgPool, Pool, Postgres};
 use std::collections::BTreeMap;
 use std::env;
 use std::sync::Arc;
-use tonic::transport::Channel;
+
 use tower::util::ServiceExt;
 use tracing::error;
 
@@ -201,27 +202,8 @@ impl TestHelper {
         })
     }
 
-    pub async fn create_grpc_client(&self) -> MessageServiceClient<Channel> {
-        let addr = "http://127.0.0.1:50051";
-
-        // Connect to the gRPC server
-        MessageServiceClient::connect(addr.to_string())
-            .await
-            .expect("Failed to connect to gRPC server")
-    }
-
-    pub fn create_authenticated_grpc_request<T>(&self, message: T) -> tonic::Request<T> {
-        let mut request = tonic::Request::new(message);
-
-        // Add the JWT token from login as Bearer token
-        request.metadata_mut().insert(
-            vantor_tonic::client::AUTHORIZATION,
-            format!("Bearer {}", self.token.token)
-                .parse()
-                .expect("Failed to parse token"),
-        );
-
-        request
+    pub async fn create_grpc_client(&self) -> GrpcClient {
+        GrpcClient::new(GrpcConfig::default()).await.unwrap()
     }
 
     pub async fn login(app: &Router) -> JwtToken {
