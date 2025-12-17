@@ -1,0 +1,45 @@
+//! Vantor gRPC/Tonic definitions and generated code.
+//!
+//! This crate provides the protocol buffer definitions and gRPC service
+//! implementations for Vantor's message service.
+//!
+//! ## Features
+//!
+//! - `server`: Enables server-side gRPC implementation
+//! - `client`: Enables client-side gRPC implementation
+//!
+//! ## Usage
+//!
+//! ```toml
+//! # For server only
+//! vantor-tonic = { version = "0.1", features = ["server"] }
+//!
+//! # For client only
+//! vantor-tonic = { version = "0.1", features = ["client"] }
+//!
+//! # For both
+//! vantor-tonic = { version = "0.1", features = ["server", "client"] }
+//! ```
+
+// Re-export common types (always available)
+pub use generated::vantor::message::v1::{InsertMessageRequest, InsertMessageResponse};
+
+// Re-export client types when feature is enabled
+#[cfg(feature = "client")]
+pub use generated::vantor::message::v1::message_service_client::MessageServiceClient;
+
+// Re-export server types when feature is enabled
+#[cfg(feature = "server")]
+pub use generated::vantor::message::v1::message_service_server::{
+    MessageService, MessageServiceServer,
+};
+
+mod generated {
+    pub mod vantor {
+        pub mod message {
+            pub mod v1 {
+                include!("generated/vantor.message.v1.rs");
+            }
+        }
+    }
+}
