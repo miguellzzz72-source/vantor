@@ -30,6 +30,7 @@ vantor-drift = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-sql = { workspace = true, optional = true }
 vantor-state = { workspace = true }
+vantor-tonic = { workspace = true, features = ["client"] }
 vantor-types = { workspace = true }
 sqlx = { workspace = true, optional = true }
 time = { workspace = true }

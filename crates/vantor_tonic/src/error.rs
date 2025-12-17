@@ -7,4 +7,7 @@ pub enum ClientError {
 
     #[error(transparent)]
     HttpError(#[from] vantor_http::error::ClientError),
+
+    #[error("Unauthorized")]
+    Unauthorized,
 }
