@@ -18,6 +18,7 @@ vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, default-features = false }
 vantor-evaluate = { workspace = true }
 vantor-events = { workspace = true, features = ["kafka-vendored", "rabbitmq", "redis_events"], default-features = false }
+vantor-http = { workspace = true }
 vantor-observability = { workspace = true }
 vantor-profile = { workspace = true }
 vantor-settings = { workspace = true }

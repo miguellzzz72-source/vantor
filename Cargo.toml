@@ -26,6 +26,7 @@ vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.13.0" }
 vantor-drift = { path = "crates/vantor_drift", version = "0.13.0", default-features = false }
 vantor-evaluate = { path = "crates/vantor_evaluate", version = "0.13.0" }
 vantor-events = { path = "crates/vantor_events", version = "0.13.0", default-features = false }
+vantor-http = { path = "crates/vantor_http", version = "0.13.0" }
 vantor-observability = { path = "crates/vantor_observability", version = "0.13.0" }
 vantor-profile = { path = "crates/vantor_profile", version = "0.13.0" }
 vantor-server = { path = "crates/vantor_server", version = "0.13.0" }
