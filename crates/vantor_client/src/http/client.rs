@@ -1,6 +1,6 @@
 #![allow(clippy::useless_conversion)]
-use crate::error::ClientError;
 use pyo3::{prelude::*, IntoPyObjectExt};
+use vantor_http::error::ClientError;
 use vantor_settings::http::HttpConfig;
 use vantor_types::contracts::{
     DriftAlertPaginationRequest, DriftAlertPaginationResponse, DriftRequest, GetProfileRequest,
@@ -14,7 +14,7 @@ use vantor_types::{
     TraceSpansResponse,
 };
 
-use crate::http::HttpClient;
+use vantor_http::HttpClient;
 use vantor_types::{
     psi::BinnedPsiFeatureMetrics, spc::SpcDriftFeatures, BinnedMetrics, DriftProfile, DriftType,
     PyHelperFuncs,
