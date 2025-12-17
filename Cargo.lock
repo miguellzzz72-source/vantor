@@ -5780,6 +5780,7 @@ dependencies = [
  "vantor-settings",
  "vantor-sql",
  "vantor-state",
+ "vantor-tonic",
  "vantor-types",
  "serde",
  "serde_json",
