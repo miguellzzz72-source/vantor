@@ -6,7 +6,7 @@ pub mod profiler;
 
 pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
-pub use vantor_settings::HttpConfig;
+pub use vantor_settings::{grpc::GrpcConfig, HttpConfig};
 pub use vantor_types::{
     alert::{Alert, Alerts, CompressionType},
     create_feature_map,
@@ -88,6 +88,6 @@ pub use vantor_tracing::exporter::{
 };
 pub use vantor_tracing::tracer::*;
 pub use vantor_tracing::utils::{
-    get_current_active_span, get_function_type, ExportConfig, FunctionType, GrpcConfig,
-    OtelHttpConfig, OtelProtocol, SpanKind,
+    get_current_active_span, get_function_type, FunctionType, OtelExportConfig, OtelProtocol,
+    SpanKind,
 };
