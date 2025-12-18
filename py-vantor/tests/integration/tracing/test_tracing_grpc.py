@@ -1,7 +1,8 @@
 import time
 
-from .conftest import get_traces_from_jaeger  # type: ignore
 from vantor.client import VantorClient
+
+from .conftest import get_traces_from_jaeger  # type: ignore
 
 
 def test_tracer_grpc(setup_tracer_grpc):
