@@ -5,7 +5,7 @@ use axum::{
     http::{header, Request, StatusCode},
 };
 use http_body_util::BodyExt;
-use potato_head::{create_score_prompt, LLMTestServer};
+use potato_head::mock::{create_score_prompt, LLMTestServer};
 use vantor_dataframe::parquet::dataframe::ParquetDataFrame;
 use vantor_drift::psi::PsiMonitor;
 use vantor_drift::spc::SpcMonitor;
