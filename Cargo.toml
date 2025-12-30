@@ -26,6 +26,7 @@ vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.13.0" }
 vantor-drift = { path = "crates/vantor_drift", version = "0.13.0", default-features = false }
 vantor-evaluate = { path = "crates/vantor_evaluate", version = "0.13.0" }
 vantor-events = { path = "crates/vantor_events", version = "0.13.0", default-features = false }
+vantor-http = { path = "crates/vantor_http", version = "0.13.0" }
 vantor-observability = { path = "crates/vantor_observability", version = "0.13.0" }
 vantor-profile = { path = "crates/vantor_profile", version = "0.13.0" }
 vantor-server = { path = "crates/vantor_server", version = "0.13.0" }
@@ -34,6 +35,7 @@ vantor-settings = { path = "crates/vantor_settings", version = "0.13.0" }
 vantor-dataframe = { path = "crates/vantor_dataframe", version = "0.13.0" }
 vantor-state = { path = "crates/vantor_state", version = "0.13.0" }
 vantor-sql = { path = "crates/vantor_sql", version = "0.13.0" }
+vantor-tonic = { path = "crates/vantor_tonic", version = "0.13.0" }
 vantor-tracing = { path = "crates/vantor_tracing", version = "0.13.0" }
 vantor-types = { path = "crates/vantor_types", version = "0.13.0" }
 vantor-mocks = { path = "crates/vantor_mocks" }
@@ -72,11 +74,11 @@ noisy_float = "0.*"
 numpy = "0.*"
 num-traits = "0.*"
 object_store = { version = "0.*", features = ["aws", "azure", "gcp" ] }
-opentelemetry = { version = "0.*" }
-opentelemetry-stdout = "0.*"
-opentelemetry_sdk = { version = "0.*", features = ["trace"] }
-opentelemetry-proto = { version = "0.*" }
-opentelemetry-otlp = { version = "0.*", features = ["grpc-tonic"] }
+opentelemetry = { version = "0.31.0" }
+opentelemetry-stdout = "0.31.0"
+opentelemetry_sdk = { version = "0.31.0", features = ["trace"] }
+opentelemetry-proto = { version = "0.31.0" , features = ["trace"] }
+opentelemetry-otlp = { version = "0.31.0", features = ["grpc-tonic", "trace"] }
 parquet = { version = ">=55.*", features = ["arrow"] }
 password-auth = "1.*"
 potato-head = "0.*"
@@ -108,6 +110,15 @@ tracing-subscriber = {version = "0.*", features = ["json", "time"]}
 url = "2.*"
 statrs = "0.18.0"
 
+# gRPC/Tonic dependencies
+tonic = { version = "0.*" }
+tonic-health = { version = "0.*" }
+tonic-middleware = { version = "0.*" } # need for async interceptors
+tonic-prost = { version = "0.*" }
+prost = { version = "0.*" }
+prost-types = { version = "0.*" }
+
+
 # RabbitMQ dependencies
 lapin = { version = "2.*" }
 
@@ -120,4 +131,3 @@ opt-level = 3
 [profile.release-no-lto]
 inherits = "release"
 lto = false
-

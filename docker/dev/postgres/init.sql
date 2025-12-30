@@ -1,1 +1,2 @@
 CREATE SCHEMA if not exists vantor;
+CREATE EXTENSION IF NOT EXISTS pg_cron;
