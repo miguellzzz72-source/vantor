@@ -6,7 +6,7 @@ pub mod profiler;
 
 pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
-pub use vantor_settings::HttpConfig;
+pub use vantor_settings::{grpc::GrpcConfig, HttpConfig};
 pub use vantor_types::{
     alert::{Alert, Alerts, CompressionType},
     create_feature_map,
@@ -18,7 +18,7 @@ pub use vantor_types::{
     eval::LLMEvalMetric,
     llm::{
         LLMAlertConfig, LLMDriftConfig, LLMDriftMap, LLMDriftMetric, LLMDriftProfile,
-        LLMMetricAlertCondition, PaginationCursor, PaginationResponse,
+        LLMMetricAlertCondition,
     },
     psi::{
         Bin, BinnedPsiFeatureMetrics, BinnedPsiMetric, PsiAlertConfig, PsiChiSquareThreshold,
@@ -32,17 +32,18 @@ pub use vantor_types::{
     },
     sql::{TraceFilters, TraceListItem, TraceMetricBucket, TraceSpan},
     AlertDispatchType, AlertThreshold, Attribute, BinnedMetric, BinnedMetricStats, BinnedMetrics,
-    ConsoleDispatchConfig, CustomMetricRecord, DataType, Doane, DriftAlertRequest, DriftProfile,
-    DriftRequest, DriftType, EntityType, EqualWidthBinning, Feature, FeatureMap, Features,
+    ConsoleDispatchConfig, CustomMetricRecord, DataType, Doane, DriftAlertPaginationRequest,
+    DriftAlertPaginationResponse, DriftProfile, DriftRequest, DriftType, EntityIdTagsRequest,
+    EntityIdTagsResponse, EntityType, EqualWidthBinning, Feature, FeatureMap, Features,
     FreedmanDiaconis, GetProfileRequest, LLMDriftRecord, LLMDriftRecordPaginationRequest,
-    LLMMetricRecord, LLMRecord, LatencyMetrics, Manual, Metric, Metrics, ObservabilityMetrics,
-    OpsGenieDispatchConfig, ProfileRequest, ProfileStatusRequest, PsiRecord, QuantileBinning,
-    RecordType, RegisteredProfileResponse, Rice, RouteMetrics, Scott, VantorResponse,
-    VantorServerError, ServerRecord, ServerRecords, SlackDispatchConfig, SpanEvent, SpanLink,
-    SpcRecord, SquareRoot, Sturges, TagRecord, TagsResponse, TerrellScott, TimeInterval,
-    TraceBaggageRecord, TraceBaggageResponse, TraceMetricsRequest, TraceMetricsResponse,
-    TracePaginationResponse, TraceRecord, TraceSpanRecord, TraceSpansResponse, UpdateAlertResponse,
-    UpdateAlertStatus, VersionRequest,
+    LLMDriftRecordPaginationResponse, LLMMetricRecord, LLMRecord, LatencyMetrics, Manual, Metric,
+    Metrics, ObservabilityMetrics, OpsGenieDispatchConfig, ProfileRequest, ProfileStatusRequest,
+    PsiRecord, QuantileBinning, RecordType, RegisteredProfileResponse, Rice, RouteMetrics, Scott,
+    VantorResponse, VantorServerError, ServerRecord, ServerRecords, SlackDispatchConfig,
+    SpanEvent, SpanLink, SpcRecord, SquareRoot, Sturges, TagRecord, TagsResponse, TerrellScott,
+    TimeInterval, TraceBaggageRecord, TraceBaggageResponse, TraceMetricsRequest,
+    TraceMetricsResponse, TracePaginationResponse, TraceRecord, TraceRequest, TraceSpanRecord,
+    TraceSpansResponse, UpdateAlertResponse, UpdateAlertStatus, VersionRequest, VANTOR_TAG_PREFIX,
 };
 
 pub use crate::http::{PyVantorClient, VantorClient};
@@ -69,9 +70,9 @@ pub use vantor_profile::{
 };
 
 // exposing errors
-pub use error::ClientError;
 pub use vantor_drift::error::DriftError;
 pub use vantor_events::error::EventError;
+pub use vantor_http::error::ClientError;
 pub use vantor_profile::error::DataProfileError;
 pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeError, UtilError};
 
@@ -80,12 +81,13 @@ pub use vantor_evaluate::{
     llm::{async_evaluate_llm, evaluate_llm, workflow_from_eval_metrics},
     types::{EvaluationConfig, LLMEvalRecord, LLMEvalResults, LLMEvalTaskResult},
 };
+pub use vantor_tracing::error::TraceError;
 pub use vantor_tracing::exporter::{
     processor::BatchConfig, GrpcSpanExporter, HttpSpanExporter, StdoutSpanExporter,
     TestSpanExporter,
 };
 pub use vantor_tracing::tracer::*;
 pub use vantor_tracing::utils::{
-    get_function_type, ExportConfig, FunctionType, GrpcConfig, OtelHttpConfig, OtelProtocol,
+    get_current_active_span, get_function_type, FunctionType, OtelExportConfig, OtelProtocol,
     SpanKind,
 };
