@@ -5707,6 +5707,7 @@ dependencies = [
  "rayon",
  "rusty-logging",
  "vantor-dispatch",
+ "vantor-evaluate",
  "vantor-settings",
  "vantor-sql",
  "vantor-types",
