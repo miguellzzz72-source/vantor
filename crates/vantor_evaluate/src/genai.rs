@@ -8,7 +8,7 @@ use crate::util::{
 use potato_head::{Agent, Provider, Task, Workflow, WorkflowError};
 use pyo3::prelude::*;
 use vantor_state::app_state;
-use vantor_types::eval::GenAIEvalMetric;
+use vantor_types::genai::GenAIEvalMetric;
 use std::collections::hash_map::Entry;
 use std::collections::HashMap;
 use std::sync::Arc;

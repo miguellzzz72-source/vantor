@@ -5719,6 +5719,7 @@ dependencies = [
  "potato-head",
  "pyo3",
  "rayon",
+ "regex",
  "vantor-profile",
  "vantor-state",
  "vantor-types",
