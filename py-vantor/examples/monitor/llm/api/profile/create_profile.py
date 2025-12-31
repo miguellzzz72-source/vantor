@@ -2,7 +2,7 @@ from pathlib import Path
 
 from vantor.alert import AlertThreshold
 from vantor.client import VantorClient
-from vantor.drift import GenAIDriftConfig, GenAIDriftMetric, GenAIDriftProfile
+from vantor.drift import GenAIDriftConfig, GenAIDriftMetric, GenAIEvalProfile
 from vantor.genai import Prompt, Score
 
 
@@ -99,7 +99,7 @@ reformulation = GenAIDriftMetric(
     alert_threshold=AlertThreshold.Above,
 )
 
-profile = GenAIDriftProfile(
+profile = GenAIEvalProfile(
     config=GenAIDriftConfig(
         space="vantor",
         name="genai_metrics",

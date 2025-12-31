@@ -2,7 +2,7 @@
 ### You would typically let the server handle this, but this is to demonstrate the functionality.
 
 from vantor.alert import AlertThreshold
-from vantor.drift import Drifter, GenAIDriftConfig, GenAIDriftMetric, GenAIDriftProfile
+from vantor.drift import Drifter, GenAIDriftConfig, GenAIDriftMetric, GenAIEvalProfile
 from vantor.genai import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import GenAIRecord
@@ -71,10 +71,10 @@ def create_query_reformulation_prompt():
     )
 
 
-def create_genai_drift_profile() -> GenAIDriftProfile:
+def create_genai_drift_profile() -> GenAIEvalProfile:
     """Helper function to create a GenAI drift profile for query reformulation tasks."""
     eval_prompt = create_reformulation_evaluation_prompt()
-    profile = GenAIDriftProfile(
+    profile = GenAIEvalProfile(
         config=GenAIDriftConfig(),
         metrics=[
             GenAIDriftMetric(
