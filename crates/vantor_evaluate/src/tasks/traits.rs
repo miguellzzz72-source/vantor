@@ -1,20 +1,7 @@
 use crate::error::EvaluationError;
-use vantor_types::genai::{AssertionResult, EvaluationContext};
+use vantor_types::genai::{AssertionResult, ComparisonOperator, EvaluationContext};
 use serde_json::Value;
 use std::fmt::Debug;
-/// Base trait for all evaluation tasks
-
-pub trait AssertionAccessor {
-    fn field_path(&self) -> &Option<String>;
-
-    fn id(&self) -> &String;
-
-    fn operator(&self) -> &vantor_types::genai::ComparisonOperator;
-
-    fn expected_value(&self) -> &Value;
-
-    fn depends_on(&self) -> &Vec<String>;
-}
 
 pub trait EvaluationTask: Debug + Send + Sync {
     /// Execute the task and return results
