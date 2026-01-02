@@ -12,6 +12,7 @@ license = "MIT"
 description = "Client and server contract for vantor"
 
 [dependencies]
+vantor-macro = { workspace = true }
 vantor-semver = { workspace = true }
 vantor-state = { workspace = true }
 base64 = { workspace = true }
