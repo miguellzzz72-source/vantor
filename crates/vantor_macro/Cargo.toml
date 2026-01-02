@@ -1,0 +1,12 @@
+[package]
+name = "vantor-macro"
+version = { workspace = true }
+edition = { workspace = true }
+repository = { workspace = true }
+
+[lib]
+proc-macro = false
+
+
+[dependencies]
+thiserror = { workspace = true }
