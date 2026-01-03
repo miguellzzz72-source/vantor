@@ -218,7 +218,7 @@ mod tests {
     use crate::sql::schema::User;
     use crate::sql::traits::EntitySqlLogic;
     use chrono::{Duration, Utc};
-    use potato_head::{create_uuid7, mock::create_score_prompt};
+    use potato_head::create_uuid7;
     use rand::Rng;
     use vantor_semver::VersionType;
     use vantor_settings::ObjectStorageSettings;
