@@ -3,8 +3,8 @@ use std::sync::Arc;
 use pyo3::prelude::*;
 use vantor_drift::{error::DriftError, GenAIEvaluator};
 use vantor_state::app_state;
-use vantor_types::genai::{GenAIDriftConfig, GenAIDriftMetric, GenAIEvalProfile};
-use vantor_types::{GenAIMetricRecord, GenAIRecord};
+use vantor_types::genai::{AssertionTask, GenAIDriftConfig, GenAIEvalProfile, LLMJudgeTask};
+use vantor_types::GenAIRecord;
 /// Using "ClientGenAIDrifter" to avoid confusion with the server-side GenAIDrifter
 pub struct ClientGenAIDrifter {}
 
