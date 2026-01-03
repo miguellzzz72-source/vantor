@@ -6,7 +6,7 @@ use potato_head::workflow;
 use vantor_sql::sql::traits::{GenAIDriftSqlLogic, ProfileSqlLogic};
 use vantor_sql::PostgresClient;
 use vantor_types::genai::{GenAIEvalProfile, GenAIEvalSet};
-use vantor_types::{GenAITaskRecord, Status};
+use vantor_types::{GenAIEventRecord, GenAITaskRecord, Status};
 use sqlx::{Pool, Postgres};
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -29,7 +29,7 @@ impl GenAIPoller {
     #[instrument(skip_all)]
     pub async fn process_event_record(
         &mut self,
-        record: &GenAITaskRecord,
+        record: &GenAIEventRecord,
         profile: &GenAIEvalProfile,
     ) -> Result<GenAIEvalSet, DriftError> {
         debug!("Processing workflow");
