@@ -148,7 +148,7 @@ mod tests {
     use vantor_types::genai::{
         GenAIAlertConfig, GenAIDriftConfig, GenAIEvalProfile, LLMJudgeTask,
     };
-    use vantor_types::{AlertDispatchConfig, ConsoleDispatchConfig};
+    use vantor_types::{AlertDispatchConfig, AlertThreshold, ConsoleDispatchConfig};
     use serde_json::Value;
 
     async fn get_test_drifter() -> GenAIDrifter {
