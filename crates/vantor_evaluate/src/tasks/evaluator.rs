@@ -1,5 +1,4 @@
 use crate::error::EvaluationError;
-use crate::tasks::assertion;
 use regex::Regex;
 use vantor_types::genai::ValueExt;
 use vantor_types::genai::{traits::TaskAccessor, AssertionResult, ComparisonOperator};
