@@ -1,4 +1,4 @@
-UPDATE vantor.genai_event_record
+UPDATE vantor.genai_eval_record
 SET status       = $1,
     processing_ended_at = CURRENT_TIMESTAMP,
     updated_at   = CURRENT_TIMESTAMP,
