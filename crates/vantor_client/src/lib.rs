@@ -78,7 +78,7 @@ pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeErro
 pub use vantor_evaluate::{
     error::EvaluationError,
     genai::evaluate_genai_dataset,
-    types::{EvaluationConfig, GenAIEvalResults},
+    types::{EvaluationConfig, GenAIEvalResults, GenAIEvalResults},
 };
 pub use vantor_tracing::error::TraceError;
 pub use vantor_tracing::exporter::{
