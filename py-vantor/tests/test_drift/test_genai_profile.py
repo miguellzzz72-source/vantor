@@ -7,7 +7,7 @@ from vantor.alert import AlertThreshold
 from vantor.drift import Drifter, GenAIDriftConfig, GenAIDriftMetric, GenAIEvalProfile
 from vantor.genai import Agent, Prompt, Score, Task, Workflow
 from vantor.mock import LLMTestServer
-from vantor.queue import GenAIRecord
+from vantor.queue import GenAIEvalRecord
 
 
 class TaskOutput(BaseModel):
@@ -277,7 +277,7 @@ def test_genai_drifter():
             ],
         )
 
-        record = GenAIRecord(
+        record = GenAIEvalRecord(
             context={
                 "input": "What is the capital of France?",
                 "response": "The capital of France is Paris.",

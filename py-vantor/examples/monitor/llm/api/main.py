@@ -5,7 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from vantor.genai import Agent, Prompt
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
-from vantor.queue import GenAIRecord, Queue, VantorQueue
+from vantor.queue import GenAIEvalRecord, Queue, VantorQueue
 from vantor.transport import HttpConfig
 
 from .assets.prompts import prompt_state
@@ -53,7 +53,7 @@ async def predict(request: Request, payload: Question) -> Answer:
     ).response_text()
 
     queue.insert(
-        GenAIRecord(
+        GenAIEvalRecord(
             context={
                 "user_input": payload.question,
                 "reformulated_query": reformulated_query,
