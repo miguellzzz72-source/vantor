@@ -1,4 +1,4 @@
-UPDATE vantor.genai_eval_task_result
+UPDATE vantor.genai_eval_task
 SET
     archived = true,
     updated_at = CURRENT_TIMESTAMP

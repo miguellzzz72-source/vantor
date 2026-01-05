@@ -1,4 +1,4 @@
-INSERT INTO vantor.genai_eval_task_result (
+INSERT INTO vantor.genai_eval_task (
     created_at,
     record_uid,
     entity_id,
