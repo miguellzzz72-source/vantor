@@ -349,7 +349,10 @@ mod tests {
             FROM vantor.genai_eval_record;
 
             DELETE
-            FROM vantor.genai_drift;
+            FROM vantor.genai_eval_task;
+
+            DELETE
+            FROM vantor.genai_eval_workflow;
 
             DELETE
             FROM vantor.spans;
