@@ -7,6 +7,7 @@ use pyo3::types::PyList;
 use pyo3::IntoPyObjectExt;
 use vantor_drift::error::DriftError;
 use vantor_drift::spc::SpcDriftMap;
+use vantor_types::genai::utils::extract_assertion_tasks_from_pylist;
 use vantor_types::genai::{AssertionTask, GenAIEvalResultSet, LLMJudgeTask};
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::{
