@@ -5,7 +5,7 @@ from vantor.alert import AlertThreshold
 from vantor.drift import Drifter, GenAIDriftConfig, GenAIDriftMetric, GenAIEvalProfile
 from vantor.genai import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
-from vantor.queue import GenAIRecord
+from vantor.queue import GenAIEvalRecord
 
 RustyLogger.setup_logging(LoggingConfig(log_level=LogLevel.Debug))
 
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     response = agent.execute_prompt(prompt=prompt.bind(user_query=user_query))
 
     profile = create_genai_drift_profile()
-    record = GenAIRecord(
+    record = GenAIEvalRecord(
         context={"user_query": user_query, "response": response.response_text()},
     )
 
