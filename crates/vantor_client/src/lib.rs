@@ -17,8 +17,7 @@ pub use vantor_types::{
     },
     genai::{
         AssertionTask, ComparisonOperator, GenAIAlertConfig, GenAIDriftConfig,
-        GenAIEvalAlertCondition, GenAIEvalDataset, GenAIEvalProfile, GenAIEvalResultSet,
-        GenAIEvalSet, LLMJudgeTask,
+        GenAIEvalAlertCondition, GenAIEvalProfile, GenAIEvalResultSet, GenAIEvalSet, LLMJudgeTask,
     },
     psi::{
         Bin, BinnedPsiFeatureMetrics, BinnedPsiMetric, PsiAlertConfig, PsiChiSquareThreshold,
@@ -79,7 +78,7 @@ pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeErro
 
 pub use vantor_evaluate::{
     error::EvaluationError,
-    genai::evaluate_genai_dataset,
+    genai::GenAIEvalDataset,
     types::{AlignedEvalResult, EvaluationConfig, GenAIEvalResults},
 };
 pub use vantor_tracing::error::TraceError;
