@@ -5,6 +5,7 @@ use vantor_types::BoxedGenAIEvalRecord;
 use vantor_types::QueueExt;
 use vantor_types::{MessageRecord, ServerRecord, ServerRecords};
 
+#[derive(Default)]
 pub struct GenAIEvalRecordQueue {}
 
 impl GenAIEvalRecordQueue {
