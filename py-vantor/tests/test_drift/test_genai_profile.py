@@ -1,14 +1,15 @@
 from typing import cast
+
 from pydantic import BaseModel
 from vantor._vantor import GenAIEvalResultSet
-from vantor.alert import AlertThreshold, AlertCondition
+from vantor.alert import AlertCondition, AlertThreshold
 from vantor.drift import (
+    ComparisonOperator,
     Drifter,
+    GenAIAlertConfig,
     GenAIDriftConfig,
     GenAIEvalProfile,
-    GenAIAlertConfig,
     LLMJudgeTask,
-    ComparisonOperator,
 )
 from vantor.genai import Prompt, Score
 from vantor.mock import LLMTestServer
