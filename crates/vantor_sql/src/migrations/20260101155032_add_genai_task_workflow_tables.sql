@@ -1,0 +1,90 @@
+-- ============================================================================
+-- Evaluation Workflow Summary Table
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS vantor.genai_eval_workflow (
+    created_at TIMESTAMPTZ NOT NULL,
+    record_uid TEXT NOT NULL,
+    entity_id INTEGER NOT NULL,
+    total_tasks INTEGER NOT NULL,
+    passed_tasks INTEGER NOT NULL,
+    failed_tasks INTEGER NOT NULL,
+    pass_rate DOUBLE PRECISION NOT NULL,
+    duration_ms BIGINT,
+    updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+    archived BOOLEAN DEFAULT FALSE,
+    PRIMARY KEY (created_at, record_uid),
+    CONSTRAINT fk_entity FOREIGN KEY (entity_id) REFERENCES vantor.drift_entities(id) ON DELETE CASCADE
+)
+PARTITION BY RANGE (created_at);
+
+CREATE INDEX idx_genai_eval_workflow_lookup
+ON vantor.genai_eval_workflow (created_at, entity_id DESC);
+
+-- partition
+SELECT vantor.create_parent(
+    'vantor.genai_eval_workflow',
+    'created_at',
+    '1 day'
+);
+
+UPDATE vantor.part_config
+SET retention = '90 days'
+WHERE parent_table = 'vantor.genai_eval_workflow';
+
+
+CREATE TABLE IF NOT EXISTS vantor.genai_eval_task (
+    created_at TIMESTAMPTZ NOT NULL,
+    record_uid TEXT NOT NULL,
+    entity_id INTEGER NOT NULL,
+    task_id TEXT NOT NULL,
+    task_type TEXT NOT NULL,
+    passed BOOLEAN NOT NULL,
+    value DOUBLE PRECISION NOT NULL,
+    field_path TEXT,
+    operator TEXT NOT NULL,
+    expected JSONB NOT NULL,
+    actual JSONB NOT NULL,
+    message TEXT,
+    updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+    archived BOOLEAN DEFAULT FALSE,
+    PRIMARY KEY (record_uid, task_id, created_at)
+)
+PARTITION BY RANGE (created_at);
+
+CREATE INDEX idx_genai_eval_task_record_lookup
+ON vantor.genai_eval_task (created_at, record_uid DESC);
+
+CREATE INDEX idx_genai_eval_entity_id_lookup
+ON vantor.genai_eval_task (created_at, entity_id DESC);
+
+-- Setup partitioning
+SELECT vantor.create_parent(
+    'vantor.genai_eval_task',
+    'created_at',
+    '1 day'
+);
+
+UPDATE vantor.part_config SET retention = '90 days' WHERE parent_table = 'vantor.genai_eval_task';
+
+-- Need to drop old genai_drift table if it exists
+DROP TABLE IF EXISTS vantor.genai_drift CASCADE;
+
+-- drop genai_drift part_config entry
+DELETE FROM vantor.part_config WHERE parent_table = 'vantor.genai_drift';
+
+-- delete all partitions of genai_drift
+DO $$
+DECLARE
+    partition_record RECORD;
+BEGIN
+    FOR partition_record IN
+        SELECT tablename
+        FROM pg_tables
+        WHERE schemaname = 'vantor'
+          AND tablename LIKE 'genai_drift_%'
+    LOOP
+        EXECUTE format('DROP TABLE IF EXISTS vantor.%I CASCADE', partition_record.tablename);
+        RAISE NOTICE 'Dropped partition table: %', partition_record.tablename;
+    END LOOP;
+END $$;
