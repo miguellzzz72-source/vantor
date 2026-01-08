@@ -16,8 +16,10 @@ from . import (
     types,
     util,
 )
-from ._vantor import (
+from ._vantor import (  # genai
+    AssertionTask,
     CommonCrons,
+    ComparisonOperator,
     CustomDriftProfile,
     CustomMetric,
     CustomMetricAlertConfig,
@@ -31,14 +33,13 @@ from ._vantor import (
     Features,
     FreedmanDiaconis,
     GenAIDriftConfig,
-    GenAIDriftMetric,
-    GenAIDriftProfile,
-    GenAIEvalMetric,
+    GenAIEvalProfile,
     GenAIEvalRecord,
     GenAIEvalResults,
     GrpcConfig,
     HttpConfig,
     KafkaConfig,
+    LLMJudgeTask,
     LoggingConfig,
     Manual,
     Metric,
@@ -51,7 +52,7 @@ from ._vantor import (
     Queue,
 )
 from ._vantor import QueueFeature as Feature
-from ._vantor import (
+from ._vantor import (  # genai
     RabbitMQConfig,
     RedisConfig,
     Rice,
@@ -70,7 +71,6 @@ from ._vantor import (
     TerrellScott,
     _get_log_level,
     _log_json,
-    evaluate_genai,
 )
 
 # Configure Rust logging for Python based on environment variables
@@ -120,9 +120,6 @@ __all__ = [
     "Scott",
     "TerrellScott",
     "FreedmanDiaconis",
-    "GenAIDriftMetric",
-    "GenAIDriftConfig",
-    "GenAIDriftProfile",
     "DataProfiler",
     "DataProfile",
     "VantorQueue",
@@ -136,13 +133,17 @@ __all__ = [
     "SpcAlertConfig",
     "CustomMetricAlertConfig",
     "VantorClient",
-    "GenAIEvalMetric",
-    "GenAIEvalResults",
-    "GenAIEvalRecord",
-    "evaluate_genai",
     "HttpConfig",
     "GrpcConfig",
     "KafkaConfig",
     "RabbitMQConfig",
     "RedisConfig",
+    # genai
+    "GenAIDriftConfig",
+    "GenAIEvalProfile",
+    "GenAIEvalRecord",
+    "LLMJudgeTask",
+    "AssertionTask",
+    "ComparisonOperator",
+    "GenAIEvalResults",
 ]
