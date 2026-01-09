@@ -394,11 +394,9 @@ impl PyVantorClient {
             DriftType::Custom => {
                 PyVantorClient::get_custom_binned_drift(py, &self.client.client, drift_request)
             }
-            DriftType::GenAI => PyVantorClient::get_genai_metric_binned_drift(
-                py,
-                &self.client.client,
-                drift_request,
-            ),
+            DriftType::GenAI => {
+                PyVantorClient::get_genai_task_binned_drift(py, &self.client.client, drift_request)
+            }
         }
     }
 
@@ -583,7 +581,7 @@ impl PyVantorClient {
         Ok(results.into_bound_py_any(py).unwrap())
     }
 
-    fn get_genai_metric_binned_drift<'py>(
+    fn get_genai_task_binned_drift<'py>(
         py: Python<'py>,
         client: &HttpClient,
         drift_request: DriftRequest,
@@ -591,7 +589,7 @@ impl PyVantorClient {
         let query_string = serde_qs::to_string(&drift_request)?;
 
         let response = client.request(
-            Routes::GenAIDrift,
+            Routes::GenAITaskDrift,
             RequestType::Get,
             None,
             Some(query_string),
