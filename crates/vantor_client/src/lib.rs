@@ -75,8 +75,11 @@ pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeErro
 
 pub use vantor_evaluate::{
     error::EvaluationError,
+    evaluate::types::{
+        AlignedEvalResult, ComparisonResults, EvaluationConfig, GenAIEvalResults, MissingTask,
+        TaskComparison, WorkflowComparison,
+    },
     genai::GenAIEvalDataset,
-    types::{AlignedEvalResult, EvaluationConfig, GenAIEvalResults},
 };
 pub use vantor_tracing::error::TraceError;
 pub use vantor_tracing::exporter::{
