@@ -9,12 +9,7 @@ Uses only assertion-based tasks to showcase objective metric tracking across run
 from typing import List
 
 from pydantic import BaseModel
-from vantor.evaluate import (
-    AssertionTask,
-    ComparisonOperator,
-    EvaluationConfig,
-    GenAIEvalDataset,
-)
+from vantor.evaluate import AssertionTask, ComparisonOperator, GenAIEvalDataset
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import GenAIEvalRecord
 
