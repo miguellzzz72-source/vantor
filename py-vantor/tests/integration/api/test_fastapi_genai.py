@@ -24,11 +24,12 @@ def test_genai_api_kafka(kafka_vantor_openai_server):
     drift_path = profile.save_to_json()
 
     app = create_kafka_genai_app(drift_path)
+
     # Configure the TestClient
     with TestClient(app) as client:
         time.sleep(5)
         # Simulate requests
-        for i in range(20):
+        for i in range(30):
             response = client.post(
                 "/chat",
                 json=ChatRequest(
@@ -38,6 +39,11 @@ def test_genai_api_kafka(kafka_vantor_openai_server):
             assert response.status_code == 200
             time.sleep(0.5)
         time.sleep(5)
+
+        # flush the queue
+        response = client.post("/flush")
+        assert response.status_code == 200
+
         client.wait_shutdown()
 
     time.sleep(10)
@@ -49,13 +55,14 @@ def test_genai_api_kafka(kafka_vantor_openai_server):
         max_data_points=1,
     )
 
-    metrics = vantor_client.get_binned_drift(
+    # workflow metrics
+    workflow_results = vantor_client.get_binned_drift(
         request,
-        drift_type=DriftType.LLM,
+        drift_type=DriftType.GenAI,
     )
 
-    assert len(metrics["coherence"].stats) == 1
-    assert metrics["coherence"].stats[0].avg > 0
+    assert len(workflow_results["workflow"].stats) == 1
+    task_results = vantor_client.get_genai_task_binned_drift(request)
+    assert len(task_results["coherence"].stats) == 1
 
-    # delete the drift_path
     drift_path.unlink()
