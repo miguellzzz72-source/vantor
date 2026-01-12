@@ -23,6 +23,7 @@ use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::sql::traits::EntitySqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_tonic::GrpcClient;
+use vantor_types::genai::ExecutionPlan;
 use vantor_types::spc::SpcDriftConfig;
 use vantor_types::spc::{SpcAlertConfig, SpcDriftProfile};
 use vantor_types::JwtToken;
@@ -407,6 +408,7 @@ impl TestHelper {
                     pass_rate: 0.8,
                     duration_ms: 1500,
                     entity_uid: uid.to_string(),
+                    execution_plan: ExecutionPlan::default(),
                 };
                 records.push(ServerRecord::GenAIWorkflowRecord(record));
             }
