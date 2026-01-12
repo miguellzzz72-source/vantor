@@ -13,7 +13,6 @@ use datafusion::prelude::SessionContext;
 use vantor_settings::ObjectStorageSettings;
 use vantor_types::{GenAIEvalWorkflowResult, ServerRecords, StorageType, ToDriftRecords};
 use std::sync::Arc;
-use tokio::runtime::Id;
 
 pub struct GenAIWorkflowDataFrame {
     schema: Arc<Schema>,
