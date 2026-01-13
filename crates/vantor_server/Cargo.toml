@@ -21,7 +21,7 @@ vantor-drift = { workspace = true, features = ["sql"] }
 vantor-observability = { workspace = true }
 vantor-sql = { workspace = true }
 vantor-tonic = { workspace = true, features = ["server"] }
-test-utils = { workspace = true }
+
 
 anyhow = {workspace = true}
 axum = {workspace = true}
@@ -66,6 +66,7 @@ serde_qs = { workspace = true }
 tower = { version = "0.*", features = ["util"] }
 url = { workspace = true }
 vantor-tonic = { workspace = true, features = ["client"] }
+test-utils = { workspace = true }
 
 [features]
 default = []
