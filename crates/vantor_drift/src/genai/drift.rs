@@ -145,9 +145,7 @@ mod tests {
     use super::*;
     use potato_head::mock::create_score_prompt;
     use vantor_types::genai::{ComparisonOperator, EvaluationTasks};
-    use vantor_types::genai::{
-        GenAIAlertConfig, GenAIDriftConfig, GenAIEvalProfile, LLMJudgeTask,
-    };
+    use vantor_types::genai::{GenAIAlertConfig, GenAIEvalConfig, GenAIEvalProfile, LLMJudgeTask};
     use vantor_types::{
         AlertCondition, AlertDispatchConfig, AlertThreshold, ConsoleDispatchConfig,
     };
@@ -197,7 +195,7 @@ mod tests {
         };
 
         let drift_config =
-            GenAIDriftConfig::new("vantor", "ML", "0.1.0", 1.0, alert_config, None).unwrap();
+            GenAIEvalConfig::new("vantor", "ML", "0.1.0", 1.0, alert_config, None).unwrap();
 
         let profile = GenAIEvalProfile::new(drift_config, tasks).await.unwrap();
 
