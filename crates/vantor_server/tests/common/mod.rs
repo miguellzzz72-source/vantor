@@ -23,6 +23,7 @@ use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::sql::traits::EntitySqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_tonic::GrpcClient;
+use vantor_types::custom::ComparisonMetricAlert;
 use vantor_types::genai::ExecutionPlan;
 use vantor_types::spc::SpcDriftConfig;
 use vantor_types::spc::{SpcAlertConfig, SpcDriftProfile};
@@ -33,7 +34,8 @@ use vantor_types::{
         ComparisonOperator, EvaluationTasks, GenAIAlertConfig, GenAIEvalConfig, GenAIEvalProfile,
         LLMJudgeTask,
     },
-    CustomMetricRecord, GenAIEvalTaskResult, GenAIEvalWorkflowResult, MessageRecord, PsiRecord,
+    AlertMap, CustomMetricRecord, GenAIEvalTaskResult, GenAIEvalWorkflowResult, MessageRecord,
+    PsiRecord,
 };
 use vantor_types::{
     BoxedGenAIEvalRecord, GenAIEvalRecord, ServerRecord, ServerRecords, SpcRecord, Status,
@@ -41,7 +43,6 @@ use vantor_types::{
 use vantor_types::{DriftType, RecordType};
 use serde_json::Value;
 use sqlx::{PgPool, Pool, Postgres};
-use std::collections::BTreeMap;
 use std::env;
 use std::sync::Arc;
 use tokio::runtime;
@@ -492,12 +493,17 @@ impl TestHelper {
             ("Custom Model Alert", custom_id),
             ("SPC Model Alert", spc_id),
         ];
-        for (entity_name, id) in entities {
+        for (_entity_name, id) in entities {
             for _ in 0..3 {
-                let mut alert = BTreeMap::new();
-                alert.insert("alert_name".to_string(), entity_name.to_string());
-                alert.insert("alert_level".to_string(), "high".to_string());
-                PostgresClient::insert_drift_alert(&self.pool, &id, entity_name, &alert).await?;
+                let alert = AlertMap::Custom(ComparisonMetricAlert {
+                    metric_name: "test_metric".to_string(),
+                    baseline_value: 5.0,
+                    observed_value: 10.0,
+                    delta: Some(1.0),
+                    alert_threshold: vantor_types::AlertThreshold::Above,
+                });
+
+                PostgresClient::insert_drift_alert(&self.pool, &id, &alert).await?;
             }
         }
 
