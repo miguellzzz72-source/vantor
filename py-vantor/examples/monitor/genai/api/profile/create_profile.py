@@ -5,7 +5,7 @@ from vantor.alert import AlertCondition, AlertThreshold
 from vantor.client import VantorClient
 from vantor.drift import (
     GenAIAlertConfig,
-    GenAIDriftConfig,
+    GenAIEvalConfig,
     GenAIEvalProfile,
     LLMJudgeTask,
 )
@@ -109,7 +109,7 @@ reformulation = LLMJudgeTask(
 )
 
 profile = GenAIEvalProfile(
-    config=GenAIDriftConfig(
+    config=GenAIEvalConfig(
         space="vantor",
         name="genai_metrics",
         version="0.0.1",

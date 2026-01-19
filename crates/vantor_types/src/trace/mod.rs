@@ -37,6 +37,8 @@ pub const VANTOR_SCOPE: &str = "vantor.scope";
 pub const VANTOR_SCOPE_DEFAULT: &str = concat!("vantor.tracer.", env!("CARGO_PKG_VERSION"));
 pub const SPAN_ERROR: &str = "span.error";
 pub const EXCEPTION_TRACEBACK: &str = "exception.traceback";
+pub const VANTOR_QUEUE_RECORD: &str = "vantor.queue.record";
+pub const VANTOR_QUEUE_EVENT: &str = "vantor.queue.event";
 
 // patterns for identifying baggage and tags
 pub const BAGGAGE_PATTERN: &str = "baggage.";
