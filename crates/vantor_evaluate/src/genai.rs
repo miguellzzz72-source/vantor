@@ -8,7 +8,7 @@ use pyo3::prelude::*;
 use pyo3::types::{PyList, PySlice};
 use pyo3::IntoPyObjectExt;
 use vantor_state::app_state;
-use vantor_types::genai::{AssertionTask, GenAIDriftConfig, GenAIEvalProfile, LLMJudgeTask};
+use vantor_types::genai::{AssertionTask, GenAIEvalConfig, GenAIEvalProfile, LLMJudgeTask};
 use vantor_types::GenAIEvalRecord;
 use vantor_types::PyHelperFuncs;
 use serde::{Deserialize, Serialize};
@@ -134,7 +134,7 @@ impl GenAIEvalDataset {
         records: Vec<GenAIEvalRecord>,
         tasks: &Bound<'_, PyList>,
     ) -> Result<Self, EvaluationError> {
-        let profile = GenAIEvalProfile::new_py(GenAIDriftConfig::default(), tasks)?;
+        let profile = GenAIEvalProfile::new_py(GenAIEvalConfig::default(), tasks)?;
 
         Ok(Self {
             records: Arc::new(records),
