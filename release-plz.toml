@@ -26,6 +26,14 @@ name = "vantor-events"
 publish = true
 
 [[package]]
+name = "vantor-http"
+publish = true
+
+[[package]]
+name = "vantor-macro"
+publish = true
+
+[[package]]
 name = "vantor-observability"
 publish = true
 
@@ -39,6 +47,10 @@ publish = true
 
 [[package]]
 name = "vantor-semver"
+publish = true
+
+[[package]]
+name = "vantor-tracing"
 publish = true
 
 [[package]]
