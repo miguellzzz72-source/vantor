@@ -54,6 +54,10 @@ name = "vantor-tracing"
 publish = true
 
 [[package]]
+name = "vantor-tonic"
+publish = true
+
+[[package]]
 name = "vantor-types"
 publish = true
 
