@@ -4,12 +4,15 @@ version = { workspace = true }
 edition = { workspace = true }
 repository = { workspace = true }
 
-[lib]
-proc-macro = false
+authors = [
+  "João <miguellzzz72-source@users.noreply.github.com>"
+]
 
 license = "MIT"
 description = "Macro utilities for vantor"
 
+[lib]
+proc-macro = false
 
 [dependencies]
 thiserror = { workspace = true }
