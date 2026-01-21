@@ -3,7 +3,6 @@ name = "vantor-tonic"
 version = { workspace = true }
 edition = { workspace = true }
 repository = { workspace = true }
-publish = ["--allow-dirty"]
 
 authors = [
   "João <miguellzzz72-source@users.noreply.github.com>"

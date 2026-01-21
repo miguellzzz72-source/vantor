@@ -56,6 +56,7 @@ publish = true
 [[package]]
 name = "vantor-tonic"
 publish = true
+no-verify = true
 
 [[package]]
 name = "vantor-types"
