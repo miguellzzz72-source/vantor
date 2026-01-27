@@ -63,7 +63,9 @@ def test_genai_tracing_api(vantor_grpc_openai_server):
     record_uid = response.json().get("record_uid")
     assert record_uid is not None
 
-    spans = vantor_client.get_trace_spans_from_tags(tags=[("vantor.queue.record", record_uid)])
+    spans = vantor_client.get_trace_spans_from_tags(
+        tags=[("vantor.queue.record", record_uid)]
+    )
 
     assert len(spans.spans) > 0
 
