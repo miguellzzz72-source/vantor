@@ -1,5 +1,8 @@
-# pylint: disable=dangerous-default-value,redefined-builtin,missing-param-doc,invalid-name
-# python/vantor/_vantor.pyi
+# AUTO-GENERATED STUB FILE. DO NOT EDIT.
+# pylint: disable=redefined-builtin, invalid-name, dangerous-default-value
+### header.pyi ###
+# pylint: disable=redefined-builtin, invalid-name, dangerous-default-value, missing-final-newline
+
 import datetime
 from pathlib import Path
 from types import TracebackType
@@ -14,11 +17,14 @@ from typing import (
     ParamSpec,
     Protocol,
     Sequence,
+    Tuple,
+    Type,
     TypeAlias,
-    TypeVar,
     Union,
     overload,
 )
+
+from typing_extensions import TypeVar
 
 SerializedType: TypeAlias = Union[str, int, float, dict, list]
 Context: TypeAlias = Union[Dict[str, Any], "BaseModel"]
@@ -26,10 +32,173 @@ Context: TypeAlias = Union[Dict[str, Any], "BaseModel"]
 P = ParamSpec("P")
 R = TypeVar("R")
 
-#########################
-# _vantor.genai types
-#########################
+class BaseModel(Protocol):
+    """Protocol for pydantic BaseModel to ensure compatibility with context"""
 
+    def model_dump(self) -> Dict[str, Any]:
+        """Dump the model as a dictionary"""
+
+    def model_dump_json(self) -> str:
+        """Dump the model as a JSON string"""
+
+    def __str__(self) -> str:
+        """String representation of the model"""
+
+### logging.pyi ###
+class LogLevel:
+    Debug: "LogLevel"
+    Info: "LogLevel"
+    Warn: "LogLevel"
+    Error: "LogLevel"
+    Trace: "LogLevel"
+
+class WriteLevel:
+    Stdout: "WriteLevel"
+    Stderror: "WriteLevel"
+
+class LoggingConfig:
+    show_threads: bool
+    log_level: LogLevel
+    write_level: WriteLevel
+    use_json: bool
+
+    def __init__(
+        self,
+        show_threads: bool = True,
+        log_level: LogLevel = LogLevel.Info,
+        write_level: WriteLevel = WriteLevel.Stdout,
+        use_json: bool = False,
+    ) -> None:
+        """
+        Logging configuration options.
+
+        Args:
+            show_threads:
+                Whether to include thread information in log messages.
+                Default is True.
+
+            log_level:
+                Log level for the logger.
+                Default is LogLevel.Info.
+
+            write_level:
+                Write level for the logger.
+                Default is WriteLevel.Stdout.
+
+            use_json:
+                Whether to write log messages in JSON format.
+                Default is False.
+        """
+
+    @staticmethod
+    def json_default() -> "LoggingConfig":
+        """Gets a default JSON configuration.
+
+        show_threads: True
+        log_level: Env or LogLevel.Info
+        write_level: WriteLevel.Stdout
+        use_json: True
+
+        Returns:
+            LoggingConfig:
+                The default JSON configuration.
+        """
+
+    @staticmethod
+    def default() -> "LoggingConfig":
+        """Gets a default configuration.
+
+        show_threads: True
+        log_level: Env or LogLevel.Info
+        write_level: WriteLevel.Stdout
+        use_json: False
+
+        Returns:
+            LoggingConfig:
+                The default JSON configuration.
+        """
+
+class RustyLogger:
+    """The Rusty Logger class to use with your python and rust-backed projects."""
+
+    @staticmethod
+    def setup_logging(config: Optional[LoggingConfig] = None) -> None:
+        """Sets up the logger with the given configuration.
+
+        Args:
+            config (LoggingConfig):
+                The configuration to use for the logger.
+        """
+
+    @staticmethod
+    def get_logger(config: Optional[LoggingConfig] = None) -> "RustyLogger":
+        """Gets the logger instance.
+
+        Args:
+            config (LoggingConfig):
+                The configuration to use for the logger.
+
+        Returns:
+            RustyLogger:
+                The logger instance.
+        """
+
+    def debug(self, message: str, *args) -> None:
+        """Logs a debug message.
+
+        Args:
+            message (str):
+                The message to log.
+
+            *args:
+                Additional arguments to log.
+        """
+
+    def info(self, message: str, *args) -> None:
+        """Logs an info message.
+
+        Args:
+            message (str):
+                The message to log.
+
+            *args:
+                Additional arguments to log.
+        """
+
+    def warn(self, message: str, *args) -> None:
+        """Logs a warning message.
+
+        Args:
+            message (str):
+                The message to log.
+
+            *args:
+                Additional arguments to log.
+        """
+
+    def error(self, message: str, *args) -> None:
+        """Logs an error message.
+
+        Args:
+            message (str):
+                The message to log.
+
+            *args:
+                Additional arguments to log.
+        """
+
+    def trace(self, message: str, *args) -> None:
+        """Logs a trace message.
+
+        Args:
+            message (str):
+                The message to log.
+
+            *args:
+                Additional arguments to log.
+        """
+
+### potato.pyi ###
 class Provider:
     """Provider enumeration for LLM services.
 
@@ -197,7 +366,7 @@ class Score:
             model="openai:gpt-4o",
             messages="What is the score of this response?",
             system_instructions="system_prompt",
-            response_format=Score,
+            output_type=Score,
         )
     ```
     """
@@ -233,7 +402,9 @@ PromptMessage: TypeAlias = Union[
     List[Union[str, "ChatMessage", "MessageParam", "GeminiContent"]],
 ]
 
-class Prompt:
+OutputType = TypeVar("OutputType")
+
+class Prompt(Generic[OutputType]):
     """Prompt for interacting with an LLM API.
 
     The Prompt class handles message parsing, provider-specific formatting, and
@@ -247,7 +418,7 @@ class Prompt:
         provider: Provider | str,
         system_instructions: Optional[PromptMessage] = None,
         model_settings: Optional[ModelSettings | OpenAIChatSettings | GeminiSettings | AnthropicSettings] = None,
-        output_type: Optional[Any] = None,
+        output_type: Optional[Type[OutputType]] = None,
     ) -> None:
         """Initialize a Prompt object.
 
@@ -271,8 +442,9 @@ class Prompt:
             model_settings (Optional[ModelSettings | OpenAIChatSettings | GeminiSettings | AnthropicSettings]):
                 Optional model-specific settings (temperature, max_tokens, etc.)
                 If None, provider default settings will be used
-            output_type (Optional[Pydantic BaseModel | Score]):
-                Optional structured output format.The provided format will be parsed into a JSON schema for structured outputs
+            output_type (Optional[OutputT]):
+                Optional structured output type.The provided format will be parsed into a JSON schema for structured outputs.
+                This is typically a pydantic BaseModel.
 
         Raises:
             TypeError: If message types are invalid or incompatible with the provider
@@ -593,7 +765,7 @@ class Prompt:
     def response_json_schema(self) -> Optional[str]:
         """The JSON schema for structured output responses if provided.
 
-        Returns the raw JSON schema string that was generated from the output_type
+        Returns the raw JSON schema string that was generated from the response_format
         parameter during initialization. Returns None if no response format was specified.
         """
 
@@ -729,16 +901,30 @@ _ResponseType: TypeAlias = Union[
     "AnthropicMessageResponse",
 ]
 
-class AgentResponse:
+OutT = TypeVar(
+    "OutT",
+    default=str,
+)
+RespT = TypeVar("RespT", default=_ResponseType)
+
+class AgentResponse(Generic[OutT, RespT]):
+    """Agent response generic over OutputDataT.
+
+    The structured_output property returns OutputDataT type.
+
+    Examples:
+        >>> agent = Agent(provider=Provider.OpenAI)
+        >>> response: AgentResponse[WeatherData] = agent.execute_prompt(prompt, output_type=WeatherData)
+        >>> weather: WeatherData = response.structured_output
+    """
+
     @property
     def id(self) -> str:
         """The ID of the agent response."""
 
     @property
-    def response(self) -> _ResponseType:
-        """The response of the agent. This can be an OpenAIChatResponse, GenerateContentResponse,
-        or AnthropicMessageResponse depending on the provider used.
-        """
+    def response(self) -> RespT:
+        """The response of the agent."""
 
     @property
     def token_usage(self) -> Any:
@@ -746,13 +932,15 @@ class AgentResponse:
 
     @property
     def log_probs(self) -> ResponseLogProbs:
-        """Returns the log probabilities of the agent response if supported.
-        This is primarily used for debugging and analysis purposes.
-        """
+        """Returns the log probabilities of the agent response if supported."""
 
     @property
-    def structured_output(self) -> Any:
-        """Returns the structured output of the agent response if supported."""
+    def structured_output(self) -> OutT:
+        """Returns the structured output of the agent response.
+
+        The type is determined by the Agent's OutputType generic parameter
+        or the output_type argument passed to execute_task/execute_prompt.
+        """
 
     def response_text(self) -> str:
         """The response text from the agent if available, otherwise an empty string."""
@@ -761,7 +949,7 @@ class Task:
     def __init__(
         self,
         agent_id: str,
-        prompt: Prompt,
+        prompt: Prompt[OutputType],
         id: Optional[str] = None,
         dependencies: List[str] = [],
         max_retries: int = 3,
@@ -771,7 +959,7 @@ class Task:
         Args:
             agent_id (str):
                 The ID of the agent that will execute the task.
-            prompt (Prompt):
+            prompt (Prompt[OutputType]):
                 The prompt to use for the task.
             id (Optional[str]):
                 The ID of the task. If None, a random uuid7 will be generated.
@@ -808,6 +996,27 @@ class TaskList:
         """Dictionary of tasks in the TaskList where keys are task IDs and values are Task objects."""
 
 class Agent:
+    """Create an Agent object.
+
+    Generic over OutputType which determines the structured output type.
+    By default, OutputType is str if no output_type is specified.
+
+    Examples:
+        >>> # Default agent (OutputType = str)
+        >>> agent = Agent(provider=Provider.OpenAI)
+        >>> response = agent.execute_prompt(prompt)
+        >>> text: str = response.structured_output
+
+        >>> # Typed agent with Pydantic model
+        >>> class WeatherData(BaseModel):
+        ...     temperature: float
+        ...     condition: str
+        >>>
+        >>> agent = Agent(provider=Provider.OpenAI)
+        >>> response = agent.execute_prompt(prompt, output_type=WeatherData)
+        >>> weather: WeatherData = response.structured_output
+    """
+
     def __init__(
         self,
         provider: Provider | str,
@@ -817,67 +1026,56 @@ class Agent:
 
         Args:
             provider (Provider | str):
-                The provider to use for the agent. This can be a Provider enum or a string
-                representing the provider.
+                The provider to use for the agent.
             system_instruction (Optional[PromptMessage]):
-                The system message to use for the agent. This can be a string, a list of strings,
-                a Message object, or a list of Message objects. If None, no system message will be used.
-                This is added to all tasks that the agent executes. If a given task contains it's own
-                system message, the agent's system message will be prepended to the task's system message.
-
-        Example:
-        ```python
-            agent = Agent(
-                provider=Provider.OpenAI,
-                system_instructions="You are a helpful assistant.",
-            )
-        ```
+                The system message to use for the agent.
         """
 
     @property
     def system_instruction(self) -> List[Any]:
-        """The system message to use for the agent. This is a list of Message objects."""
+        """The system message to use for the agent."""
 
     def execute_task(
         self,
         task: Task,
-        output_type: Optional[Any] = None,
-    ) -> AgentResponse:
+        output_type: type[OutT] | None = None,
+    ) -> AgentResponse[OutT, _ResponseType]:
         """Execute a task.
 
         Args:
             task (Task):
                 The task to execute.
-            output_type (Optional[Any]):
-                The output type to use for the task. This can either be a Pydantic `BaseModel` class
-                or a supported PotatoHead response type such as `Score`.
+            output_type (Optional[OutT]):
+                The output type to use for the task.
+
         Returns:
-            AgentResponse:
-                The response from the agent after executing the task.
+            AgentResponse[OutT, _ResponseType]:
+                The response from the agent. For type-safe response access,
+                annotate the return value with the specific response type.
         """
 
     def execute_prompt(
         self,
         prompt: Prompt,
-        output_type: Optional[Any] = None,
-    ) -> AgentResponse:
+        output_type: type[OutT] | None = None,
+    ) -> AgentResponse[OutT, _ResponseType]:
         """Execute a prompt.
 
         Args:
             prompt (Prompt):
                 The prompt to execute.
-            output_type (Optional[Any]):
-                The output type to use for the task. This can either be a Pydantic `BaseModel` class
-                or a supported potato_head response type such as `Score`.
+            output_type (Optional[OutT]):
+                The output type to use for the task.
 
         Returns:
-            AgentResponse:
-                The response from the agent after executing the task.
+            AgentResponse[OutT, _ResponseType]:
+                The response from the agent. For type-safe response access,
+                annotate the return value with the specific response type.
         """
 
     @property
     def id(self) -> str:
-        """The ID of the agent. This is a random uuid7 that is generated when the agent is created."""
+        """The ID of the agent."""
 
 class Workflow:
     def __init__(self, name: str) -> None:
@@ -993,6 +1191,7 @@ class Workflow:
         global_context: Optional[Any] = None,
     ) -> Any:
         """Execute a single task in the workflow by its ID.
+
         Args:
             task_id (str):
                 The ID of the task to execute.
@@ -2535,6 +2734,7 @@ class ChatMessage:
             TypeError: If content format is invalid
         """
 
+    @property
     def text(self) -> str:
         """Get the text content of the first part, if available. Returns
         an empty string if the first part is not text.
@@ -5317,6 +5517,7 @@ class GeminiContent:
                 Role of the message sender (e.g., "user", "model", "function")
         """
 
+    @property
     def text(self) -> str:
         """Get the text content of the first part, if available. Returns
         an empty string if the first part is not text.
@@ -8643,6 +8844,7 @@ class MessageParam:
                 Message role ("user" or "assistant")
         """
 
+    @property
     def text(self) -> str:
         """Get the text content of the first part, if available. Returns
         an empty string if the first part is not text.
@@ -9496,10 +9698,28 @@ class AnthropicMessageResponse:
     def content(self) -> List[Any]:
         """Generated content blocks."""
 
-########################
-# __vantor.tracing____
-########################
+###### __potatohead__.mock module ######
 
+class LLMTestServer:
+    """
+    Mock server for OpenAI API.
+    This class is used to simulate the OpenAI API for testing purposes.
+    """
+
+    def __init__(self):
+        """Initialize the mock server."""
+
+    def __enter__(self):
+        """
+        Start the mock server.
+        """
+
+    def __exit__(self, exc_type, exc_value, traceback):
+        """
+        Stop the mock server.
+        """
+
+### vantor.pyi ###
 def get_function_type(func: Callable[..., Any]) -> "FunctionType":
     """Determine the function type (sync, async, generator, async generator).
 
@@ -10699,125 +10919,6 @@ class GenAIAlertConfig:
     def alert_conditions(self) -> Optional[AlertCondition]:
         """Return the alert condition"""
 
-class LogLevel:
-    Debug: "LogLevel"
-    Info: "LogLevel"
-    Warn: "LogLevel"
-    Error: "LogLevel"
-    Trace: "LogLevel"
-
-class WriteLevel:
-    Stdout: "WriteLevel"
-    Stderror: "WriteLevel"
-
-class LoggingConfig:
-    show_threads: bool
-    log_level: LogLevel
-    write_level: WriteLevel
-    use_json: bool
-
-    def __init__(
-        self,
-        show_threads: bool = True,
-        log_level: LogLevel = LogLevel.Info,
-        write_level: WriteLevel = WriteLevel.Stdout,
-        use_json: bool = False,
-    ) -> None:
-        """
-        Logging configuration options.
-
-        Args:
-            show_threads:
-                Whether to include thread information in log messages.
-                Default is True.
-
-            log_level:
-                Log level for the logger.
-                Default is LogLevel.Info.
-
-            write_level:
-                Write level for the logger.
-                Default is WriteLevel.Stdout.
-
-            use_json:
-                Whether to write log messages in JSON format.
-                Default is False.
-        """
-
-class RustyLogger:
-    @staticmethod
-    def setup_logging(config: Optional[LoggingConfig] = None) -> None:
-        """Setup logging with the provided configuration.
-
-        Args:
-            config:
-                Logging configuration options.
-        """
-
-    @staticmethod
-    def get_logger(config: Optional[LoggingConfig] = None) -> "RustyLogger":
-        """Get a logger with the provided name.
-
-        Args:
-            config:
-                Logging configuration options.
-        """
-
-    def debug(self, message: str, *args: Any) -> None:
-        """Log a debug message.
-
-        Args:
-            message:
-                Message to log.
-
-            args:
-                Additional arguments to format the message.
-        """
-
-    def info(self, message: str, *args: Any) -> None:
-        """Log an info message.
-
-        Args:
-            message:
-                Message to log.
-
-            args:
-                Additional arguments to format the message.
-        """
-
-    def warn(self, message: str, *args: Any) -> None:
-        """Log a warning message.
-
-        Args:
-            message:
-                Message to log.
-
-            args:
-                Additional arguments to format the message.
-        """
-
-    def error(self, message: str, *args: Any) -> None:
-        """Log an error message.
-
-        Args:
-            message:
-                Message to log.
-
-            args:
-                Additional arguments to format the message.
-        """
-
-    def trace(self, message: str, *args: Any) -> None:
-        """Log a trace message.
-
-        Args:
-            message:
-                Message to log.
-
-            args:
-                Additional arguments to format the message.
-        """
-
 class TagRecord:
     """Represents a single tag record associated with an entity."""
 
@@ -11493,6 +11594,25 @@ class VantorClient:
         Args:
             trace_id:
                 Trace ID
+            service_name:
+                Service name
+
+        Returns:
+            TraceSpansResponse
+        """
+
+    def get_trace_spans_from_tags(
+        self,
+        tags: List[Tuple[str, str]],
+        match_all: bool = False,
+        service_name: Optional[str] = None,
+    ) -> TraceSpansResponse:
+        """Get trace spans from tags
+        Args:
+            tags:
+                List of tags to filter by
+            match_all:
+                Whether to match all tags or any tag
             service_name:
                 Service name
 
@@ -12206,18 +12326,6 @@ class VantorQueue:
     ) -> Union[KafkaConfig, RabbitMQConfig, RedisConfig, HttpConfig, MockConfig]:
         """Return the transport configuration used by the queue"""
 
-class BaseModel(Protocol):
-    """Protocol for pydantic BaseModel to ensure compatibility with context"""
-
-    def model_dump(self) -> Dict[str, Any]:
-        """Dump the model as a dictionary"""
-
-    def model_dump_json(self) -> str:
-        """Dump the model as a JSON string"""
-
-    def __str__(self) -> str:
-        """String representation of the model"""
-
 class GenAIEvalRecord:
     """LLM record containing context tied to a Large Language Model interaction
     that is used to evaluate drift in LLM responses.
@@ -12311,23 +12419,6 @@ class GenAIEvalRecord:
                 The key of the context field to update.
             value (Any):
                 The new value for the context field.
-        """
-
-class LLMTestServer:
-    """
-    Mock server for OpenAI API.
-    This class is used to simulate the OpenAI API for testing purposes.
-    """
-
-    def __init__(self): ...
-    def __enter__(self):
-        """
-        Start the mock server.
-        """
-
-    def __exit__(self, exc_type, exc_value, traceback):
-        """
-        Stop the mock server.
         """
 
 class LatencyMetrics:
@@ -15588,419 +15679,376 @@ class DataProfiler:
                     Optional interval for aggregating metrics (e.g., "1m", "5m").
             """
 
+### GLOBAL EXPORTS ###
 __all__ = [
-    # alert
-    "AlertZone",
-    "SpcAlertType",
-    "SpcAlertRule",
-    "PsiAlertConfig",
-    "PsiAlertConfig",
-    "SpcAlertConfig",
-    "SpcAlert",
-    "AlertThreshold",
-    "AlertCondition",
-    "CustomMetricAlertConfig",
-    "SlackDispatchConfig",
-    "OpsGenieDispatchConfig",
-    "ConsoleDispatchConfig",
-    "AlertDispatchType",
-    "PsiNormalThreshold",
-    "PsiChiSquareThreshold",
-    "PsiFixedThreshold",
-    "GenAIAlertConfig",
-    # client
-    "TimeInterval",
-    "DriftRequest",
-    "VantorClient",
-    "BinnedMetricStats",
-    "BinnedMetric",
-    "BinnedMetrics",
-    "BinnedPsiMetric",
-    "BinnedPsiFeatureMetrics",
-    "SpcDriftFeature",
-    "BinnedSpcFeatureMetrics",
-    "ProfileStatusRequest",
-    "Alert",
-    "DriftAlertPaginationRequest",
-    "DriftAlertPaginationResponse",
-    "GetProfileRequest",
-    "Attribute",
-    "SpanEvent",
-    "SpanLink",
-    "TraceBaggageRecord",
-    "TraceFilters",
-    "TraceMetricBucket",
-    "TraceListItem",
-    "TraceSpan",
-    "TracePaginationResponse",
-    "TraceSpansResponse",
-    "TraceBaggageResponse",
-    "TraceMetricsRequest",
-    "TraceMetricsResponse",
-    "TagsResponse",
-    "TagRecord",
-    # drift
-    "FeatureMap",
-    "SpcFeatureDriftProfile",
-    "SpcDriftConfig",
-    "SpcDriftProfile",
-    "SpcFeatureDrift",
-    "SpcDriftMap",
-    "PsiDriftConfig",
-    "PsiDriftProfile",
-    "PsiDriftMap",
-    "CustomMetricDriftConfig",
-    "CustomMetric",
-    "CustomDriftProfile",
-    "GenAIEvalConfig",
-    "GenAIEvalProfile",
-    "Drifter",
-    "QuantileBinning",
-    "EqualWidthBinning",
-    "Manual",
-    "SquareRoot",
-    "Sturges",
-    "Rice",
-    "Doane",
-    "Scott",
-    "TerrellScott",
-    "FreedmanDiaconis",
-    # evaluate
-    "GenAIEvalResults",
-    "EvaluationConfig",
-    "GenAIEvalDataset",
-    "GenAIEvalSet",
-    "GenAIEvalTaskResult",
-    "GenAIEvalResultSet",
-    "AlignedEvalResult",
-    # genai
-    #######_______________________ main _________________________######
-    "Prompt",
-    "Role",
-    "ModelSettings",
-    "Provider",
-    "Score",
-    "ResponseType",
-    # Workflow
-    "TaskEvent",
-    "EventDetails",
-    "WorkflowResult",
-    "Workflow",
-    "WorkflowTask",
-    "TaskList",
-    # Agents
+    "ActiveSpan",
     "Agent",
-    "Task",
-    "TaskStatus",
     "AgentResponse",
-    # Embeddings
-    "Embedder",
-    #######_______________________ OpenAI _________________________######
+    "Alert",
+    "AlertCondition",
+    "AlertDispatchType",
+    "AlertThreshold",
+    "AlertZone",
+    "AlignedEvalResult",
     "AllowedTools",
     "AllowedToolsMode",
-    "AudioParam",
-    "Content",
-    "CustomChoice",
-    "CustomDefinition",
-    "CustomTool",
-    "CustomToolChoice",
-    "CustomToolFormat",
-    "FunctionChoice",
-    "FunctionDefinition",
-    "FunctionTool",
-    "FunctionToolChoice",
-    "Grammar",
-    "GrammarFormat",
-    "InnerAllowedTools",
-    "OpenAIChatSettings",
-    "Prediction",
-    "PredictionContentPart",
-    "StreamOptions",
-    "TextFormat",
-    "OpenAITool",
-    "OpenAIToolChoice",
-    "ToolChoiceMode",
-    "ToolDefinition",
-    # Request types
-    "ChatMessage",
-    "File",
-    "FileContentPart",
-    "ImageContentPart",
-    "ImageUrl",
-    "InputAudioContentPart",
-    "InputAudioData",
-    "TextContentPart",
-    # Response types
     "Annotations",
-    "Audio",
-    "ChatCompletionMessage",
-    "Choice",
-    "CompletionTokenDetails",
-    "Function",
-    "LogContent",
-    "LogProbs",
-    "OpenAIChatResponse",
-    "PromptTokenDetails",
-    "ToolCall",
-    "TopLogProbs",
-    "Usage",
-    "UrlCitation",
-    # Embedding types
-    "EmbeddingObject",
-    "OpenAIEmbeddingConfig",
-    "OpenAIEmbeddingResponse",
-    "UsageObject",
-    #######_______________________ Gemini _________________________######
-    # Request - Schema and Safety
-    "SchemaType",
-    "Schema",
-    "HarmCategory",
-    "HarmBlockThreshold",
-    "HarmBlockMethod",
-    "SafetySetting",
-    # Request - Modality and Media
-    "Modality",
-    "MediaResolution",
-    "ModelRoutingPreference",
-    "ThinkingLevel",
-    "GeminiThinkingConfig",
-    "ImageConfig",
-    # Request - Routing
-    "AutoRoutingMode",
-    "ManualRoutingMode",
-    "RoutingConfigMode",
-    "RoutingConfig",
-    # Request - Speech/Voice
-    "PrebuiltVoiceConfig",
-    "VoiceConfig",
-    "SpeakerVoiceConfig",
-    "MultiSpeakerVoiceConfig",
-    "SpeechConfig",
-    # Request - Generation and Configuration
-    "GenerationConfig",
-    "ModelArmorConfig",
-    "Mode",
-    "FunctionCallingConfig",
-    "LatLng",
-    "RetrievalConfig",
-    "ToolConfig",
-    "GeminiSettings",
-    # Request - Code and Functions
-    "Language",
-    "Outcome",
-    "FileData",
-    "PartialArgs",
-    "FunctionCall",
-    "Blob",
-    "FunctionResponse",
-    "ExecutableCode",
-    "CodeExecutionResult",
-    # Request - Content Parts
-    "VideoMetadata",
-    "PartMetadata",
-    "Part",
-    "GeminiContent",
-    # Request - Tools and Functions
-    "Behavior",
-    "FunctionDeclaration",
-    # Request - Retrieval
-    "DataStoreSpec",
-    "VertexAISearch",
-    "VertexRagStore",
-    "RagResource",
-    "RagRetrievalConfig",
-    "Filter",
-    "RankService",
-    "LlmRanker",
-    "RankingConfig",
-    "Ranking",
-    # Request - External API
-    "ApiSpecType",
-    "SimpleSearchParams",
-    "ElasticSearchParams",
-    "AuthType",
-    "HttpElementLocation",
-    "ApiKeyConfig",
-    "HttpBasicAuthConfig",
-    "GoogleServiceAccountConfig",
-    "OauthConfigValue",
-    "OauthConfig",
-    "OidcConfig",
-    "AuthConfigValue",
-    "AuthConfig",
-    "ExternalApi",
-    "RetrievalSource",
-    "Retrieval",
-    # Request - Search
-    "Interval",
-    "GoogleSearch",
-    "PhishBlockThreshold",
-    "VertexGoogleSearch",
-    "EnterpriseWebSearch",
-    "ParallelAiSearch",
-    "GoogleSearchNum",
-    "DynamicRetrievalMode",
-    "DynamicRetrievalConfig",
-    "GoogleSearchRetrieval",
-    "GoogleMaps",
-    # Request - Computer Use and Context
-    "CodeExecution",
-    "ComputerUseEnvironment",
-    "ComputerUse",
-    "UrlContext",
-    "FileSearch",
-    "GeminiTool",
-    # Response - Usage and Metadata
-    "TrafficType",
-    "ModalityTokenCount",
-    "UsageMetadata",
-    "BlockedReason",
-    "PromptFeedback",
-    # Response - URL and Retrieval
-    "UrlRetrievalStatus",
-    "UrlMetadata",
-    "UrlContextMetadata",
-    "SourceFlaggingUri",
-    "RetrievalMetadata",
-    # Response - Search and Grounding
-    "SearchEntryPoint",
-    "Segment",
-    "GroundingSupport",
-    "Web",
-    "PageSpan",
-    "RagChunk",
-    "RetrievedContext",
-    "Maps",
-    "GroundingChunkType",
-    "GroundingChunk",
-    "GroundingMetadata",
-    # Response - Safety
-    "HarmProbability",
-    "HarmSeverity",
-    "SafetyRating",
-    # Response - Candidates
-    "FinishReason",
-    "LogprobsCandidate",
-    "TopCandidates",
-    "LogprobsResult",
-    "GoogleDate",
-    "Citation",
-    "CitationMetadata",
-    "Candidate",
-    "GenerateContentResponse",
-    # Embeddings
-    "PredictRequest",
-    "PredictResponse",
-    "EmbeddingTaskType",
-    "GeminiEmbeddingConfig",
-    "ContentEmbedding",
-    "GeminiEmbeddingResponse",
-    #######_______________________ Anthropic _________________________######
-    # Settings and Configuration
+    "AnthropicMessageResponse",
     "AnthropicSettings",
-    "CacheControl",
-    "Metadata",
-    # Tools
     "AnthropicThinkingConfig",
     "AnthropicTool",
     "AnthropicToolChoice",
-    # Request - Citation Locations
-    "CitationCharLocationParam",
-    "CitationPageLocationParam",
-    "CitationContentBlockLocationParam",
-    "CitationWebSearchResultLocationParam",
-    "CitationSearchResultLocationParam",
-    # Request - Content Blocks
-    "TextBlockParam",
-    "Base64ImageSource",
-    "UrlImageSource",
-    "ImageBlockParam",
-    "Base64PDFSource",
-    "UrlPDFSource",
-    "PlainTextSource",
-    "CitationsConfigParams",
-    "DocumentBlockParam",
-    "SearchResultBlockParam",
-    "ThinkingBlockParam",
-    "RedactedThinkingBlockParam",
-    "ToolUseBlockParam",
-    "ToolResultBlockParam",
-    "ServerToolUseBlockParam",
-    "WebSearchResultBlockParam",
-    "WebSearchToolResultBlockParam",
-    "MessageParam",
-    "SystemPrompt",
-    # Response - Citation Locations
-    "CitationCharLocation",
-    "CitationPageLocation",
-    "CitationContentBlockLocation",
-    "CitationsWebSearchResultLocation",
-    "CitationsSearchResultLocation",
-    # Response - Content Blocks
-    "TextBlock",
-    "ThinkingBlock",
-    "RedactedThinkingBlock",
-    "ToolUseBlock",
-    "ServerToolUseBlock",
-    "WebSearchResultBlock",
-    "WebSearchToolResultError",
-    "WebSearchToolResultBlock",
-    # Response - Message
-    "StopReason",
     "AnthropicUsage",
-    "AnthropicMessageResponse",
-    # profile
-    "Distinct",
-    "Quantiles",
-    "Histogram",
-    "NumericStats",
+    "ApiKeyConfig",
+    "ApiSpecType",
+    "Attribute",
+    "Audio",
+    "AudioParam",
+    "AuthConfig",
+    "AuthConfigValue",
+    "AuthType",
+    "AutoRoutingMode",
+    "Base64ImageSource",
+    "Base64PDFSource",
+    "BatchConfig",
+    "Behavior",
+    "BinnedMetric",
+    "BinnedMetricStats",
+    "BinnedMetrics",
+    "BinnedPsiFeatureMetrics",
+    "BinnedPsiMetric",
+    "BinnedSpcFeatureMetrics",
+    "Blob",
+    "BlockedReason",
+    "CacheControl",
+    "Candidate",
     "CharStats",
-    "WordStats",
-    "StringStats",
-    "FeatureProfile",
+    "ChatCompletionMessage",
+    "ChatMessage",
+    "Choice",
+    "Citation",
+    "CitationCharLocation",
+    "CitationCharLocationParam",
+    "CitationContentBlockLocation",
+    "CitationContentBlockLocationParam",
+    "CitationMetadata",
+    "CitationPageLocation",
+    "CitationPageLocationParam",
+    "CitationSearchResultLocationParam",
+    "CitationWebSearchResultLocationParam",
+    "CitationsConfigParams",
+    "CitationsSearchResultLocation",
+    "CitationsWebSearchResultLocation",
+    "CodeExecution",
+    "CodeExecutionResult",
+    "CommonCrons",
+    "CompletionTokenDetails",
+    "ComputerUse",
+    "ComputerUseEnvironment",
+    "ConsoleDispatchConfig",
+    "Content",
+    "ContentEmbedding",
+    "CustomChoice",
+    "CustomDefinition",
+    "CustomDriftProfile",
+    "CustomMetric",
+    "CustomMetricAlertConfig",
+    "CustomMetricDriftConfig",
+    "CustomMetricRecord",
+    "CustomTool",
+    "CustomToolChoice",
+    "CustomToolFormat",
     "DataProfile",
     "DataProfiler",
-    # queue
-    "VantorQueue",
-    "Queue",
-    "SpcRecord",
-    "PsiRecord",
-    "CustomMetricRecord",
-    "ServerRecord",
-    "ServerRecords",
-    "QueueFeature",
-    "Features",
-    "RecordType",
-    "Metric",
-    "Metrics",
-    "EntityType",
-    "GenAIEvalRecord",
-    # transport
-    "HttpConfig",
-    "KafkaConfig",
-    "RabbitMQConfig",
-    "RedisConfig",
-    # types
+    "DataStoreSpec",
+    "Distinct",
+    "Doane",
+    "DocumentBlockParam",
+    "DriftAlertPaginationRequest",
+    "DriftAlertPaginationResponse",
+    "DriftRequest",
     "DriftType",
-    "CommonCrons",
-    "VantorDataType",
-    # tracer
-    "init_tracer",
-    "SpanKind",
+    "Drifter",
+    "DynamicRetrievalConfig",
+    "DynamicRetrievalMode",
+    "ElasticSearchParams",
+    "Embedder",
+    "EmbeddingObject",
+    "EmbeddingTaskType",
+    "EnterpriseWebSearch",
+    "EntityType",
+    "EqualWidthBinning",
+    "EvaluationConfig",
+    "EventDetails",
+    "ExecutableCode",
+    "ExternalApi",
+    "FeatureMap",
+    "FeatureProfile",
+    "Features",
+    "File",
+    "FileContentPart",
+    "FileData",
+    "FileSearch",
+    "Filter",
+    "FinishReason",
+    "FreedmanDiaconis",
+    "Function",
+    "FunctionCall",
+    "FunctionCallingConfig",
+    "FunctionChoice",
+    "FunctionDeclaration",
+    "FunctionDefinition",
+    "FunctionResponse",
+    "FunctionTool",
+    "FunctionToolChoice",
     "FunctionType",
-    "ActiveSpan",
-    "OtelExportConfig",
+    "GeminiContent",
+    "GeminiEmbeddingConfig",
+    "GeminiEmbeddingResponse",
+    "GeminiSettings",
+    "GeminiThinkingConfig",
+    "GeminiTool",
+    "GenAIAlertConfig",
+    "GenAIEvalConfig",
+    "GenAIEvalDataset",
+    "GenAIEvalProfile",
+    "GenAIEvalRecord",
+    "GenAIEvalResultSet",
+    "GenAIEvalResults",
+    "GenAIEvalSet",
+    "GenAIEvalTaskResult",
+    "GenerateContentResponse",
+    "GenerationConfig",
+    "GetProfileRequest",
+    "GoogleDate",
+    "GoogleMaps",
+    "GoogleSearch",
+    "GoogleSearchNum",
+    "GoogleSearchRetrieval",
+    "GoogleServiceAccountConfig",
+    "Grammar",
+    "GrammarFormat",
+    "GroundingChunk",
+    "GroundingChunkType",
+    "GroundingMetadata",
+    "GroundingSupport",
     "GrpcConfig",
     "GrpcSpanExporter",
+    "HarmBlockMethod",
+    "HarmBlockThreshold",
+    "HarmCategory",
+    "HarmProbability",
+    "HarmSeverity",
+    "Histogram",
+    "HttpBasicAuthConfig",
+    "HttpConfig",
+    "HttpElementLocation",
     "HttpSpanExporter",
-    "StdoutSpanExporter",
+    "ImageBlockParam",
+    "ImageConfig",
+    "ImageContentPart",
+    "ImageUrl",
+    "InnerAllowedTools",
+    "InputAudioContentPart",
+    "InputAudioData",
+    "Interval",
+    "KafkaConfig",
+    "Language",
+    "LatLng",
+    "LlmRanker",
+    "LogContent",
+    "LogLevel",
+    "LogProbs",
+    "LoggingConfig",
+    "LogprobsCandidate",
+    "LogprobsResult",
+    "Manual",
+    "ManualRoutingMode",
+    "Maps",
+    "MediaResolution",
+    "MessageParam",
+    "Metadata",
+    "Metric",
+    "Metrics",
+    "Modality",
+    "ModalityTokenCount",
+    "Mode",
+    "ModelArmorConfig",
+    "ModelRoutingPreference",
+    "ModelSettings",
+    "MultiSpeakerVoiceConfig",
+    "NumericStats",
+    "OauthConfig",
+    "OauthConfigValue",
+    "OidcConfig",
+    "OpenAIChatResponse",
+    "OpenAIChatSettings",
+    "OpenAIEmbeddingConfig",
+    "OpenAIEmbeddingResponse",
+    "OpenAITool",
+    "OpenAIToolChoice",
+    "OpsGenieDispatchConfig",
+    "OtelExportConfig",
     "OtelProtocol",
-    "TraceRecord",
-    "TraceSpanRecord",
-    "TraceBaggageRecord",
+    "Outcome",
+    "PageSpan",
+    "ParallelAiSearch",
+    "Part",
+    "PartMetadata",
+    "PartialArgs",
+    "PhishBlockThreshold",
+    "PlainTextSource",
+    "PrebuiltVoiceConfig",
+    "PredictRequest",
+    "PredictResponse",
+    "Prediction",
+    "PredictionContentPart",
+    "ProfileStatusRequest",
+    "Prompt",
+    "PromptFeedback",
+    "PromptTokenDetails",
+    "Provider",
+    "PsiAlertConfig",
+    "PsiChiSquareThreshold",
+    "PsiDriftConfig",
+    "PsiDriftMap",
+    "PsiDriftProfile",
+    "PsiFixedThreshold",
+    "PsiNormalThreshold",
+    "PsiRecord",
+    "QuantileBinning",
+    "Quantiles",
+    "Queue",
+    "QueueFeature",
+    "RabbitMQConfig",
+    "RagChunk",
+    "RagResource",
+    "RagRetrievalConfig",
+    "RankService",
+    "Ranking",
+    "RankingConfig",
+    "RecordType",
+    "RedactedThinkingBlock",
+    "RedactedThinkingBlockParam",
+    "RedisConfig",
+    "ResponseType",
+    "Retrieval",
+    "RetrievalConfig",
+    "RetrievalMetadata",
+    "RetrievalSource",
+    "RetrievedContext",
+    "Rice",
+    "Role",
+    "RoutingConfig",
+    "RoutingConfigMode",
+    "RustyLogger",
+    "SafetyRating",
+    "SafetySetting",
+    "Schema",
+    "SchemaType",
+    "Score",
+    "Scott",
+    "VantorClient",
+    "VantorDataType",
+    "VantorQueue",
+    "SearchEntryPoint",
+    "SearchResultBlockParam",
+    "Segment",
+    "ServerRecord",
+    "ServerRecords",
+    "ServerToolUseBlock",
+    "ServerToolUseBlockParam",
+    "SimpleSearchParams",
+    "SlackDispatchConfig",
+    "SourceFlaggingUri",
+    "SpanEvent",
+    "SpanKind",
+    "SpanLink",
+    "SpcAlert",
+    "SpcAlertConfig",
+    "SpcAlertRule",
+    "SpcAlertType",
+    "SpcDriftConfig",
+    "SpcDriftFeature",
+    "SpcDriftMap",
+    "SpcDriftProfile",
+    "SpcFeatureDrift",
+    "SpcFeatureDriftProfile",
+    "SpcRecord",
+    "SpeakerVoiceConfig",
+    "SpeechConfig",
+    "SquareRoot",
+    "StdoutSpanExporter",
+    "StopReason",
+    "StreamOptions",
+    "StringStats",
+    "Sturges",
+    "SystemPrompt",
+    "TagRecord",
+    "TagsResponse",
+    "Task",
+    "TaskEvent",
+    "TaskList",
+    "TaskStatus",
+    "TerrellScott",
     "TestSpanExporter",
-    "flush_tracer",
-    "BatchConfig",
-    "shutdown_tracer",
+    "TextBlock",
+    "TextBlockParam",
+    "TextContentPart",
+    "TextFormat",
+    "ThinkingBlock",
+    "ThinkingBlockParam",
+    "ThinkingLevel",
+    "TimeInterval",
+    "ToolCall",
+    "ToolChoiceMode",
+    "ToolConfig",
+    "ToolDefinition",
+    "ToolResultBlockParam",
+    "ToolUseBlock",
+    "ToolUseBlockParam",
+    "TopCandidates",
+    "TopLogProbs",
+    "TraceBaggageRecord",
+    "TraceBaggageResponse",
+    "TraceFilters",
+    "TraceListItem",
+    "TraceMetricBucket",
     "TraceMetricsRequest",
+    "TraceMetricsResponse",
+    "TracePaginationResponse",
+    "TraceRecord",
+    "TraceSpan",
+    "TraceSpanRecord",
+    "TraceSpansResponse",
+    "TrafficType",
+    "UrlCitation",
+    "UrlContext",
+    "UrlContextMetadata",
+    "UrlImageSource",
+    "UrlMetadata",
+    "UrlPDFSource",
+    "UrlRetrievalStatus",
+    "Usage",
+    "UsageMetadata",
+    "UsageObject",
+    "VertexAISearch",
+    "VertexGoogleSearch",
+    "VertexRagStore",
+    "VideoMetadata",
+    "VoiceConfig",
+    "Web",
+    "WebSearchResultBlock",
+    "WebSearchResultBlockParam",
+    "WebSearchToolResultBlock",
+    "WebSearchToolResultBlockParam",
+    "WebSearchToolResultError",
+    "WordStats",
+    "Workflow",
+    "WorkflowResult",
+    "WorkflowTask",
+    "WriteLevel",
+    "flush_tracer",
+    "init_tracer",
+    "shutdown_tracer",
 ]
