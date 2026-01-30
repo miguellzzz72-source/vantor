@@ -17,6 +17,7 @@ from . import (
     util,
 )
 from ._vantor import (  # genai
+    AggregationType,
     AssertionTask,
     CommonCrons,
     ComparisonOperator,
@@ -50,11 +51,6 @@ from ._vantor import (  # genai
     PsiDriftProfile,
     QuantileBinning,
     Queue,
-    SpanStatus,
-    AggregationType,
-    SpanFilter,
-    TraceAssertion,
-    TraceAssertionTask,
 )
 from ._vantor import QueueFeature as Feature
 from ._vantor import (  # genai
@@ -65,6 +61,8 @@ from ._vantor import (  # genai
     Scott,
     VantorClient,
     VantorQueue,
+    SpanFilter,
+    SpanStatus,
     SpcAlertConfig,
     SpcDriftConfig,
     SpcDriftMap,
@@ -74,6 +72,8 @@ from ._vantor import (  # genai
     SquareRoot,
     Sturges,
     TerrellScott,
+    TraceAssertion,
+    TraceAssertionTask,
     _get_log_level,
     _log_json,
 )

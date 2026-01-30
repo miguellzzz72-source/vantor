@@ -1,6 +1,7 @@
 # mypy: disable-error-code="attr-defined"
 
 from .._vantor import (
+    AggregationType,
     AlignedEvalResult,
     AssertionTask,
     ComparisonOperator,
@@ -12,9 +13,8 @@ from .._vantor import (
     GenAIEvalSet,
     GenAIEvalTaskResult,
     LLMJudgeTask,
-    SpanStatus,
-    AggregationType,
     SpanFilter,
+    SpanStatus,
     TraceAssertion,
     TraceAssertionTask,
 )
