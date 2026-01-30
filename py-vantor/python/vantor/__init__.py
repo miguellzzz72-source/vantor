@@ -50,6 +50,11 @@ from ._vantor import (  # genai
     PsiDriftProfile,
     QuantileBinning,
     Queue,
+    SpanStatus,
+    AggregationType,
+    SpanFilter,
+    TraceAssertion,
+    TraceAssertionTask,
 )
 from ._vantor import QueueFeature as Feature
 from ._vantor import (  # genai
@@ -146,4 +151,9 @@ __all__ = [
     "AssertionTask",
     "ComparisonOperator",
     "GenAIEvalResults",
+    "TraceAssertion",
+    "TraceAssertionTask",
+    "SpanStatus",
+    "AggregationType",
+    "SpanFilter",
 ]
