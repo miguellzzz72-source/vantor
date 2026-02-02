@@ -181,6 +181,7 @@ mod tests {
     use object_store::path::Path;
     use rand::Rng;
     use vantor_settings::ObjectStorageSettings;
+    use vantor_types::Assertion;
     use vantor_types::{
         BoxedGenAIEvalRecord, GenAIEvalRecord, PsiRecord, ServerRecord, ServerRecords, SpcRecord,
         Status,
@@ -279,7 +280,7 @@ mod tests {
                     task_type: vantor_types::genai::EvaluationTaskType::Assertion,
                     passed: true,
                     value: j as f64,
-                    field_path: Some(format!("field.path.{i}")),
+                    assertion: Assertion::FieldPath(Some(format!("field.path.{i}"))),
                     operator: vantor_types::genai::ComparisonOperator::Contains,
                     expected: Value::Null,
                     actual: Value::Null,
