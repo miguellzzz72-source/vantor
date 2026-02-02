@@ -89,6 +89,10 @@ test.evaluate: test.evaluate
 test.dataframe:
 	cargo test -p vantor-dataframe -- --nocapture --test-threads=1
 
+.PHONY: test.dataframe
+test.datafusion:
+	cargo test -p vantor-dataframe test_write_single_batch -- --nocapture --test-threads=1
+
 .PHONY: test
 test: build.all_backends test.needs_sql test.unit build.shutdown
 
