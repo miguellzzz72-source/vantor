@@ -6199,6 +6199,7 @@ dependencies = [
  "vantor-dispatch",
  "vantor-drift",
  "vantor-events",
+ "vantor-mocks",
  "vantor-observability",
  "vantor-settings",
  "vantor-sql",
