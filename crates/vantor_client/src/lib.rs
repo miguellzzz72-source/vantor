@@ -13,8 +13,9 @@ pub use vantor_types::{
     cron::*,
     custom::{CustomDriftProfile, CustomMetric, CustomMetricAlertConfig, CustomMetricDriftConfig},
     genai::{
-        AssertionTask, ComparisonOperator, GenAIAlertConfig, GenAIEvalConfig, GenAIEvalProfile,
-        GenAIEvalResultSet, GenAIEvalSet, LLMJudgeTask,
+        AggregationType, AssertionResult, AssertionResults, AssertionTask, ComparisonOperator,
+        GenAIAlertConfig, GenAIEvalConfig, GenAIEvalProfile, GenAIEvalResultSet, GenAIEvalSet,
+        LLMJudgeTask, SpanFilter, SpanStatus, TraceAssertion, TraceAssertionTask,
     },
     psi::{
         Bin, BinnedPsiFeatureMetrics, BinnedPsiMetric, PsiAlertConfig, PsiChiSquareThreshold,
@@ -81,6 +82,7 @@ pub use vantor_evaluate::{
         TaskComparison, WorkflowComparison,
     },
     genai::GenAIEvalDataset,
+    tasks::trace::execute_trace_assertion_tasks,
 };
 pub use vantor_tracing::error::TraceError;
 pub use vantor_tracing::exporter::{
