@@ -9,6 +9,7 @@ use potato_head::mock::LLMTestServer;
 use vantor_dataframe::parquet::dataframe::ParquetDataFrame;
 use vantor_drift::psi::PsiMonitor;
 use vantor_drift::spc::SpcMonitor;
+use vantor_mocks::init_tracing;
 use vantor_server::api::archive::archive_old_data;
 use vantor_sql::MessageHandler;
 use vantor_types::contracts::DriftRequest;
@@ -303,6 +304,7 @@ async fn test_data_archive_custom() {
 
 #[test]
 fn test_data_archive_genai_eval_record() {
+    init_tracing();
     let runtime = tokio::runtime::Runtime::new().unwrap();
 
     retry_flaky_test_with_runtime!(runtime, {
