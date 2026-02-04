@@ -1547,6 +1547,7 @@ class VantorQueue:
             HttpConfig,
             GrpcConfig,
         ],
+        wait_for_startup: bool = False,
     ) -> "VantorQueue":
         """Initializes Vantor queue from one or more drift profile paths.
 
@@ -1642,6 +1643,9 @@ class VantorQueue:
                     • RedisConfig     - Redis pub/sub
                     • HttpConfig      - Direct HTTP to Vantor server
                     • GrpcConfig      - Direct gRPC to Vantor server
+            wait_for_startup (bool):
+                Whether to block until the underlying transport producer is fully started.
+                Default: False
 
         Returns:
             VantorQueue:
@@ -1689,6 +1693,41 @@ class VantorQueue:
                 >>> queue["genai_eval"].insert(
                 ...     GenAIEvalRecord(context={"input": "...", "response": "..."})
                 ... )
+        """
+
+    @staticmethod
+    def from_profile(
+        profile: Union[dict, list, SpcDriftProfile, PsiDriftProfile, CustomDriftProfile, GenAIEvalProfile],
+        transport_config: Union[
+            KafkaConfig,
+            RabbitMQConfig,
+            RedisConfig,
+            HttpConfig,
+            GrpcConfig,
+        ],
+        wait_for_startup: bool = False,
+    ) -> "VantorQueue":
+        """Initializes Vantor queue from a dictionary of drift profiles (string, DriftProfile),
+        list of drift profiles, or a single drift profile.
+
+        Args:
+            profile (Union[dict, list, SpcDriftProfile, PsiDriftProfile, CustomDriftProfile, GenAIEvalProfile]):
+                Drift profile(s) to initialize the queue with. Can be a single profile,
+                a list of profiles, or a dictionary of profiles.
+
+            transport_config (Union[KafkaConfig, RabbitMQConfig, RedisConfig, HttpConfig, GrpcConfig]):
+                Transport configuration for the queue publisher.
+
+                Available transports:
+                    • KafkaConfig     - Apache Kafka message bus
+                    • RabbitMQConfig  - RabbitMQ message broker
+                    • RedisConfig     - Redis pub/sub
+                    • HttpConfig      - Direct HTTP to Vantor server
+                    • GrpcConfig      - Direct gRPC to Vantor server
+
+            wait_for_startup (bool):
+                Whether to block until the underlying transport producer is fully started.
+                Default: False
         """
 
     def __getitem__(self, key: str) -> Queue:
