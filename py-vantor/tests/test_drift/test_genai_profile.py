@@ -12,8 +12,8 @@ from vantor.drift import (
     LLMJudgeTask,
 )
 from vantor.genai import Prompt, Score
-from vantor.mock import LLMTestServer
-from vantor.queue import GenAIEvalRecord
+from vantor.mock import LLMTestServer, MockConfig
+from vantor.queue import GenAIEvalRecord, VantorQueue
 
 
 class TaskOutput(BaseModel):
@@ -38,7 +38,14 @@ def test_genai_drift_profile_from_task():
             expected_value=3,
         )
 
-        _profile = GenAIEvalProfile(tasks=[task])
+        profile = GenAIEvalProfile(tasks=[task], alias="test-profile")
+
+        # test vantorqueue from profile
+        _queue = VantorQueue.from_profile(
+            profile=profile,
+            transport_config=MockConfig(),
+            wait_for_startup=True,
+        )
 
 
 def test_genai_drifter():
