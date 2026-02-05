@@ -7,6 +7,7 @@ use opentelemetry_sdk::{
     error::{OTelSdkError, OTelSdkResult},
     trace::{SpanData, SpanExporter},
 };
+
 use vantor_events::producer::RustVantorProducer;
 use vantor_events::queue::types::TransportConfig;
 use vantor_state::app_state;
@@ -14,6 +15,7 @@ use vantor_types::{MessageRecord, TraceServerRecord};
 use std::fmt;
 use std::sync::Arc;
 use tracing::{error, instrument};
+
 pub struct VantorSpanExporter {
     producer: Arc<RustVantorProducer>,
     resource: Resource,
