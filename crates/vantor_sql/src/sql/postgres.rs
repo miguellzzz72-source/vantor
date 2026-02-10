@@ -418,8 +418,6 @@ mod tests {
     pub async fn cleanup(pool: &Pool<Postgres>) {
         sqlx::raw_sql(
             r#"
-            DELETE
-            FROM vantor.service_entities;
 
             DELETE
             FROM vantor.drift_entities;
