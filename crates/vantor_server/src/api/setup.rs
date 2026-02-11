@@ -7,8 +7,7 @@ use password_auth::generate_hash;
 use rusty_logging::logger::{LogLevel, LoggingConfig, RustyLogger};
 use vantor_auth::util::generate_recovery_codes_with_hashes;
 use vantor_settings::{
-    polling::GenAIPollerSettings, DatabaseSettings, KafkaSettings, PollingSettings,
-    RabbitMQSettings, VantorServerConfig,
+    polling::GenAIPollerSettings, DatabaseSettings, PollingSettings, VantorServerConfig,
 };
 use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
@@ -16,6 +15,9 @@ use vantor_sql::PostgresClient;
 use sqlx::{Pool, Postgres};
 use std::str::FromStr;
 use tracing::{debug, info, instrument};
+
+#[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
+use vantor_settings::KafkaSettings;
 
 #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
 use vantor_events::consumer::kafka::{
@@ -26,6 +28,9 @@ use vantor_events::consumer::kafka::{
 use vantor_events::consumer::rabbitmq::{
     consumer::rabbitmq_consumer::create_rabbitmq_consumer, RabbitMQConsumerManager,
 };
+
+#[cfg(feature = "rabbitmq")]
+use vantor_settings::RabbitMQSettings;
 
 #[cfg(feature = "redis_events")]
 use vantor_events::consumer::redis::RedisConsumerManager;

@@ -5,6 +5,7 @@ use axum::Json;
 use flume::Sender;
 use vantor_auth::auth::AuthManager;
 use vantor_settings::VantorServerConfig;
+use vantor_sql::sql::aggregator::shutdown_trace_cache;
 use vantor_sql::sql::cache::entity_cache;
 use vantor_types::MessageRecord;
 use vantor_types::{contracts::VantorServerError, DriftType};
@@ -24,6 +25,12 @@ impl AppState {
     /// Shutdown the application gracefully
     pub async fn shutdown(&self) {
         self.task_manager.shutdown().await;
+        shutdown_trace_cache(&self.db_pool)
+            .await
+            .unwrap_or_else(|e| {
+                error!("Failed to shutdown trace cache: {:?}", e);
+                0
+            });
         self.db_pool.close().await;
     }
 
