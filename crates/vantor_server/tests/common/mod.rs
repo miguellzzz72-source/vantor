@@ -13,6 +13,7 @@ use ndarray_rand::RandomExt;
 use potato_head::{create_uuid7, mock::create_score_prompt};
 use rand::Rng;
 use vantor_drift::spc::SpcMonitor;
+use vantor_mocks::util::generate_trace_with_spans;
 use vantor_server::api::grpc::start_grpc_server;
 use vantor_server::api::state::AppState;
 use vantor_server::{create_app_state, create_http_router};
@@ -21,6 +22,8 @@ use vantor_settings::ObjectStorageSettings;
 use vantor_settings::{DatabaseSettings, VantorServerConfig};
 use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::sql::traits::EntitySqlLogic;
+use vantor_sql::sql::traits::TagSqlLogic;
+use vantor_sql::sql::traits::TraceSqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_tonic::GrpcClient;
 use vantor_types::custom::ComparisonMetricAlert;
@@ -65,9 +68,6 @@ pub async fn cleanup_tables(pool: &Pool<Postgres>) -> Result<(), anyhow::Error> 
         FROM vantor.drift_entities;
 
         DELETE
-        FROM vantor.service_entities;
-
-        DELETE
         FROM vantor.observability_metric;
 
         DELETE
@@ -93,6 +93,9 @@ pub async fn cleanup_tables(pool: &Pool<Postgres>) -> Result<(), anyhow::Error> 
 
         DELETE
         FROM vantor.spans;
+
+        DELETE
+        FROM vantor.traces;
 
         DELETE
         FROM vantor.trace_baggage;
@@ -531,10 +534,15 @@ impl TestHelper {
 
     pub async fn generate_trace_data(&self) -> Result<(), anyhow::Error> {
         //print current dir
-        let script =
-            std::fs::read_to_string("../vantor_sql/src/tests/script/populate_trace.sql").unwrap();
-        sqlx::query(&script).execute(&self.pool).await.unwrap();
-
+        for minute in 0..100 {
+            let (_trace_record, spans, tag_records) = generate_trace_with_spans(20, minute);
+            let _ = PostgresClient::insert_span_batch(&self.pool, &spans)
+                .await
+                .unwrap();
+            let _ = PostgresClient::insert_tag_batch(&self.pool, &tag_records)
+                .await
+                .unwrap();
+        }
         Ok(())
     }
 

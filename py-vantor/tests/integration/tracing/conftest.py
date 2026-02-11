@@ -5,17 +5,35 @@ from datetime import datetime, timedelta
 import pytest
 import requests
 from fastapi import FastAPI, Request
+from opentelemetry import trace
 from pydantic import BaseModel
 from vantor.mock import VantorTestServer
 from vantor.tracing import (
     BatchConfig,
     GrpcSpanExporter,
     HttpSpanExporter,
+    TracerProvider,
     get_tracer,
     init_tracer,
     shutdown_tracer,
 )
 from vantor.transport import GrpcConfig
+
+
+@pytest.fixture()
+def setup_vantor_trace_provider():
+    """Initialize tracer with grpc exporter for each test."""
+    with VantorTestServer() as server:
+        provider = TracerProvider(
+            transport_config=GrpcConfig(),
+            batch_config=BatchConfig(scheduled_delay_ms=200),
+        )
+        trace.set_tracer_provider(provider)
+        tracer = trace.get_tracer("vantor_exporter")
+
+        yield tracer, server
+
+        provider.shutdown()
 
 
 @pytest.fixture()
