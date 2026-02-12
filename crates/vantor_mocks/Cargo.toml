@@ -14,7 +14,7 @@ vantor-tonic = { workspace = true, optional = true, features = ["all"] }
 vantor-client = { workspace = true }
 vantor-server = { workspace = true , optional = true, features = ["kafka", "rabbitmq", "redis_events"] }
 vantor-types = { workspace = true }
-serde_json = { workspace = true, optional = true }
+serde_json = { workspace = true }
 thiserror = { workspace = true }
 tracing = { workspace = true }
 tokio = { workspace = true, optional = true }
@@ -26,7 +26,6 @@ server = [
     "tokio",
     "reqwest",
     "mockito",
-    "serde_json",
     "vantor-server",
     "vantor-tonic/all",
     "tracing-subscriber",
