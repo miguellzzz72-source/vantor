@@ -12,6 +12,7 @@ from vantor.tracing import (
     BatchConfig,
     GrpcSpanExporter,
     HttpSpanExporter,
+    VantorInstrumentor,
     TracerProvider,
     get_tracer,
     init_tracer,
@@ -148,6 +149,54 @@ def get_trace_by_id(trace_id: str):
 
     # Return the first trace (should only be one for a specific trace ID)
     return traces[0] if traces else None
+
+
+INSTRUMENTOR_HTTP_SERVICE = "vantor-instrumentor-http"
+INSTRUMENTOR_ATTRS_SERVICE = "vantor-instrumentor-attrs"
+DEFAULT_TEST_ATTRIBUTES = {"env": "test", "provider": "vantor", "version": "1.0"}
+
+
+@pytest.fixture()
+def setup_instrumentor_http():
+    """Set up VantorInstrumentor with HTTP transport (no external OTLP exporter).
+
+    This exercises the full instrument() -> trace -> uninstrument() path
+    and ensures the Vantor provider is registered as the global OTel provider.
+    """
+    # Ensure no singleton state leaks in from a previous test.
+    VantorInstrumentor._instance = None
+    with VantorTestServer() as server:
+        instrumentor = VantorInstrumentor()
+        instrumentor.instrument(
+            transport_config=GrpcConfig(),
+            batch_config=BatchConfig(scheduled_delay_ms=200),
+        )
+        tracer = trace.get_tracer(INSTRUMENTOR_HTTP_SERVICE)
+        yield tracer, server, instrumentor
+        instrumentor.uninstrument()
+    # Belt-and-suspenders: drop the singleton so the next fixture starts fresh.
+    VantorInstrumentor._instance = None
+
+
+@pytest.fixture()
+def setup_instrumentor_with_default_attrs():
+    """Set up VantorInstrumentor with default attributes and gRPC transport.
+
+    Exercises default_attributes propagation: every span created through this
+    provider must carry the declared key-value pairs as span attributes.
+    """
+    VantorInstrumentor._instance = None
+    with VantorTestServer() as server:
+        instrumentor = VantorInstrumentor()
+        instrumentor.instrument(
+            transport_config=GrpcConfig(),
+            batch_config=BatchConfig(scheduled_delay_ms=200),
+            attributes=DEFAULT_TEST_ATTRIBUTES,
+        )
+        tracer = trace.get_tracer(INSTRUMENTOR_ATTRS_SERVICE)
+        yield tracer, server, instrumentor
+        instrumentor.uninstrument()
+    VantorInstrumentor._instance = None
 
 
 class ServiceARequest(BaseModel):
