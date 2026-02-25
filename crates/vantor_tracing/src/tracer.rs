@@ -248,8 +248,10 @@ pub fn init_tracer(
             .with_attributes([KeyValue::new(VANTOR_SCOPE, scope.clone())])
             .build();
 
+        // Primary exporter for sending spans to Vantor backend
         let vantor_export = VantorSpanExporter::new(transport_config, &resource)?;
 
+        // Optional secondary exporter for sending spans to OTLP collector
         let mut span_exporter = if let Some(exporter) = exporter {
             SpanExporterNum::from_pyobject(exporter).expect("failed to convert exporter")
         } else {
