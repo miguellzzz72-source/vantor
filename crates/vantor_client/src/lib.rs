@@ -18,6 +18,7 @@ pub use vantor_types::{
         GenAIEvalProfile, GenAIEvalResultSet, GenAIEvalSet, LLMJudgeTask, SpanFilter, SpanStatus,
         TasksFile, TraceAssertion, TraceAssertionTask,
     },
+    is_pydantic_basemodel,
     psi::{
         Bin, BinnedPsiFeatureMetrics, BinnedPsiMetric, PsiAlertConfig, PsiChiSquareThreshold,
         PsiDriftConfig, PsiDriftMap, PsiDriftProfile, PsiFeatureDriftProfile, PsiFixedThreshold,
@@ -43,7 +44,7 @@ pub use vantor_types::{
     SpcRecord, SquareRoot, Sturges, TagRecord, TagsResponse, TerrellScott, TimeInterval,
     TraceBaggageRecord, TraceBaggageResponse, TraceMetricsRequest, TraceMetricsResponse,
     TracePaginationResponse, TraceRecord, TraceRequest, TraceSpanRecord, TraceSpansResponse,
-    UpdateAlertResponse, UpdateAlertStatus, VersionRequest, VANTOR_TAG_PREFIX,
+    UpdateAlertResponse, UpdateAlertStatus, VersionRequest, VANTOR_ENTITY, VANTOR_TAG_PREFIX,
 };
 
 pub use crate::http::{PyVantorClient, VantorClient};
