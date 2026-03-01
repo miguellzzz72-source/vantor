@@ -1,53 +1,144 @@
-The Vantor server is a rust-based server that is designed to be run independent of the python client. The server is responsible for handling the event system (via Kafka, RabbitMQ or the default queue system), database CRUD operations, and alerting.
+The Vantor server is a Rust-based server designed to run independent of the Python client. It handles the event system (via Kafka, RabbitMQ, Redis, or the default HTTP queue), database CRUD operations, background drift detection, GenAI evaluation, and alerting.
 
 Features:
 
-- <span class="text-secondary">**Event System**</span> - Vantor supports various third-party event systems such as Kafka and RabbitMQ. The event system is used to send events to the Vantor server for processing
-- <span class="text-secondary">**Database Storage**</span> - The Vantor server leverages **Postgres** (sqlx) for short-term data storage and **DataFusion** for long-term data storage
+- <span class="text-secondary">**Event System**</span> - Supports Kafka, RabbitMQ, Redis, and a built-in HTTP queue for sending monitoring events to the server
+- <span class="text-secondary">**Database Storage**</span> - Leverages **Postgres** (sqlx) for short-term data storage and **DataFusion** (Parquet/object store) for long-term archival
 - <span class="text-secondary">**Alerting**</span> - Integrates with OpsGenie and Slack for alerting
-- <span class="text-secondary">**Data Retention and Partitioning**</span> - Built-in data retention and partitioning strategies to keep your database clean and performant
-- <span class="text-secondary">**Authentication**</span> - Built-in authentication system for users
+- <span class="text-secondary">**Data Retention and Partitioning**</span> - Built-in retention and partitioning strategies via `pg_partman` and `pg_cron`
+- <span class="text-secondary">**Authentication**</span> - Built-in JWT authentication system
+- <span class="text-secondary">**gRPC + HTTP**</span> - Dual-protocol server (Axum HTTP on port 8000, Tonic gRPC on port 50051)
 
-## Getting Started
+---
 
-There are a few different ways to get up an running with the Vantor server.
+## Getting Started Locally
+
+This section is for **developers** who want to run Vantor locally for development or testing.
 
 ### Prerequisites
 
-- Vantor relies on a **Postgres** database for storing and retrieving data. You will need to have a Postgres database up and running before you can use Vantor. Vantor currently supports Postgres 16.3 and above.
+- [Rust](https://www.rust-lang.org/tools/install) (stable toolchain)
+- [Docker](https://docs.docker.com/get-docker/) + Docker Compose
+- [uv](https://docs.astral.sh/uv/) (for Python client work)
+- Git
 
-Once you have a Postgres database up and running, set the following environment variable before starting the Vantor server:
+### 1. Clone the repository
 
 ```bash
-export DATABASE_URI={your_postgres_uri}
+git clone https://github.com/vantor/vantor.git
+cd vantor
 ```
 
-The default database URI is `postgresql://postgres:postgres@localhost:5432/postgres`. You can change this to point to your own Postgres database.
+### 2. Start the backend services
+
+This spins up PostgreSQL, Kafka, RabbitMQ, and Redis via Docker Compose:
+
+```bash
+make build.all_backends
+```
+
+This uses the `server-backends` Docker Compose profile which starts all services and waits until they are healthy before returning.
+
+### 3. Start the server
+
+```bash
+make start.server
+```
+
+This will:
+
+1. Kill any existing process on port 8000
+2. Start all backend services (if not already running)
+3. Build the server binary with all event bus features enabled
+4. Start the server in the background with Kafka, RabbitMQ, and Redis configured
+
+The server will be available at `http://localhost:8000`.
+
+### 4. Verify the server is running
+
+```bash
+curl http://localhost:8000/healthcheck
+```
+
+### 5. (Optional) Set up the Python client
+
+After making any Rust changes, rebuild the Python extension:
+
+```bash
+cd py-vantor
+make setup.project
+```
+
+Then configure the client to point at your local server:
+
+```bash
+export VANTOR_SERVER_URI=http://localhost:8000
+export VANTOR_USERNAME=admin
+export VANTOR_PASSWORD=admin
+```
+
+### 6. Shut down all services
+
+```bash
+make build.shutdown
+```
+
+### Running tests locally
+
+```bash
+# Unit tests — no Docker required
+make test.unit
+
+# Integration tests — requires backends running
+make build.all_backends
+make test.needs_sql
+
+# Python unit tests
+cd py-vantor && make test.unit
+
+# Python integration tests — requires running server
+cd py-vantor && make test.integration
+```
+
+---
+
+## Getting Started (Production)
+
+There are a few different ways to deploy the Vantor server in production.
+
+### Prerequisites
+
+Vantor requires a **PostgreSQL 16.3+** database with the `pg_partman` and `pg_cron` extensions. See the [PostgreSQL setup guide](postgres.md) for details.
+
+Set the following environment variable before starting the server:
+
+```bash
+export DATABASE_URI=postgresql://<user>:<password>@<host>:<port>/<db>
+```
 
 ### Docker
 
-It is recommended to use one of our pre-built Docker images to get up and running quickly. New docker images are built and tagged on every version release and currently build for the following platforms:
+Pre-built Docker images are published on every release for the following platforms:
 
 <span class="text-primary">**Amd64** (x86_64-unknown-linux-gnu)</span>
 
 | Image | Tag Suffix | Features |
 |-------|------------|---------|
-| ubuntu | ubuntu | (kafka, RabbitMQ) |
-| alpine | alpine | (kafka, RabbitMQ) |
-| scratch | scratch | (kafka, RabbitMQ) |
-| debian | debian | (kafka, RabbitMQ) |
-| distroless | distroless | (kafka, RabbitMQ) |
+| ubuntu | ubuntu | Kafka, RabbitMQ |
+| alpine | alpine | Kafka, RabbitMQ |
+| scratch | scratch | Kafka, RabbitMQ |
+| debian | debian | Kafka, RabbitMQ |
+| distroless | distroless | Kafka, RabbitMQ |
 
 <span class="text-primary">**Arm64** (aarch64-unknown-linux-gnu)</span>
 
 | Image | Tag Suffix | Features |
 |-------|------------|---------|
-| ubuntu | ubuntu | (kafka, RabbitMQ) |
-| alpine | alpine | (kafka, RabbitMQ) |
-| scratch | scratch | (kafka, RabbitMQ) |
-| debian | debian | (kafka, RabbitMQ) |
-| distroless | distroless | (kafka, RabbitMQ) |
-
+| ubuntu | ubuntu | Kafka, RabbitMQ |
+| alpine | alpine | Kafka, RabbitMQ |
+| scratch | scratch | Kafka, RabbitMQ |
+| debian | debian | Kafka, RabbitMQ |
+| distroless | distroless | Kafka, RabbitMQ |
 
 #### Pull your image
 
@@ -58,113 +149,201 @@ docker pull vantor/vantor:ubuntu-amd64-kafka-latest
 #### Run your image
 
 ```bash
-docker run -d --name vantor -p 8080:8080 vantor/vantor:ubuntu-amd64-kafka-latest
+docker run -d \
+  --name vantor \
+  -p 8000:8000 \
+  -e DATABASE_URI=postgresql://user:pass@host:5432/db \
+  -e VANTOR_ENCRYPT_SECRET=<your-32-byte-secret> \
+  -e VANTOR_REFRESH_SECRET=<your-32-byte-secret> \
+  -e VANTOR_BOOTSTRAP_KEY=<your-32-byte-key> \
+  vantor/vantor:ubuntu-amd64-kafka-latest
 ```
 
+### Pre-built binaries
 
-### Execute prebuilt binary
+Binaries for various architectures are published on every release. Download and run the binary directly:
 
-Binaries for various architectures are published on every release. You can find them on the github release page, download and execute the binary.
+```bash
+# Download from GitHub releases
+curl -L https://github.com/vantor/vantor/releases/latest/download/vantor-server-linux-amd64 -o vantor-server
+chmod +x vantor-server
+./vantor-server
+```
 
-Binaries can be found [here](https://github.com/vantor/vantor/releases)
-
+Binaries can be found [here](https://github.com/vantor/vantor/releases).
 
 ### Build from source
 
-To build the Vantor server from source, you will need to have the following dependencies installed:
-
-- Rust (with Cargo) [link](https://www.rust-lang.org/)
-
-Then you can build the server using the following command:
-
 ```bash
-cargo build vantor-server --release
+# Default build (HTTP queue only)
+cargo build -p vantor-server --release
+
+# With Kafka support
+cargo build -p vantor-server --release --features "kafka"
+
+# With RabbitMQ support
+cargo build -p vantor-server --release --features "rabbitmq"
+
+# With Redis support
+cargo build -p vantor-server --release --features "redis_events"
+
+# With all event bus features
+cargo build -p vantor-server --release --all-features
 ```
 
 ### Feature Flags
 
-Vantor server is built with a few feature flags that can be enabled or disabled at build time. The following feature flags are available:
+| Flag | Description |
+|------|-------------|
+| `kafka` | Enables Kafka consumer via the `rdkafka` crate |
+| `rabbitmq` | Enables RabbitMQ consumer via the `lapin` crate |
+| `redis_events` | Enables Redis Pub/Sub consumer |
 
-- `kafka` - Installs the necessary dependencies to use Kafka as the event system (`rdkafka` crate)
-
-```bash
-cargo build vantor-server --release --features "kafka"
-```
-
-- `rabbitmq` - Installs the necessary dependencies to use RabbitMQ as the event system (`lapin` crate)
-
-```bash
-cargo build vantor-server --release --features "rabbitmq"
-```
+---
 
 ## Environment Variables
 
-You can set a variety of environment variables to configure the Vantor server to your needs.
+### Database Variables
 
-### **Database Variables**
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DATABASE_URI` | PostgreSQL connection string | `postgresql://postgres:postgres@localhost:5432/postgres` |
+| `MAX_POOL_SIZE` | Maximum DB connections in the pool | `200` |
+| `MIN_POOL_SIZE` | Minimum DB connections in the pool | `20` |
+| `DB_ACQUIRE_TIMEOUT_SECONDS` | Timeout (seconds) to acquire a connection | `10` |
+| `DB_IDLE_TIMEOUT_SECONDS` | Idle connection timeout (seconds) | `300` |
+| `DB_MAX_LIFETIME_SECONDS` | Maximum connection lifetime (seconds) | `1800` |
+| `DB_TEST_BEFORE_ACQUIRE` | Test connections before acquiring from pool | `true` |
+| `DATA_RETENTION_PERIOD` | Days to retain data in the DB before archiving to long-term storage | `30` |
+| `TRACE_FLUSH_INTERVAL_SECONDS` | How often (seconds) to flush trace spans to the DB | `15` |
+| `TRACE_STALE_THRESHOLD_SECONDS` | How long (seconds) before an open trace span is considered stale | `30` |
+| `TRACE_CACHE_MAX_SIZE` | Maximum number of trace spans to hold in memory | `10000` |
+| `ENTITY_CACHE_MAX_SIZE` | Maximum number of entity definitions to cache in memory | `1000` |
 
-| Variable | Description | Feature | Default |
-|----------|-------------|---------|---------|
-| `DATABASE_URI` | Database connection URL | `All` | `postgresql://postgres:postgres@localhost:5432/postgres` |
-| `MAX_POOL_SIZE` | Maximum number of database connections in the pool | `All` | `30` |
-| `DATA_RETENTION_PERIOD` | Number of days to retain data in the database. After this time, data will be pushed to long-term storage via `DataFusion` | `All` | `30` |
+### Polling Variables
 
+Background workers that run scheduled drift detection and alerting.
 
-### **Polling Variables (For background drift detection)**
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `POLLING_WORKER_COUNT` | Number of drift detection/alerting worker threads | `4` |
+| `MAX_RETRIES` | Maximum retries for failed polling tasks | `3` |
 
-| Variable | Description | Feature | Default |
-|----------|-------------|---------|---------|
-| `POLLING_WORKER_COUNT` | Number of polling workers for processing scheduled tasks and alerting | `All` | `4` |
+### GenAI Polling Variables
 
-### **Kafka Variables (if enabled, for record consumption)**
+Background workers for asynchronous GenAI evaluation.
 
-| Variable | Description | Feature | Default |
-|----------|-------------|---------|---------|
-| `KAFKA_BROKERS` | Comma-separated list of Kafka broker addresses | `Kafka` | `localhost:9092` |
-| `KAFKA_TOPIC` | Kafka topic for sending data | `Kafka` | `vantor_monitoring` |
-| `KAFKA_GROUP` | Kafka consumer group ID | `Kafka` | `vantor` |
-| `KAFKA_OFFSET_RESET` | Kafka offset reset policy | `Kafka` | `earliest` |
-| `KAFKA_USERNAME` | Kafka username for authentication | `Kafka` | `None` |
-| `KAFKA_PASSWORD` | Kafka password for authentication | `Kafka` | `None` |
-| `KAFKA_SECURITY_PROTOCOL` | Kafka security protocol (e.g., `PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, `SASL_SSL`) | `Kafka` | `SASL_SSL` |
-| `KAFKA_SASL_MECHANISM` | Kafka SASL mechanism | `Kafka` | `PLAIN` |
-| `KAFKA_CERT_LOCATION` | Path to the Kafka CA certificate file | `Kafka` | `None` |
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `GENAI_WORKER_COUNT` | Number of GenAI evaluation worker threads | `2` |
+| `GENAI_MAX_RETRIES` | Maximum retries for failed GenAI evaluation tasks | `3` |
+| `GENAI_TRACE_WAIT_TIMEOUT_SECS` | Seconds to wait for a trace to arrive before timing out | `10` |
+| `GENAI_TRACE_BACKOFF_MILLIS` | Backoff delay (ms) between trace polling attempts | `100` |
+| `GENAI_TRACE_RESCHEDULE_DELAY_SECS` | Delay (seconds) before rescheduling a failed GenAI task | `30` |
 
+### HTTP Queue Variables
 
-### **RabbitMQ Variables (if enabled, for record consumption)**
+For the built-in HTTP event consumer (default transport, no extra setup required).
 
-| Variable | Description | Feature | Default |
-|----------|-------------|---------|---------|
-| `RABBITMQ_CONSUMER_COUNT` | Number of RabbitMQ consumers | `RabbitMQ` | `3` |
-| `RABBITMQ_PREFETCH_COUNT` | Number of messages to prefetch per consumer | `RabbitMQ` | `10` |
-| `RABBITMQ_ADDR` | RabbitMQ server address | `RabbitMQ` | `amqp://guest:guest@127.0.0.1:5672/%2f` |
-| `RABBITMQ_QUEUE` | RabbitMQ queue name | `RabbitMQ` | `vantor_monitoring` |
-| `RABBITMQ_CONSUMER_TAG` | RabbitMQ consumer tag | `RabbitMQ` | `vantor` |
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `HTTP_CONSUMER_WORKER_COUNT` | Number of HTTP consumer worker threads | `1` |
 
+### Kafka Variables
 
-### **Authentication**
+Enabled when `KAFKA_BROKERS` is set and the `kafka` feature flag is compiled in.
 
-Vantor has built-in authentication support for JWT tokens. You can set the following environment variables to enable authentication:
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `KAFKA_BROKERS` | Comma-separated list of Kafka broker addresses | `localhost:9092` |
+| `KAFKA_WORKER_COUNT` | Number of Kafka consumer worker threads | `3` |
+| `KAFKA_TOPIC` | Kafka topic(s) to consume (comma-separated) | `vantor_monitoring` |
+| `KAFKA_GROUP` | Kafka consumer group ID | `vantor` |
+| `KAFKA_OFFSET_RESET` | Offset reset policy | `earliest` |
+| `KAFKA_USERNAME` | SASL username | — |
+| `KAFKA_PASSWORD` | SASL password | — |
+| `KAFKA_SECURITY_PROTOCOL` | Security protocol (`PLAINTEXT`, `SSL`, `SASL_PLAINTEXT`, `SASL_SSL`) | `SASL_SSL` |
+| `KAFKA_SASL_MECHANISM` | SASL mechanism | `PLAIN` |
+| `KAFKA_CERT_LOCATION` | Path to CA certificate file | — |
 
-- `VANTOR_ENCRYPT_SECRET`: Secret key used to sign JWT tokens. If not set, vantor will use a default **deterministic** key. This is not recommended for production use cases. Vantor requires a pbdkdf2::HmacSha256 key with a length of 32 bytes.
-- `VANTOR_REFRESH_SECRET`: Secret key used to sign refresh tokens. If not set, vantor will use a default **deterministic** key. This is not recommended for production use cases. Vantor requires a pbdkdf2::HmacSha256 key with a length of 32 bytes.
-- `VANTOR_BOOTSTRAP_KEY`: Secret key used to bootstrap the server. This is used to create the initial admin user and should be set to a strong random value. If not set, vantor will use a default. This is also a pbdkdf2::HmacSha256 key with a length of 32 bytes. This can be used as a shared key for integration work as well. For example, when setting up an [opsml](https://docs.vantor.dev/opsml/docs/setup/overview/) server, you can user this key to sync user accounts between the two servers.
+### RabbitMQ Variables
 
-### **ObjectStore Variables (For long-term storage)**
+Enabled when `RABBITMQ_ADDR` is set and the `rabbitmq` feature flag is compiled in.
 
-| Variable | Description | Feature | Default |
-|----------|-------------|---------|---------|
-| `VANTOR_STORAGE_URI` | The URI of the object store to use for long-term storage. The default is `./vantor_storage`. Currently, gcs, s3, azure and local storage are supported. If using cloud storage, provide the appropriate prefix and bucket (e.g. gs://vantor, s3://vantor, az://vantor) | `ObjectStore` | `./vantor_storage` |
-| `AWS_REGION` | The AWS region to use for S3 storage. The default is `us-east-1` | `ObjectStore` | `us-east-1` |
-| `GOOGLE_ACCOUNT_JSON_BASE64` | The base64 encoded JSON key file to use for GCS storage. This is an optional environment variable that can be used in addition to how the `object-store` GoogleCloudStorageBuilder retrieves credentials | `ObjectStore` | `None` |
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `RABBITMQ_ADDR` | RabbitMQ AMQP address | `amqp://guest:guest@127.0.0.1:5672/%2f` |
+| `RABBITMQ_CONSUMER_COUNT` | Number of RabbitMQ consumers | `3` |
+| `RABBITMQ_PREFETCH_COUNT` | Messages to prefetch per consumer | `10` |
+| `RABBITMQ_QUEUE` | Queue name | `vantor_monitoring` |
+| `RABBITMQ_CONSUMER_TAG` | Consumer tag | `vantor` |
 
+### Redis Variables
 
-## Object Store Providers
-Vantor leverage's the [object-store](https://docs.rs/object_store/latest/object_store/index.html) crate for writing to object stores. The following object stores are supported. Please refer to the object-store crate for more information on how to configure each object store.
+Enabled when `REDIS_ADDR` is set and the `redis_events` feature flag is compiled in.
 
-Providers:
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `REDIS_ADDR` | Redis server address | `redis://127.0.0.1:6379` |
+| `REDIS_CONSUMER_COUNT` | Number of Redis consumer workers | `3` |
+| `REDIS_CHANNEL` | Redis Pub/Sub channel name | `vantor_monitoring` |
 
-- `google_cloud_storage` - [link](https://docs.rs/object_store/latest/object_store/gcp/struct.GoogleCloudStorageBuilder.html)
-- `aws_s3` - [link](https://docs.rs/object_store/latest/object_store/aws/struct.AmazonS3Builder.html)
-- `azure` - [link](https://docs.rs/object_store/latest/object_store/azure/struct.MicrosoftAzureBuilder.html)
+### Authentication
 
+Vantor uses JWT-based authentication. For production deployments, always set all three secrets to strong random values — if any are unset, Vantor will fall back to a **deterministic default key** which is unsafe.
+
+| Variable | Description |
+|----------|-------------|
+| `VANTOR_ENCRYPT_SECRET` | Signs JWT access tokens. Must be a base64-encoded PBKDF2-HMAC-SHA256 key (32 bytes). |
+| `VANTOR_REFRESH_SECRET` | Signs JWT refresh tokens. Same format as above. |
+| `VANTOR_BOOTSTRAP_KEY` | Used to create the initial admin user on first startup. Also serves as a shared key for inter-service authentication (e.g. OpsML integration). Same format as above. |
+
+To generate a suitable secret:
+
+```bash
+openssl rand -base64 32
+```
+
+### Object Store Variables
+
+Controls where archived data (expired from PostgreSQL) is written for long-term storage.
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `VANTOR_STORAGE_URI` | Object store URI. Supports `s3://`, `gs://`, `az://`, or a local path | `./vantor_storage` |
+| `AWS_REGION` | AWS region (required for S3) | `us-east-1` |
+| `GOOGLE_ACCOUNT_JSON_BASE64` | Base64-encoded GCP service account JSON (optional, for GCS) | — |
+
+**URI examples:**
+
+```bash
+# AWS S3
+export VANTOR_STORAGE_URI=s3://my-vantor-bucket
+
+# Google Cloud Storage
+export VANTOR_STORAGE_URI=gs://my-vantor-bucket
+
+# Azure Blob Storage
+export VANTOR_STORAGE_URI=az://my-vantor-container
+
+# Local filesystem (default)
+export VANTOR_STORAGE_URI=./vantor_storage
+```
+
+See the [object-store crate](https://docs.rs/object_store/latest/object_store/index.html) docs for provider-specific credential configuration:
+
+- [AWS S3](https://docs.rs/object_store/latest/object_store/aws/struct.AmazonS3Builder.html)
+- [Google Cloud Storage](https://docs.rs/object_store/latest/object_store/gcp/struct.GoogleCloudStorageBuilder.html)
+- [Azure Blob Storage](https://docs.rs/object_store/latest/object_store/azure/struct.MicrosoftAzureBuilder.html)
+
+### Client Variables
+
+These are used by the Python client (`VantorClient`, `VantorQueue`) to connect to the server.
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `VANTOR_SERVER_URI` | HTTP server address | `http://localhost:8000` |
+| `VANTOR_GRPC_URI` | gRPC server address | `http://localhost:50051` |
+| `VANTOR_USERNAME` | Username for authentication | `guest` |
+| `VANTOR_PASSWORD` | Password for authentication | `guest` |
+| `VANTOR_AUTH_TOKEN` | Pre-issued auth token (alternative to username/password) | — |
