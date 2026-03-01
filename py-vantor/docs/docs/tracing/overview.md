@@ -1,6 +1,8 @@
 # Distributed Tracing
 
-Vantor provides production-grade, OpenTelemetry-compatible distributed tracing built on Rust for performance with seamless Python integration. The system supports synchronous and asynchronous code, automatic context propagation, and dual-export capabilities to Vantor's backend and external OTEL collectors.
+Vantor provides OpenTelemetry-compatible distributed tracing built on Rust with a Python interface. The system supports synchronous and asynchronous code, automatic context propagation, and dual-export to Vantor's backend and external OTEL collectors.
+
+Traces captured by Vantor can be evaluated offline or in production using [`TraceAssertionTask`](/vantor/docs/monitoring/genai/tasks/#traceassertionask) — validating span execution order, latency SLAs, token budgets, and more.
 
 ## Architecture
 
@@ -107,6 +109,103 @@ sequenceDiagram
 
     App->>Tracer: shutdown_tracer()
     Tracer->>Exp: Flush & shutdown
+```
+
+## OpenTelemetry Compatibility
+
+Vantor's tracing layer is built on top of the OpenTelemetry SDK. You can use Vantor as a drop-in `TracerProvider` in any OTEL-instrumented application.
+
+### VantorInstrumentor
+
+`VantorInstrumentor` implements the standard OpenTelemetry `BaseInstrumentor` interface. It registers Vantor's `TracerProvider` as the global OTEL provider, so any library that calls `opentelemetry.trace.get_tracer()` will route spans through Vantor automatically.
+
+`VantorInstrumentor` is a singleton — calling it multiple times returns the same instance.
+
+```python
+from vantor.tracing import VantorInstrumentor
+
+instrumentor = VantorInstrumentor()
+instrumentor.instrument()
+```
+
+This is equivalent to calling the convenience function:
+
+```python
+from vantor.tracing import instrument
+
+instrument()
+```
+
+**With transport and batch configuration:**
+
+```python
+from vantor.tracing import VantorInstrumentor
+from vantor import GrpcConfig, BatchConfig
+
+VantorInstrumentor().instrument(
+    transport_config=GrpcConfig(),
+    batch_config=BatchConfig(scheduled_delay_ms=200),
+)
+```
+
+**With an external OTEL collector:**
+
+```python
+from vantor.tracing import VantorInstrumentor, HttpSpanExporter, OtelExportConfig
+
+VantorInstrumentor().instrument(
+    transport_config=GrpcConfig(),
+    exporter=HttpSpanExporter(
+        export_config=OtelExportConfig(endpoint="http://otel-collector:4318")
+    ),
+)
+```
+
+**Check instrumentation status:**
+
+```python
+instrumentor = VantorInstrumentor()
+print(instrumentor.is_instrumented)  # True / False
+```
+
+**Tear down instrumentation:**
+
+```python
+VantorInstrumentor().uninstrument()
+```
+
+`uninstrument()` flushes pending spans, shuts down the provider, and resets the global OTEL tracer provider. The singleton is also reset, so the next call to `VantorInstrumentor()` creates a fresh instance.
+
+### VantorInstrumentor vs init_tracer
+
+Both paths initialize Vantor tracing and produce identical span output. The difference is integration scope:
+
+| | `init_tracer()` | `VantorInstrumentor` |
+|--|-----------------|----------------------|
+| Registers global OTEL provider | No | Yes |
+| Works with OTEL auto-instrumentation libraries | No | Yes |
+| Idiomatic for greenfield Vantor-only code | Yes | No |
+| Follows OTel `BaseInstrumentor` lifecycle | No | Yes |
+
+Use `VantorInstrumentor` when your application uses OTEL auto-instrumentation libraries (e.g., `opentelemetry-instrumentation-fastapi`, `opentelemetry-instrumentation-httpx`) and you want their spans to flow through Vantor. Use `init_tracer()` for simpler setups where you instrument everything manually.
+
+### Using Vantor as a TracerProvider
+
+You can construct a `TracerProvider` directly and set it as the global provider:
+
+```python
+from opentelemetry import trace
+from opentelemetry.sdk.trace.export import set_tracer_provider
+from vantor.tracing import TracerProvider
+from vantor import GrpcConfig
+
+provider = TracerProvider(transport_config=GrpcConfig())
+set_tracer_provider(provider)
+
+# Any OTEL-instrumented library now routes spans through Vantor
+tracer = trace.get_tracer(__name__)
+with tracer.start_as_current_span("my-span") as span:
+    span.set_attribute("key", "value")
 ```
 
 ## Synchronous vs Asynchronous
