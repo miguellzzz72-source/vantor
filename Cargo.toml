@@ -9,7 +9,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "0.17.0"
+version = "0.17.1"
 authors = [
       "João <support@vantor.dev>",
       "miguellzzz72-source <support@vantor.dev>",
@@ -20,25 +20,25 @@ repository = "https://github.com/vantor/vantor"
 
 
 [workspace.dependencies]
-vantor-auth = { path = "crates/vantor_auth", version = "0.17.0" }
-vantor-client = { path = "crates/vantor_client", version = "0.17.0" }
-vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.17.0" }
-vantor-drift = { path = "crates/vantor_drift", version = "0.17.0", default-features = false }
-vantor-evaluate = { path = "crates/vantor_evaluate", version = "0.17.0" }
-vantor-events = { path = "crates/vantor_events", version = "0.17.0", default-features = false }
-vantor-http = { path = "crates/vantor_http", version = "0.17.0" }
-vantor-observability = { path = "crates/vantor_observability", version = "0.17.0" }
-vantor-profile = { path = "crates/vantor_profile", version = "0.17.0" }
-vantor-server = { path = "crates/vantor_server", version = "0.17.0" }
-vantor-semver = { path = "crates/vantor_semver", version = "0.17.0" }
-vantor-settings = { path = "crates/vantor_settings", version = "0.17.0" }
-vantor-dataframe = { path = "crates/vantor_dataframe", version = "0.17.0" }
-vantor-macro = { path = "crates/vantor_macro", version = "0.17.0" }
-vantor-state = { path = "crates/vantor_state", version = "0.17.0" }
-vantor-sql = { path = "crates/vantor_sql", version = "0.17.0" }
-vantor-tonic = { path = "crates/vantor_tonic", version = "0.17.0" }
-vantor-tracing = { path = "crates/vantor_tracing", version = "0.17.0" }
-vantor-types = { path = "crates/vantor_types", version = "0.17.0" }
+vantor-auth = { path = "crates/vantor_auth", version = "0.17.1" }
+vantor-client = { path = "crates/vantor_client", version = "0.17.1" }
+vantor-dispatch = { path = "crates/vantor_dispatch", version = "0.17.1" }
+vantor-drift = { path = "crates/vantor_drift", version = "0.17.1", default-features = false }
+vantor-evaluate = { path = "crates/vantor_evaluate", version = "0.17.1" }
+vantor-events = { path = "crates/vantor_events", version = "0.17.1", default-features = false }
+vantor-http = { path = "crates/vantor_http", version = "0.17.1" }
+vantor-observability = { path = "crates/vantor_observability", version = "0.17.1" }
+vantor-profile = { path = "crates/vantor_profile", version = "0.17.1" }
+vantor-server = { path = "crates/vantor_server", version = "0.17.1" }
+vantor-semver = { path = "crates/vantor_semver", version = "0.17.1" }
+vantor-settings = { path = "crates/vantor_settings", version = "0.17.1" }
+vantor-dataframe = { path = "crates/vantor_dataframe", version = "0.17.1" }
+vantor-macro = { path = "crates/vantor_macro", version = "0.17.1" }
+vantor-state = { path = "crates/vantor_state", version = "0.17.1" }
+vantor-sql = { path = "crates/vantor_sql", version = "0.17.1" }
+vantor-tonic = { path = "crates/vantor_tonic", version = "0.17.1" }
+vantor-tracing = { path = "crates/vantor_tracing", version = "0.17.1" }
+vantor-types = { path = "crates/vantor_types", version = "0.17.1" }
 vantor-mocks = { path = "crates/vantor_mocks" }
 test-utils = { path = "crates/test_utils" }
 
