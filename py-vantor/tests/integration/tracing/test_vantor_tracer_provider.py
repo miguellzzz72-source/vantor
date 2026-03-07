@@ -1,6 +1,7 @@
 import time
+from datetime import datetime, timedelta, timezone
 
-from vantor.client import VantorClient
+from vantor.client import VantorClient, TraceMetricsRequest
 
 
 def test_vantor_span_exporter(setup_vantor_trace_provider):
@@ -16,6 +17,18 @@ def test_vantor_span_exporter(setup_vantor_trace_provider):
 
     time.sleep(0.3)
     vantor_client = VantorClient()
-    trace_spans = vantor_client.get_trace_spans(trace_id)
 
+    # Get spans for specific trace
+    trace_spans = vantor_client.get_trace_spans(trace_id)
     assert len(trace_spans.spans) > 0
+
+    # Trace metrics (soft assert — summary table may be empty if archiver hasn't run)
+    now = datetime.now(timezone.utc)
+    metrics = vantor_client.get_trace_metrics(
+        TraceMetricsRequest(
+            start_time=now - timedelta(hours=1),
+            end_time=now + timedelta(hours=1),
+            bucket_interval="1 minutes",
+        )
+    )
+    assert metrics is not None
