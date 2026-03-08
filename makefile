@@ -89,6 +89,11 @@ test.evaluate: test.evaluate
 test.dataframe:
 	cargo test -p vantor-dataframe -- --nocapture --test-threads=1
 
+.PHONY: test.dataframe.cloud
+test.dataframe.cloud:
+	cargo test -p vantor-dataframe test_trace_service_gcs_integration \
+	  --all-features -- --nocapture --test-threads=1
+
 .PHONY: test
 test: build.all_backends test.needs_sql test.unit build.shutdown
 
