@@ -19,7 +19,7 @@ rusty-logging = { workspace = true }
 potato-head = { workspace = true, features = ["mock"] }
 vantor-client = { workspace = true }
 vantor-server = { workspace = true , optional = true, features = ["kafka", "rabbitmq", "redis_events"] }
-vantor-mocks = { workspace = true}
+vantor-mocks = { workspace = true, features = ["python"] }
 vantor-tracing = { workspace = true }
 thiserror = { workspace = true }
 tokio = { workspace = true,  optional = true }
