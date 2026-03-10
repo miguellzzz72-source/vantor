@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 
 from vantor.client import VantorClient, TraceMetricsRequest
 
-from .conftest import _wait_for_export
+from .conftest import _wait_for_export  # type: ignore
 
 
 def test_vantor_span_exporter(setup_vantor_trace_provider):
