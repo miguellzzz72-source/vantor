@@ -36,7 +36,7 @@ def rabbitmq_vantor_server():
 
 @pytest.fixture()
 def vantor_grpc_openai_server():
-    with VantorTestServer(openai=True, cleanup=False) as server:
+    with VantorTestServer(openai=True) as server:
         init_tracer(
             service_name="tracing-grpc",
             transport_config=GrpcConfig(),
