@@ -12,6 +12,7 @@ use ndarray_rand::rand_distr::Uniform;
 use ndarray_rand::RandomExt;
 use potato_head::{create_uuid7, mock::create_score_prompt};
 use rand::Rng;
+use vantor_dataframe::parquet::tracing::service::TraceSpanService;
 use vantor_drift::spc::SpcMonitor;
 use vantor_mocks::util::generate_trace_with_spans;
 use vantor_server::api::grpc::start_grpc_server;
@@ -20,10 +21,10 @@ use vantor_server::{create_app_state, create_http_router};
 use vantor_settings::grpc::GrpcConfig;
 use vantor_settings::ObjectStorageSettings;
 use vantor_settings::{DatabaseSettings, VantorServerConfig};
+use vantor_sql::sql::aggregator::get_trace_cache;
 use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::sql::traits::EntitySqlLogic;
 use vantor_sql::sql::traits::TagSqlLogic;
-use vantor_sql::sql::traits::TraceSqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_tonic::GrpcClient;
 use vantor_types::custom::ComparisonMetricAlert;
@@ -118,6 +119,7 @@ pub struct TestHelper {
     grpc_shutdown_tx: Option<tokio::sync::oneshot::Sender<()>>,
     pub pool: PgPool,
     pub config: Arc<VantorServerConfig>,
+    pub trace_service: Arc<TraceSpanService>,
 }
 
 impl TestHelper {
@@ -212,6 +214,7 @@ impl TestHelper {
             token,
             pool: db_pool,
             config: app_state.config.clone(),
+            trace_service: app_state.trace_service.clone(),
         })
     }
 
@@ -533,16 +536,23 @@ impl TestHelper {
     }
 
     pub async fn generate_trace_data(&self) -> Result<(), anyhow::Error> {
-        //print current dir
         for minute in 0..100 {
             let (_trace_record, spans, tag_records) = generate_trace_with_spans(20, minute);
-            let _ = PostgresClient::insert_span_batch(&self.pool, &spans)
-                .await
-                .unwrap();
+
+            // Update the in-memory trace cache (used for trace summary lookups)
+            for span in &spans {
+                get_trace_cache().await.update_trace(span).await;
+            }
+
+            // Write spans directly to Delta Lake (bypasses buffer for immediate availability)
+            self.trace_service.write_spans_direct(spans).await.unwrap();
+
+            // Insert tags into PostgreSQL (still PG-backed)
             let _ = PostgresClient::insert_tag_batch(&self.pool, &tag_records)
                 .await
                 .unwrap();
         }
+
         Ok(())
     }
 
@@ -658,6 +668,9 @@ pub async fn setup_test() -> TestHelper {
     // Get the global TestHelper (initialized only once)
     tokio::time::sleep(tokio::time::Duration::from_millis(100)).await;
 
+    // TestHelper::new() already calls cleanup_storage() before creating services,
+    // so Delta Lake tables are created fresh. Do NOT call cleanup_storage() after
+    // new() — that would delete the tables the services just initialized.
     let helper = TestHelper::new(false, false)
         .await
         .expect("Failed to initialize TestHelper");
@@ -666,8 +679,6 @@ pub async fn setup_test() -> TestHelper {
     cleanup_tables(&helper.pool)
         .await
         .expect("Failed to cleanup database before test");
-
-    TestHelper::cleanup_storage();
 
     helper
 }

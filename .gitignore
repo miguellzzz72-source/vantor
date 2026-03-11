@@ -74,16 +74,13 @@ test_scripts/
 
 # Docker PG volume
 postgres-data/
-py-vantor/examples/custom_profile.json
-py-vantor/examples/psi_profile.json
-py-vantor/examples/spc_profile.json
+**/custom_profile.json
+**/psi_profile.json
+**/spc_profile.json
 
 # Dont want to show auto-generated doc files
-py-vantor/python/vantor/queue/_queue.pyi
-py-vantor/python/vantor/alert/_alert.pyi
-py-vantor/python/vantor/client/_client.pyi
-py-vantor/python/vantor/profile/_profile.pyi
-py-vantor/python/vantor/types/_types.pyi
-py-vantor/python/vantor/drift/_drift.pyi
 py-vantor/python/vantor/stubs.pyi
 /.github/instructions
+dev/
+
+vantor_storage/
