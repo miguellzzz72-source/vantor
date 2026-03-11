@@ -15,6 +15,7 @@ description = "Drift logic for Vantor"
 vantor-dispatch = { workspace = true }
 vantor-evaluate = { workspace = true }
 vantor-settings = { workspace = true }
+vantor-dataframe = { workspace = true, optional = true }
 vantor-sql = { workspace = true, optional = true }
 vantor-types = { workspace = true }
 
@@ -47,7 +48,7 @@ vantor-settings = { workspace = true }
 
 [features]
 default = ["sql"]
-sql = ["vantor-sql", "sqlx"]
+sql = ["vantor-sql", "vantor-dataframe", "sqlx"]
 
 [profile.release]
 lto = "fat"
