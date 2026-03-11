@@ -82,3 +82,5 @@ postgres-data/
 py-vantor/python/vantor/stubs.pyi
 /.github/instructions
 dev/
+
+vantor_storage/
