@@ -13,7 +13,7 @@ from vantor.drift import (
 )
 from vantor.genai import Prompt, Score
 from vantor.mock import LLMTestServer, MockConfig
-from vantor.queue import GenAIEvalRecord, VantorQueue
+from vantor.queue import EvalRecord, VantorQueue
 
 
 class TaskOutput(BaseModel):
@@ -80,7 +80,7 @@ def test_genai_drifter():
             tasks=[task],
         )
 
-        record = GenAIEvalRecord(
+        record = EvalRecord(
             context={
                 "input": "What is the capital of France?",
                 "response": "The capital of France is Paris.",
@@ -92,7 +92,7 @@ def test_genai_drifter():
 
         assert len(results.records) == 1
 
-        record = GenAIEvalRecord(
+        record = EvalRecord(
             context={
                 "input": "What is the capital of France?",
                 "response": "The capital of France is Paris.",

@@ -652,7 +652,7 @@ impl DataType {
             "polars.dataframe.frame.DataFrame" => Ok(DataType::Polars),
             "numpy.ndarray" => Ok(DataType::Numpy),
             "pyarrow.lib.Table" => Ok(DataType::Arrow),
-            "vantor_drift.genai.GenAIEvalRecord" => Ok(DataType::GenAI),
+            "vantor_drift.genai.EvalRecord" => Ok(DataType::GenAI),
             _ => Err(TypeError::InvalidDataType),
         }
     }
