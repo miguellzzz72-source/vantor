@@ -6,7 +6,7 @@ use vantor_evaluate::evaluate::GenAIEvaluator;
 use vantor_sql::sql::aggregator::get_trace_summary_service;
 use vantor_sql::sql::traits::{GenAIDriftSqlLogic, ProfileSqlLogic};
 use vantor_sql::PostgresClient;
-use vantor_types::genai::{GenAIEvalProfile, GenAIEvalSet};
+use vantor_types::genai::{EvalSet, GenAIEvalProfile};
 use vantor_types::sql::{TraceFilters, TraceSpan};
 use vantor_types::{EvalRecord, Status, TraceId};
 use sqlx::{Pool, Postgres};
@@ -174,7 +174,7 @@ impl GenAIPoller {
         record: &EvalRecord,
         profile: &GenAIEvalProfile,
         spans: Arc<Vec<TraceSpan>>,
-    ) -> Result<GenAIEvalSet, DriftError> {
+    ) -> Result<EvalSet, DriftError> {
         debug!("Processing workflow");
 
         // create arc mutex for profile
