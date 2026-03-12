@@ -3,9 +3,9 @@ import polars as pl
 from vantor._vantor import ComparisonOperator
 from vantor.evaluate import (
     AssertionTask,
-    EvaluationConfig,
     EvalDataset,
     EvalRecord,
+    EvaluationConfig,
     GenAIEvalResults,
 )
 from vantor.genai import Embedder, Provider
@@ -455,9 +455,9 @@ def test_genai_conditional_assertions():
 
     results.as_table()
 
-    assert results["test_conditional_1"].task_count == 4, (
-        f"Expected 2 tasks to run, got {results['test_conditional_1'].task_count}"
-    )
-    assert results["test_conditional_1"].eval_set.records[0].task_id == "is_foo", (
-        f"Expected first task to be 'is_bar', got {results['test_conditional_1'].eval_set.records[0].task_id}"
-    )
+    assert (
+        results["test_conditional_1"].task_count == 4
+    ), f"Expected 2 tasks to run, got {results['test_conditional_1'].task_count}"
+    assert (
+        results["test_conditional_1"].eval_set.records[0].task_id == "is_foo"
+    ), f"Expected first task to be 'is_bar', got {results['test_conditional_1'].eval_set.records[0].task_id}"
