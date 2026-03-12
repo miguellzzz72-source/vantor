@@ -1,10 +1,5 @@
 import pytest
-from vantor.evaluate import (
-    AssertionTask,
-    ComparisonOperator,
-    EvalRecord,
-    LLMJudgeTask,
-)
+from vantor.evaluate import AssertionTask, ComparisonOperator, EvalRecord, LLMJudgeTask
 from vantor.genai import Prompt, Provider, Role, Score
 from vantor.genai.openai import ChatMessage
 
