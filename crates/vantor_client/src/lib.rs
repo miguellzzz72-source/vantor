@@ -33,18 +33,18 @@ pub use vantor_types::{
     AlertCondition, AlertDispatchType, AlertThreshold, Attribute, BinnedMetric, BinnedMetricStats,
     BinnedMetrics, ConsoleDispatchConfig, CustomMetricRecord, DataType, Doane,
     DriftAlertPaginationRequest, DriftAlertPaginationResponse, DriftProfile, DriftRequest,
-    DriftType, EntityIdTagsRequest, EntityIdTagsResponse, EntityType, EqualWidthBinning, Feature,
-    FeatureMap, Features, FreedmanDiaconis, GenAIEvalRecord, GenAIEvalRecordPaginationRequest,
-    GenAIEvalRecordPaginationResponse, GenAIEvalTaskRequest, GenAIEvalTaskResponse,
-    GenAIEvalTaskResult, GenAIEvalWorkflowPaginationResponse, GenAIEvalWorkflowResult,
-    GetProfileRequest, LatencyMetrics, Manual, Metric, Metrics, ObservabilityMetrics,
-    OpsGenieDispatchConfig, ProfileRequest, ProfileStatusRequest, PsiRecord, QuantileBinning,
-    RecordType, RegisteredProfileResponse, Rice, RouteMetrics, Scott, VantorResponse,
-    VantorServerError, ServerRecord, ServerRecords, SlackDispatchConfig, SpanEvent, SpanLink,
-    SpcRecord, SquareRoot, Sturges, TagRecord, TagsResponse, TerrellScott, TimeInterval,
-    TraceBaggageRecord, TraceBaggageResponse, TraceMetricsRequest, TraceMetricsResponse,
-    TracePaginationResponse, TraceRecord, TraceRequest, TraceSpanRecord, TraceSpansResponse,
-    UpdateAlertResponse, UpdateAlertStatus, VersionRequest, VANTOR_ENTITY, VANTOR_TAG_PREFIX,
+    DriftType, EntityIdTagsRequest, EntityIdTagsResponse, EntityType, EqualWidthBinning,
+    EvalRecord, EvalRecordPaginationRequest, EvalRecordPaginationResponse, Feature, FeatureMap,
+    Features, FreedmanDiaconis, GenAIEvalTaskRequest, GenAIEvalTaskResponse, GenAIEvalTaskResult,
+    GenAIEvalWorkflowPaginationResponse, GenAIEvalWorkflowResult, GetProfileRequest,
+    LatencyMetrics, Manual, Metric, Metrics, ObservabilityMetrics, OpsGenieDispatchConfig,
+    ProfileRequest, ProfileStatusRequest, PsiRecord, QuantileBinning, RecordType,
+    RegisteredProfileResponse, Rice, RouteMetrics, Scott, VantorResponse, VantorServerError,
+    ServerRecord, ServerRecords, SlackDispatchConfig, SpanEvent, SpanLink, SpcRecord, SquareRoot,
+    Sturges, TagRecord, TagsResponse, TerrellScott, TimeInterval, TraceBaggageRecord,
+    TraceBaggageResponse, TraceMetricsRequest, TraceMetricsResponse, TracePaginationResponse,
+    TraceRecord, TraceRequest, TraceSpanRecord, TraceSpansResponse, UpdateAlertResponse,
+    UpdateAlertStatus, VersionRequest, VANTOR_ENTITY, VANTOR_TAG_PREFIX,
 };
 
 pub use crate::http::{PyVantorClient, VantorClient};
@@ -60,7 +60,7 @@ pub use vantor_events::producer::{
 };
 pub use vantor_events::queue::bus::TaskState;
 pub use vantor_events::queue::{
-    custom::CustomMetricFeatureQueue, genai::GenAIEvalRecordQueue, psi::PsiFeatureQueue,
+    custom::CustomMetricFeatureQueue, genai::EvalRecordQueue, psi::PsiFeatureQueue,
     spc::SpcFeatureQueue, QueueBus, VantorQueue,
 };
 
@@ -83,7 +83,7 @@ pub use vantor_evaluate::{
         AlignedEvalResult, ComparisonResults, EvaluationConfig, GenAIEvalResults, MissingTask,
         TaskComparison, WorkflowComparison,
     },
-    genai::GenAIEvalDataset,
+    genai::EvalDataset,
     tasks::trace::execute_trace_assertion_tasks,
 };
 pub use vantor_tracing::error::TraceError;
