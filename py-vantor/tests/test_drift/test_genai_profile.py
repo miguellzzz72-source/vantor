@@ -1,7 +1,7 @@
 from typing import cast
 
 from pydantic import BaseModel
-from vantor._vantor import GenAIEvalResultSet
+from vantor._vantor import EvalResultSet
 from vantor.alert import AlertCondition, AlertThreshold
 from vantor.drift import (
     ComparisonOperator,
@@ -88,7 +88,7 @@ def test_genai_drifter():
         )
 
         drifter = Drifter()
-        results = cast(GenAIEvalResultSet, drifter.compute_drift([record], profile))
+        results = cast(EvalResultSet, drifter.compute_drift([record], profile))
 
         assert len(results.records) == 1
 
