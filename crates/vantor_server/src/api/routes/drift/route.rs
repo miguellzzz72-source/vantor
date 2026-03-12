@@ -18,8 +18,7 @@ use vantor_sql::PostgresClient;
 use vantor_types::{
     psi::{BinnedPsiFeatureMetrics, PsiDriftProfile},
     spc::SpcDriftFeatures,
-    BinnedMetrics, GenAIEvalRecordPaginationRequest, GenAIEvalRecordPaginationResponse,
-    MessageRecord,
+    BinnedMetrics, EvalRecordPaginationRequest, EvalRecordPaginationResponse, MessageRecord,
 };
 use vantor_types::{DriftRequest, VantorResponse, VantorServerError};
 use sqlx::{Pool, Postgres};
@@ -187,8 +186,8 @@ pub async fn get_custom_drift(
 pub async fn query_genai_eval_records(
     State(data): State<Arc<AppState>>,
     Extension(perms): Extension<UserPermissions>,
-    Json(params): Json<GenAIEvalRecordPaginationRequest>,
-) -> Result<Json<GenAIEvalRecordPaginationResponse>, (StatusCode, Json<VantorServerError>)> {
+    Json(params): Json<EvalRecordPaginationRequest>,
+) -> Result<Json<EvalRecordPaginationResponse>, (StatusCode, Json<VantorServerError>)> {
     // validate time window
 
     if !perms.has_read_permission(&params.service_info.space) {
