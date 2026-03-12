@@ -3,8 +3,8 @@
 from .._vantor import (
     CustomMetricRecord,
     EntityType,
-    Features,
     EvalRecord,
+    Features,
     Metric,
     Metrics,
     PsiRecord,
