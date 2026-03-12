@@ -5469,7 +5469,7 @@ dependencies = [
 
 [[package]]
 name = "py-vantor"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "ndarray-stats",
  "num-traits",
@@ -6408,7 +6408,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "vantor-auth"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "jsonwebtoken 9.3.1",
  "password-auth",
@@ -6422,7 +6422,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-client"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "chrono",
  "ndarray",
@@ -6453,12 +6453,13 @@ dependencies = [
 
 [[package]]
 name = "vantor-dataframe"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "arrow",
  "arrow-array",
  "async-trait",
  "base64",
+ "bytes",
  "chrono",
  "criterion",
  "datafusion",
@@ -6484,7 +6485,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-dispatch"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "futures",
  "mockito",
@@ -6500,7 +6501,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-drift"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "approx",
  "chrono",
@@ -6532,7 +6533,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-evaluate"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "chrono",
  "itertools 0.13.0",
@@ -6559,7 +6560,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-events"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -6598,7 +6599,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-http"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "pyo3",
  "reqwest 0.12.28",
@@ -6612,14 +6613,14 @@ dependencies = [
 
 [[package]]
 name = "vantor-macro"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "thiserror 2.0.18",
 ]
 
 [[package]]
 name = "vantor-mocks"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "chrono",
  "mockito",
@@ -6640,7 +6641,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-observability"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "itertools 0.13.0",
  "ndarray",
@@ -6657,7 +6658,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-profile"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "approx",
  "chrono",
@@ -6681,7 +6682,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-semver"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "pyo3",
  "semver",
@@ -6691,7 +6692,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-server"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "anyhow",
  "approx",
@@ -6748,7 +6749,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-settings"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "base64",
  "chrono",
@@ -6761,7 +6762,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-sql"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6791,7 +6792,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-state"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "thiserror 2.0.18",
  "tokio",
@@ -6800,7 +6801,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-tonic"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "prost",
  "prost-types",
@@ -6818,7 +6819,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-tracing"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "chrono",
  "opentelemetry",
@@ -6843,7 +6844,7 @@ dependencies = [
 
 [[package]]
 name = "vantor-types"
-version = "0.20.0"
+version = "0.21.0"
 dependencies = [
  "approx",
  "base64",

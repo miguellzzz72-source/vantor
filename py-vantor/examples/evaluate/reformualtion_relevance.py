@@ -1,8 +1,8 @@
 from vantor.evaluate import (
     AssertionTask,
     ComparisonOperator,
-    EvaluationConfig,
     EvalDataset,
+    EvaluationConfig,
     LLMJudgeTask,
 )
 from vantor.genai import Embedder, Prompt, Provider, Score
