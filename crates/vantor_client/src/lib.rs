@@ -80,9 +80,6 @@ pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeErro
 
 pub use vantor_evaluate::{
     error::EvaluationError,
-    evaluate::scenario_results::{
-        EvalMetrics, ScenarioComparisonResults, ScenarioDelta, ScenarioEvalResults, ScenarioResult,
-    },
     evaluate::types::{
         AlignedEvalResult, ComparisonResults, EvalResults, EvaluationConfig, MissingTask,
         TaskComparison, WorkflowComparison,
