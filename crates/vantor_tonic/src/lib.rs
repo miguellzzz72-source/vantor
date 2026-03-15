@@ -21,8 +21,8 @@
 //! vantor-tonic = { version = "0.1", features = ["server", "client"] }
 //! ```
 
-pub const FILE_DESCRIPTOR_SET: &[u8] =
-    include_bytes!(concat!(env!("OUT_DIR"), "/vantor_descriptor.bin"));
+#[cfg(feature = "server")]
+pub const FILE_DESCRIPTOR_SET: &[u8] = include_bytes!("generated/vantor_descriptor.bin");
 
 // Re-export common types (always available)
 pub use generated::vantor::grpc::v1::{
