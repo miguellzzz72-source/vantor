@@ -36,9 +36,6 @@ from .._vantor import (
     TraceBaggageRecord,
     TraceRecord,
     TraceSpanRecord,
-    disable_local_capture,
-    drain_local_spans,
-    enable_local_capture,
     flush_tracer,
     get_current_active_span,
     get_function_type,
@@ -537,15 +534,15 @@ class VantorInstrumentor(BaseInstrumentor):
 
     def enable_local_capture(self) -> None:
         """Enable local span capture mode on the VantorSpanExporter."""
-        enable_local_capture()
+        get_tracer("vantor").enable_local_capture()
 
     def disable_local_capture(self) -> None:
         """Disable local span capture mode, discarding any buffered spans."""
-        disable_local_capture()
+        get_tracer("vantor").disable_local_capture()
 
-    def drain_local_spans(self) -> list:
+    def drain_local_spans(self) -> list[TraceSpanRecord]:
         """Drain and return all locally captured spans, clearing the buffer."""
-        return drain_local_spans()
+        return get_tracer("vantor").drain_local_spans()
 
     def _uninstrument(self, **kwargs) -> None:
         """Shutdown Vantor tracing and reset global provider."""
@@ -666,7 +663,4 @@ __all__ = [
     "VantorInstrumentor",
     "instrument",
     "uninstrument",
-    "enable_local_capture",
-    "disable_local_capture",
-    "drain_local_spans",
 ]
