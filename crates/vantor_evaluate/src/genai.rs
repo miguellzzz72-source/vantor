@@ -8,7 +8,9 @@ use pyo3::prelude::*;
 use pyo3::types::{PyList, PySlice};
 use pyo3::IntoPyObjectExt;
 use vantor_state::app_state;
-use vantor_types::genai::{AssertionTask, GenAIEvalProfile, LLMJudgeTask, TraceAssertionTask};
+use vantor_types::genai::{
+    AgentAssertionTask, AssertionTask, GenAIEvalProfile, LLMJudgeTask, TraceAssertionTask,
+};
 use vantor_types::EvalRecord;
 use vantor_types::PyHelperFuncs;
 use serde::{Deserialize, Serialize};
@@ -174,6 +176,11 @@ impl EvalDataset {
     #[getter]
     pub fn trace_assertion_tasks(&self) -> Vec<TraceAssertionTask> {
         self.profile.trace_assertion_tasks()
+    }
+
+    #[getter]
+    pub fn agent_assertion_tasks(&self) -> Vec<AgentAssertionTask> {
+        self.profile.agent_assertion_tasks()
     }
 
     pub fn print_execution_plan(&self) -> Result<(), EvaluationError> {
