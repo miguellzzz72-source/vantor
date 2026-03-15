@@ -11,14 +11,15 @@ use opentelemetry_sdk::{
 use vantor_events::producer::RustVantorProducer;
 use vantor_events::queue::types::TransportConfig;
 use vantor_state::app_state;
-use vantor_types::{MessageRecord, TraceServerRecord};
+use vantor_types::{MessageRecord, TraceServerRecord, TraceSpanRecord};
 use std::fmt;
-use std::sync::Arc;
+use std::sync::{Arc, RwLock};
 use tracing::{error, instrument};
 
 pub struct VantorSpanExporter {
     producer: Arc<RustVantorProducer>,
     resource: Resource,
+    capture_buffer: Arc<RwLock<Option<Vec<TraceSpanRecord>>>>,
 }
 
 impl fmt::Debug for VantorSpanExporter {
@@ -35,34 +36,54 @@ impl VantorSpanExporter {
         Ok(VantorSpanExporter {
             producer: Arc::new(producer),
             resource: resource.clone(),
+            capture_buffer: Arc::new(RwLock::new(None)),
         })
+    }
+
+    pub fn capture_buffer_arc(&self) -> Arc<RwLock<Option<Vec<TraceSpanRecord>>>> {
+        self.capture_buffer.clone()
     }
 }
 
 impl SpanExporter for VantorSpanExporter {
     #[instrument(name = "VantorSpanExporter::export", skip_all)]
     async fn export(&self, batch: Vec<SpanData>) -> OTelSdkResult {
-        let producer = self.producer.clone(); // Requires RustVantorProducer: Clone
+        let producer = self.producer.clone();
         let resource = self.resource.clone();
+        let capture_buffer = self.capture_buffer.clone();
+
         let export_future = async move {
             let resource_spans = group_spans_by_resource_and_scope(
                 batch,
                 &ResourceAttributesWithSchema::from(&resource),
             );
             let req = ExportTraceServiceRequest { resource_spans };
-
-            // Note: `self` is consumed by the async move block.
             let record = TraceServerRecord { request: req };
+
+            // Check capture mode BEFORE consuming record into MessageRecord
+            let is_capturing = capture_buffer
+                .read()
+                .unwrap()
+                .is_some();
+
+            if is_capturing {
+                let (spans, _, _) = record.to_records().map_err(|e| {
+                    OTelSdkError::InternalFailure(e.to_string())
+                })?;
+                if let Some(buf) = capture_buffer.write().unwrap().as_mut() {
+                    buf.extend(spans);
+                }
+                return Ok(());
+            }
+
             let message = MessageRecord::TraceServerRecord(record);
 
-            // This fallible call requires the block to resolve to a Result
             producer.publish(message).await.map_err(|e| {
                 let msg = format!("Failed to publish message to vantor: {}", e);
                 error!("{}", msg);
                 OTelSdkError::InternalFailure(msg)
             })?;
 
-            // Explicitly return the Ok(()) that the outer spawn expects
             Ok(()) as Result<(), OTelSdkError>
         };
 
