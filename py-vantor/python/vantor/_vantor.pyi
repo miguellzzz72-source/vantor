@@ -9944,8 +9944,10 @@ class BatchConfig:
 def init_tracer(
     service_name: str = "vantor_service",
     scope: str = "vantor.tracer.{version}",
-    transport_config: Optional[HttpConfig | KafkaConfig | RabbitMQConfig | RedisConfig | GrpcConfig] = None,
-    exporter: Optional[HttpSpanExporter | GrpcSpanExporter | StdoutSpanExporter | TestSpanExporter | MockConfig] = None,
+    transport_config: Optional[
+        HttpConfig | KafkaConfig | RabbitMQConfig | RedisConfig | GrpcConfig | MockConfig
+    ] = None,
+    exporter: Optional[HttpSpanExporter | GrpcSpanExporter | StdoutSpanExporter | TestSpanExporter] = None,
     batch_config: Optional[BatchConfig] = None,
     sample_ratio: Optional[float] = None,
     vantor_queue: Optional[VantorQueue] = None,
@@ -15278,6 +15280,9 @@ class VantorQueue:
         Returns a mapping of alias → records. Queues with no buffered records are
         omitted from the result.
         """
+
+    def genai_profiles(self) -> Dict[str, GenAIEvalProfile]:
+        """Returns a mapping of alias → GenAIEvalProfile for all GenAIEvalProfiles registered in the queue."""
 
 class EvalRecord:
     """LLM record containing context tied to a Large Language Model interaction
