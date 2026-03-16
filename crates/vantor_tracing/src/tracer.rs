@@ -62,9 +62,7 @@ static TRACE_METADATA_STORE: OnceLock<TraceMetadataStore> = OnceLock::new();
 static VANTOR_QUEUE_STORE: RwLock<Option<Py<VantorQueue>>> = RwLock::new(None);
 
 // Re-export span capture statics from vantor-types for use within this crate.
-pub use vantor_types::span_capture::{
-    CAPTURE_BUFFER, CAPTURE_BUFFER_MAX, CAPTURING,
-};
+pub use vantor_types::span_capture::{CAPTURE_BUFFER, CAPTURE_BUFFER_MAX, CAPTURING};
 
 fn get_tracer_provider() -> Result<Option<Arc<SdkTracerProvider>>, TraceError> {
     TRACER_PROVIDER_STORE
