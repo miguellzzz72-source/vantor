@@ -2,6 +2,8 @@ import pytest
 from vantor.evaluate import AssertionTask, ComparisonOperator, EvalRecord, LLMJudgeTask
 from vantor.genai import Prompt, Provider, Role, Score
 from vantor.genai.openai import ChatMessage
+from vantor.mock import MockConfig
+from vantor.tracing import TestSpanExporter, get_tracer, init_tracer
 
 
 @pytest.fixture
@@ -245,3 +247,18 @@ def regressed_records():
             id="record_5",
         ),
     ]
+
+
+@pytest.fixture(scope="session")
+def span_exporter():
+    return TestSpanExporter(batch_export=False)
+
+
+@pytest.fixture(scope="session")
+def tracer(span_exporter):
+    init_tracer(
+        service_name="test-eval-service",
+        transport_config=MockConfig(),
+        exporter=span_exporter,
+    )
+    return get_tracer("test-eval-tracer")
