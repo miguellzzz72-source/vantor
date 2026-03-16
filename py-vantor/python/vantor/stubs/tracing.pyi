@@ -16,6 +16,7 @@ from .vantor import (
     RedisConfig,
     VantorQueue,
 )
+from .mock import MockConfig
 
 HAS_OPENTELEMETRY = True
 if TYPE_CHECKING:
@@ -254,7 +255,7 @@ def init_tracer(
     service_name: str = "vantor_service",
     scope: str = "vantor.tracer.{version}",
     transport_config: Optional[HttpConfig | KafkaConfig | RabbitMQConfig | RedisConfig | GrpcConfig] = None,
-    exporter: Optional[HttpSpanExporter | GrpcSpanExporter | StdoutSpanExporter | TestSpanExporter] = None,
+    exporter: Optional[HttpSpanExporter | GrpcSpanExporter | StdoutSpanExporter | TestSpanExporter | MockConfig] = None,
     batch_config: Optional[BatchConfig] = None,
     sample_ratio: Optional[float] = None,
     vantor_queue: Optional[VantorQueue] = None,
@@ -1062,5 +1063,4 @@ __all__ = [
     "flush_tracer",
     "BatchConfig",
     "shutdown_tracer",
-    "TraceMetricsRequest",
 ]
