@@ -851,6 +851,24 @@ impl GenAIEvalProfile {
         })
     }
 
+    /// Async version of `build_from_parts` — safe to call from within an async context.
+    pub async fn build_from_parts_async(
+        config: GenAIEvalConfig,
+        tasks: AssertionTasks,
+        alias: Option<String>,
+    ) -> Result<GenAIEvalProfile, ProfileError> {
+        let (workflow, task_ids) = GenAIEvalProfile::build_profile(&tasks).await?;
+
+        Ok(GenAIEvalProfile {
+            config,
+            tasks,
+            vantor_version: vantor_version(),
+            workflow,
+            task_ids,
+            alias,
+        })
+    }
+
     #[instrument(skip_all)]
     pub async fn new(
         config: GenAIEvalConfig,
