@@ -121,6 +121,8 @@ Vantor's tracing layer is built on top of the OpenTelemetry SDK. You can use Van
 
 `VantorInstrumentor` is a singleton — calling it multiple times returns the same instance.
 
+Full API reference, framework integration examples (OpenAI Agents SDK, LangChain, LlamaIndex, CrewAI, FastAPI), default attributes, and local span capture patterns are covered in the [VantorInstrumentor guide](/vantor/docs/tracing/instrumentor/).
+
 ```python
 from vantor.tracing import VantorInstrumentor
 
