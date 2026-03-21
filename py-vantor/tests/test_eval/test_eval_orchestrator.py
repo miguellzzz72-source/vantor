@@ -5,12 +5,16 @@ from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 from vantor.drift import GenAIEvalProfile
 from vantor.evaluate import (
+    AgentAssertion,
+    AgentAssertionTask,
     AssertionTask,
+    AttributeFilterTask,
     ComparisonOperator,
     EvalOrchestrator,
     EvalRecord,
     EvalScenario,
     EvalScenarios,
+    MultiResponseMode,
     ScenarioEvalResults,
     SpanFilter,
     TraceAssertion,
