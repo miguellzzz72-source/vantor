@@ -6,9 +6,9 @@ use serde_json::{Map, Value};
 use crate::dataset::error::DatasetError;
 use crate::dataset::types::{DatasetFingerprint, DatasetNamespace};
 
-const VANTOR_CREATED_AT: &str = "vantor_created_at";
-const VANTOR_PARTITION_DATE: &str = "vantor_partition_date";
-const VANTOR_BATCH_ID: &str = "vantor_batch_id";
+pub const VANTOR_CREATED_AT: &str = "vantor_created_at";
+pub const VANTOR_PARTITION_DATE: &str = "vantor_partition_date";
+pub const VANTOR_BATCH_ID: &str = "vantor_batch_id";
 
 const MAX_SCHEMA_DEPTH: usize = 32;
 
