@@ -12,7 +12,9 @@ license = "MIT"
 description = "Client and server contract for vantor"
 
 [dependencies]
+arrow = { workspace = true }
 chrono = { workspace = true }
+crossbeam-queue = { workspace = true }
 reqwest = { workspace = true}
 vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, default-features = false }
@@ -23,12 +25,14 @@ vantor-observability = { workspace = true }
 vantor-profile = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-state = { workspace = true }
+vantor-tonic = { workspace = true, features = ["client"] }
 vantor-tracing = { workspace = true }
 vantor-types = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 serde_qs = { workspace = true }
 tokio = { workspace = true }
+tokio-util = { workspace = true }
 ndarray = { workspace = true }
 noisy_float = { workspace = true }
 pyo3 = { workspace = true }
