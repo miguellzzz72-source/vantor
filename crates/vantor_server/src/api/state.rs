@@ -4,7 +4,6 @@ use axum::http::StatusCode;
 use axum::Json;
 use flume::Sender;
 use vantor_auth::auth::AuthManager;
-use vantor_dataframe::parquet::dataset::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::service::TraceSpanService;
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
 use vantor_settings::VantorServerConfig;
@@ -24,7 +23,6 @@ pub struct AppState {
     pub http_consumer_tx: Sender<MessageRecord>,
     pub trace_service: Arc<TraceSpanService>,
     pub trace_summary_service: Arc<TraceSummaryService>,
-    pub dataset_manager: Arc<DatasetEngineManager>,
 }
 
 impl AppState {
@@ -39,7 +37,6 @@ impl AppState {
             });
         self.trace_service.signal_shutdown().await;
         self.trace_summary_service.signal_shutdown().await;
-        self.dataset_manager.shutdown().await;
         self.db_pool.close().await;
     }
 
