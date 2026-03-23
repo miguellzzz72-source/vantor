@@ -7,8 +7,8 @@ pub mod profiler;
 
 pub use dataset::client::DatasetProducer;
 pub use dataset::config::{TableConfig, WriteConfig};
-pub use dataset::reader::DatasetClient;
 pub use dataset::error::DatasetClientError;
+pub use dataset::reader::DatasetClient;
 pub use drifter::vantor::PyDrifter;
 pub use profiler::vantor::DataProfiler;
 pub use vantor_settings::{grpc::GrpcConfig, HttpConfig};
