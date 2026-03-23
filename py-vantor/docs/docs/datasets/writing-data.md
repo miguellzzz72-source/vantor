@@ -7,7 +7,7 @@
 ### Constructor
 
 ```python
-from vantor.dataset import DatasetProducer, TableConfig, WriteConfig
+from vantor.bifrost import DatasetProducer, TableConfig, WriteConfig
 from vantor import GrpcConfig
 
 producer = DatasetProducer(

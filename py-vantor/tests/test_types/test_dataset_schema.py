@@ -6,7 +6,7 @@ from typing import List, Optional
 
 import pytest
 from pydantic import BaseModel
-from vantor.dataset import TableConfig
+from vantor.bifrost import TableConfig
 
 # ── Model definitions ─────────────────────────────────────────────────────────
 
