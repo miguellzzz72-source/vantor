@@ -1,6 +1,7 @@
 # mypy: disable-error-code="attr-defined"
 
 from .._vantor import (
+    BifrostTestServer,
     LLMTestServer,
     MockConfig,
     VantorTestServer,
@@ -14,6 +15,7 @@ from .._vantor import (
 
 __all__ = [
     "VantorTestServer",
+    "BifrostTestServer",
     "MockConfig",
     "LLMTestServer",
     "create_simple_trace",
