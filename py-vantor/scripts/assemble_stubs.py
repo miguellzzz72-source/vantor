@@ -12,7 +12,7 @@ STUB_FILES = [
     "evaluate.pyi",
     "mock.pyi",
     "vantor.pyi",
-    "dataset.pyi",
+    "bifrost.pyi",
 ]
 
 

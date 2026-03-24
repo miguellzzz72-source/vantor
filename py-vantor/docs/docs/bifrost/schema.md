@@ -1,4 +1,4 @@
-# Schema Reference (WIP)
+# Schema Reference
 
 ## TableConfig
 
@@ -7,7 +7,7 @@
 ### Constructor
 
 ```python
-from vantor.dataset import TableConfig
+from vantor.bifrost import TableConfig
 
 config = TableConfig(
     model=MyModel,

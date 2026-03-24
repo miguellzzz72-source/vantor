@@ -4,7 +4,7 @@ use axum::http::StatusCode;
 use axum::Json;
 use flume::Sender;
 use vantor_auth::auth::AuthManager;
-use vantor_dataframe::parquet::dataset::manager::DatasetEngineManager;
+use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::service::TraceSpanService;
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
 use vantor_settings::VantorServerConfig;

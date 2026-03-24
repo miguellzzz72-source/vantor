@@ -10,12 +10,19 @@ mockito = { workspace = true, optional = true }
 potato-head = { workspace = true, optional = true, features = ["mock"] }
 rand = { workspace = true, optional = true }
 reqwest = { workspace = true, optional = true }
+vantor-auth = { workspace = true, optional = true }
+vantor-dataframe = { workspace = true, optional = true }
+vantor-settings = { workspace = true, optional = true }
+vantor-sql = { workspace = true, optional = true }
 vantor-tonic = { workspace = true, optional = true, features = ["all"] }
 vantor-client = { workspace = true }
 vantor-server = { workspace = true , optional = true, features = ["kafka", "rabbitmq", "redis_events"] }
 vantor-types = { workspace = true }
 serde_json = { workspace = true }
+tempfile = { workspace = true, optional = true }
 thiserror = { workspace = true }
+tonic = { workspace = true, optional = true }
+tonic-health = { workspace = true, optional = true }
 tracing = { workspace = true }
 tokio = { workspace = true, optional = true }
 tracing-subscriber = { workspace = true, optional = true }
@@ -27,8 +34,15 @@ server = [
     "tokio",
     "reqwest",
     "mockito",
+    "vantor-auth",
+    "vantor-dataframe",
     "vantor-server",
+    "vantor-settings",
+    "vantor-sql",
     "vantor-tonic/all",
+    "tempfile",
+    "tonic",
+    "tonic-health",
     "tracing-subscriber",
     "rand",
 ]
