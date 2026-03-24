@@ -26,7 +26,7 @@ use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_sql::sql::traits::EntitySqlLogic;
 use vantor_sql::sql::traits::TagSqlLogic;
 use vantor_sql::PostgresClient;
-use vantor_tonic::GrpcClient;
+use vantor_tonic::{DatasetGrpcClient, GrpcClient};
 use vantor_types::custom::ComparisonMetricAlert;
 use vantor_types::genai::ExecutionPlan;
 use vantor_types::spc::SpcDriftConfig;
@@ -218,6 +218,10 @@ impl TestHelper {
 
     pub async fn create_grpc_client(&self) -> GrpcClient {
         GrpcClient::new(GrpcConfig::default()).await.unwrap()
+    }
+
+    pub async fn create_dataset_grpc_client(&self) -> DatasetGrpcClient {
+        DatasetGrpcClient::new(GrpcConfig::default()).await.unwrap()
     }
 
     pub async fn login(app: &Router) -> JwtToken {
