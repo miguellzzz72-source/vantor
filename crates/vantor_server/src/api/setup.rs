@@ -178,6 +178,7 @@ impl VantorSetupComponents {
                 &trace_service.object_store,
                 compaction_hours,
                 trace_service.ctx.clone(),
+                trace_service.catalog.clone(),
                 refresh_secs,
             )
             .await
