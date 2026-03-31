@@ -95,18 +95,16 @@ impl SpanExporter for VantorSpanExporter {
             .spawn(async move {
                 let producer = match producer_lock.get() {
                     Some(p) => p.clone(),
-                    None => {
-                        match RustVantorProducer::new(transport_config).await {
-                            Ok(p) => {
-                                let _ = producer_lock.set(Arc::new(p));
-                                producer_lock.get().expect("just set").clone()
-                            }
-                            Err(e) => {
-                                warn!("VantorSpanExporter: producer init failed, dropping spans: {e}");
-                                return Ok(());
-                            }
+                    None => match RustVantorProducer::new(transport_config).await {
+                        Ok(p) => {
+                            let _ = producer_lock.set(Arc::new(p));
+                            producer_lock.get().expect("just set").clone()
                         }
-                    }
+                        Err(e) => {
+                            warn!("VantorSpanExporter: producer init failed, dropping spans: {e}");
+                            return Ok(());
+                        }
+                    },
                 };
 
                 producer.publish(message).await.map_err(|e| {
