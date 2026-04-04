@@ -48,19 +48,10 @@ profile = GenAIEvalProfile(
 )
 
 # 2. Create a queue from your profile
-queue = VantorQueue.from_profile(
-    profile=[profile],
-    transport_config=MockConfig(),
-    wait_for_startup=True,
-)
+queue = VantorQueue.from_profile(profile=[profile],wait_for_startup=True)
 
 # 3. Initialize a tracer — your agent emits EvalRecords inside traced spans
-tracer = init_tracer(
-    service_name="my-eval",
-    vantor_queue=queue,
-    transport_config=MockConfig(),
-    exporter=TestSpanExporter(batch_export=False),
-)
+tracer = init_tracer( service_name="my-eval", vantor_queue=queue)
 
 # 4. Your agent function — emits an EvalRecord, returns a response string
 def my_agent(query: str) -> str:
@@ -273,22 +264,15 @@ synthesizer_profile = GenAIEvalProfile(
 
 queue = VantorQueue.from_profile(
     profile=[retriever_profile, synthesizer_profile],
-    transport_config=MockConfig(),
     wait_for_startup=True,
 )
 
 # VantorInstrumentor is needed when using TraceAssertionTask
-instrumentor = VantorInstrumentor()
-instrumentor.instrument(
-    vantor_queue=queue,
-    exporter=TestSpanExporter(batch_export=False),
-)
+instrumentor = VantorInstrumentor().instrument(vantor_queue=queue)
 
 tracer = init_tracer(
     service_name="my-agent",
     vantor_queue=queue,
-    transport_config=MockConfig(),
-    exporter=TestSpanExporter(batch_export=False),
 )
 
 
