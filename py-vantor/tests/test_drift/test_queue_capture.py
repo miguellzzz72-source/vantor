@@ -1,13 +1,13 @@
 """Unit tests for VantorQueue offline record capture (enable_capture / disable_capture / drain)."""
 
 import pytest
-from vantor.drift import ComparisonOperator, GenAIEvalProfile, LLMJudgeTask
+from vantor.drift import AgentEvalProfile, ComparisonOperator, LLMJudgeTask
 from vantor.genai import Prompt, Score
 from vantor.mock import LLMTestServer, MockConfig
 from vantor.queue import EvalRecord, VantorQueue
 
 
-def _minimal_profile() -> GenAIEvalProfile:
+def _minimal_profile() -> AgentEvalProfile:
     prompt = Prompt(
         messages="${input} + ${response}?",
         system_instructions="You are a helpful assistant.",
@@ -22,7 +22,7 @@ def _minimal_profile() -> GenAIEvalProfile:
         operator=ComparisonOperator.GreaterThanOrEqual,
         expected_value=3,
     )
-    return GenAIEvalProfile(tasks=[task], alias="test")
+    return AgentEvalProfile(tasks=[task], alias="test")
 
 
 @pytest.fixture

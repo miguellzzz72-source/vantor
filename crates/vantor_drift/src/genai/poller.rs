@@ -6,7 +6,7 @@ use vantor_evaluate::evaluate::GenAIEvaluator;
 use vantor_sql::sql::aggregator::get_trace_summary_service;
 use vantor_sql::sql::traits::{GenAIDriftSqlLogic, ProfileSqlLogic};
 use vantor_sql::PostgresClient;
-use vantor_types::genai::{EvalSet, GenAIEvalProfile};
+use vantor_types::genai::{EvalSet, AgentEvalProfile};
 use vantor_types::sql::{TraceFilters, TraceSpan};
 use vantor_types::{EvalRecord, Status, TraceId};
 use sqlx::{Pool, Postgres};
@@ -172,7 +172,7 @@ impl GenAIPoller {
     pub async fn process_event_record(
         &mut self,
         record: &EvalRecord,
-        profile: &GenAIEvalProfile,
+        profile: &AgentEvalProfile,
         spans: Arc<Vec<TraceSpan>>,
     ) -> Result<EvalSet, DriftError> {
         debug!("Processing workflow");
@@ -226,7 +226,7 @@ impl GenAIPoller {
         let mut genai_profile = if let Some(profile) =
             PostgresClient::get_drift_profile(&self.db_pool, &task.entity_id).await?
         {
-            let genai_profile: GenAIEvalProfile =
+            let genai_profile: AgentEvalProfile =
                 serde_json::from_value(profile).inspect_err(|e| {
                     error!("Failed to deserialize GenAI drift profile: {:?}", e);
                 })?;

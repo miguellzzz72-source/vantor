@@ -3,18 +3,18 @@ use chrono::{DateTime, Utc};
 use vantor_dispatch::AlertDispatcher;
 use vantor_sql::sql::traits::GenAIDriftSqlLogic;
 use vantor_sql::{sql::cache::entity_cache, PostgresClient};
-use vantor_types::{custom::ComparisonMetricAlert, genai::GenAIEvalProfile};
+use vantor_types::{custom::ComparisonMetricAlert, genai::AgentEvalProfile};
 use vantor_types::{AlertMap, ProfileBaseArgs};
 use sqlx::{Pool, Postgres};
 use tracing::error;
 use tracing::info;
 
 pub struct GenAIDrifter {
-    profile: GenAIEvalProfile,
+    profile: AgentEvalProfile,
 }
 
 impl GenAIDrifter {
-    pub fn new(profile: GenAIEvalProfile) -> Self {
+    pub fn new(profile: AgentEvalProfile) -> Self {
         Self { profile }
     }
 
@@ -144,7 +144,7 @@ mod tests {
     use super::*;
     use potato_head::mock::create_score_prompt;
     use vantor_types::genai::{ComparisonOperator, EvaluationTasks};
-    use vantor_types::genai::{GenAIAlertConfig, GenAIEvalConfig, GenAIEvalProfile, LLMJudgeTask};
+    use vantor_types::genai::{AgentAlertConfig, AgentEvalConfig, AgentEvalProfile, LLMJudgeTask};
     use vantor_types::{
         AlertCondition, AlertDispatchConfig, AlertThreshold, ConsoleDispatchConfig,
     };
@@ -187,16 +187,16 @@ mod tests {
             alert_threshold: AlertThreshold::Below,
             delta: Some(1.0),
         };
-        let alert_config = GenAIAlertConfig {
+        let alert_config = AgentAlertConfig {
             schedule: "0 0 * * * *".to_string(),
             dispatch_config: AlertDispatchConfig::Console(ConsoleDispatchConfig { enabled: true }),
             alert_condition: Some(alert_condition),
         };
 
         let drift_config =
-            GenAIEvalConfig::new("vantor", "ML", "0.1.0", 1.0, alert_config, None).unwrap();
+            AgentEvalConfig::new("vantor", "ML", "0.1.0", 1.0, alert_config, None).unwrap();
 
-        let profile = GenAIEvalProfile::new(drift_config, tasks).await.unwrap();
+        let profile = AgentEvalProfile::new(drift_config, tasks).await.unwrap();
 
         GenAIDrifter::new(profile)
     }
