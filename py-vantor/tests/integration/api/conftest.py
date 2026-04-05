@@ -9,17 +9,17 @@ from fastapi import FastAPI, Request
 from pydantic import BaseModel
 from vantor import HttpConfig, KafkaConfig, Queue, VantorQueue
 from vantor.alert import (
+    AgentAlertConfig,
     AlertCondition,
     AlertThreshold,
-    GenAIAlertConfig,
     SpcAlertConfig,
 )
 from vantor.client import VantorClient
 from vantor.drift import (
+    AgentEvalConfig,
+    AgentEvalProfile,
     ComparisonOperator,
     Drifter,
-    GenAIEvalConfig,
-    GenAIEvalProfile,
     SpcDriftConfig,
     SpcDriftProfile,
 )
@@ -135,14 +135,14 @@ def create_and_register_genai_drift_profile(
     client: VantorClient,
     name: str,
     with_trace_assertion: bool = True,
-) -> GenAIEvalProfile:
+) -> AgentEvalProfile:
     # create drift config (usually associated with a model name, space name, version)
-    config = GenAIEvalConfig(
+    config = AgentEvalConfig(
         space="vantor",
         name=name,
         version="0.1.0",
         sample_ratio=1,
-        alert_config=GenAIAlertConfig(
+        alert_config=AgentAlertConfig(
             alert_condition=AlertCondition(
                 baseline_value=0.80,
                 alert_threshold=AlertThreshold.Below,
