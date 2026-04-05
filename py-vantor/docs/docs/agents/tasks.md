@@ -867,7 +867,8 @@ results.as_table()
 Attach `AgentAssertionTask` to a `AgentEvalProfile` for real-time monitoring. The server samples `EvalRecord` objects at the configured `sample_ratio` and evaluates the tasks asynchronously.
 
 ```python
-from vantor.evaluate import AgentAssertion, AgentAssertionTask, AgentEvalProfile, EvalRecord
+from vantor.drift import AgentEvalProfile
+from vantor.evaluate import AgentAssertion, AgentAssertionTask, EvalRecord
 from vantor import AgentEvalConfig, GrpcConfig
 from vantor.queue import VantorQueue
 from vantor.alert import ConsoleDispatchConfig
@@ -1120,7 +1121,7 @@ results.as_table()
 Tasks are included in a `AgentEvalProfile` for real-time monitoring:
 
 ```python
-from vantor.evaluate import AgentEvalProfile
+from vantor.drift import AgentEvalProfile
 from vantor import AgentEvalConfig
 
 profile = AgentEvalProfile(
