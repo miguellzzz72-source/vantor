@@ -8,8 +8,8 @@ use pyo3::prelude::*;
 use pyo3::types::{PyList, PySlice};
 use pyo3::IntoPyObjectExt;
 use vantor_state::app_state;
-use vantor_types::genai::{
-    AgentAssertionTask, AssertionTask, AgentEvalProfile, LLMJudgeTask, TraceAssertionTask,
+use vantor_types::agent::{
+    AgentAssertionTask, AgentEvalProfile, AssertionTask, LLMJudgeTask, TraceAssertionTask,
 };
 use vantor_types::trace::sql::TraceSpan;
 use vantor_types::EvalRecord;

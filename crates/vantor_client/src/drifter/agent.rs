@@ -1,7 +1,7 @@
 use vantor_drift::error::DriftError;
 use vantor_evaluate::evaluate::GenAIEvaluator;
 use vantor_state::app_state;
-use vantor_types::genai::{EvalSet, AgentEvalProfile};
+use vantor_types::agent::{AgentEvalProfile, EvalSet};
 use vantor_types::EvalRecord;
 use std::sync::Arc;
 /// Using "ClientGenAIDrifter" to avoid confusion with the server-side GenAIDrifter

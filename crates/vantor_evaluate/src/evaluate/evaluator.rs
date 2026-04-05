@@ -6,9 +6,9 @@ use crate::tasks::agent::execute_agent_assertions;
 use crate::tasks::trace::execute_trace_assertions;
 use crate::tasks::traits::EvaluationTask;
 use chrono::{DateTime, Utc};
-use vantor_types::genai::traits::ProfileExt;
-use vantor_types::genai::{
-    AgentAssertionTask, AssertionResult, EvalSet, ExecutionPlan, AgentEvalProfile,
+use vantor_types::agent::traits::ProfileExt;
+use vantor_types::agent::{
+    AgentAssertionTask, AgentEvalProfile, AssertionResult, EvalSet, ExecutionPlan,
     TraceAssertionTask,
 };
 use vantor_types::sql::TraceSpan;
@@ -436,7 +436,7 @@ impl TaskExecutor {
                         )
                     })
                     .collect();
-                vantor_types::genai::AssertionResults { results }
+                vantor_types::agent::AssertionResults { results }
             }
         };
 
@@ -833,14 +833,14 @@ mod tests {
         create_multi_service_trace, create_nested_trace, create_sequence_pattern_trace,
         create_simple_trace, create_trace_with_attributes, create_trace_with_errors, init_tracing,
     };
-    use vantor_types::genai::{
-        AggregationType, SpanFilter, SpanStatus, TraceAssertion, TraceAssertionTask,
-    };
-    use vantor_types::genai::{
-        AssertionTask, ComparisonOperator, AgentAlertConfig, AgentEvalConfig, AgentEvalProfile,
+    use vantor_types::agent::{
+        AgentAlertConfig, AgentEvalConfig, AgentEvalProfile, AssertionTask, ComparisonOperator,
         LLMJudgeTask,
     };
-    use vantor_types::genai::{EvaluationTaskType, EvaluationTasks};
+    use vantor_types::agent::{
+        AggregationType, SpanFilter, SpanStatus, TraceAssertion, TraceAssertionTask,
+    };
+    use vantor_types::agent::{EvaluationTaskType, EvaluationTasks};
     use vantor_types::EvalRecord;
     use serde_json::Value;
     use std::sync::Arc;

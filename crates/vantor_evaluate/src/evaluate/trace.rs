@@ -2,7 +2,7 @@ use crate::error::EvaluationError;
 use crate::evaluate::agent::AgentContextBuilder;
 use crate::tasks::evaluator::AssertionEvaluator;
 use regex::Regex;
-use vantor_types::genai::{
+use vantor_types::agent::{
     AggregationType, AttributeFilterTask, MultiResponseMode, SpanFilter, SpanStatus, TraceAssertion,
 };
 use vantor_types::sql::TraceSpan;
@@ -429,7 +429,7 @@ impl TraceContextBuilder {
 
 #[cfg(test)]
 mod tests {
-    use vantor_types::genai::PyValueWrapper;
+    use vantor_types::agent::PyValueWrapper;
 
     use super::*;
 
@@ -439,7 +439,7 @@ mod tests {
         create_nested_trace, create_sequence_pattern_trace, create_simple_trace,
         create_trace_with_attributes, create_trace_with_errors,
     };
-    use vantor_types::genai::{
+    use vantor_types::agent::{
         AgentAssertion, AgentAssertionTask, AssertionTask, ComparisonOperator, EvaluationTaskType,
     };
 

@@ -18,6 +18,7 @@ import asyncio
 
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
+from vantor.agent import Provider
 from vantor.drift import AgentEvalProfile
 from vantor.evaluate import (
     AgentAssertion,
@@ -34,7 +35,6 @@ from vantor.evaluate import (
     TraceAssertion,
     TraceAssertionTask,
 )
-from vantor.genai import Provider
 from vantor.queue import VantorQueue
 from vantor.tracing import VantorInstrumentor, init_tracer
 from vantor.transport import GrpcConfig
@@ -128,9 +128,7 @@ recipe_profile = AgentEvalProfile(
         ),
         TraceAssertionTask(
             id="recipe_span_exists",
-            assertion=TraceAssertion.span_count(
-                SpanFilter.by_name("recipe_agent.generate")
-            ),
+            assertion=TraceAssertion.span_count(SpanFilter.by_name("recipe_agent.generate")),
             operator=ComparisonOperator.GreaterThanOrEqual,
             expected_value=1,
         ),
@@ -249,7 +247,7 @@ class AdkEvalOrchestrator(EvalOrchestrator):
                 ),
             )
 
-        return f"[{data['dish']}] {_RECIPE_RESPONSE.content.parts[0].text}"  # type: ignore[union-attr]
+        return f"[{data['dish']}] {_RECIPE_RESPONSE.content.parts[0].text}"  # type: ignore[union-attr,index]
 
 
 def main() -> None:
