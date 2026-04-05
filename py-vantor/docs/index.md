@@ -317,7 +317,7 @@ from vantor import (
     VantorClient,
     SlackDispatchConfig,
 )
-from vantor.evaluate import AgentEvalProfile
+from vantor.drift import AgentEvalProfile
 
 alert_config = AgentAlertConfig(
     dispatch_config=SlackDispatchConfig(channel="#ml-alerts"),

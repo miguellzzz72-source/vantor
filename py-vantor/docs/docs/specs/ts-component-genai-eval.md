@@ -59,7 +59,8 @@ queue["my-genai-profile"].insert(record)
 The profile defines the evaluation configuration, including tasks, alert thresholds, and sampling ratio.
 
 ```python
-from vantor.evaluate import AgentEvalProfile, AgentEvalConfig
+from vantor.drift import AgentEvalProfile
+from vantor.evaluate import AgentEvalConfig
 from vantor.alert import ConsoleDispatchConfig
 from vantor.types import CommonCrons
 
