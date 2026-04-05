@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from vantor._vantor import ComparisonOperator
+from vantor.agent import Prompt, Score
 from vantor.alert import AlertCondition, AlertThreshold
 from vantor.client import VantorClient
 from vantor.drift import (
@@ -9,7 +10,6 @@ from vantor.drift import (
     AgentEvalProfile,
     LLMJudgeTask,
 )
-from vantor.genai import Prompt, Score
 
 
 def create_reformulation_evaluation_prompt():

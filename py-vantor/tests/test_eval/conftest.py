@@ -1,7 +1,7 @@
 import pytest
+from vantor.agent import Prompt, Provider, Role, Score
+from vantor.agent.openai import ChatMessage
 from vantor.evaluate import AssertionTask, ComparisonOperator, EvalRecord, LLMJudgeTask
-from vantor.genai import Prompt, Provider, Role, Score
-from vantor.genai.openai import ChatMessage
 from vantor.mock import MockConfig
 from vantor.tracing import TestSpanExporter, get_tracer, init_tracer
 

@@ -8,6 +8,7 @@ import pandas as pd
 from fastapi import FastAPI, Request
 from pydantic import BaseModel
 from vantor import HttpConfig, KafkaConfig, Queue, VantorQueue
+from vantor.agent import Agent, Prompt, Provider, Score
 from vantor.alert import (
     AgentAlertConfig,
     AlertCondition,
@@ -29,7 +30,6 @@ from vantor.evaluate import (
     TraceAssertion,
     TraceAssertionTask,
 )
-from vantor.genai import Agent, Prompt, Provider, Score
 from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import EvalRecord
 from vantor.tracing import (

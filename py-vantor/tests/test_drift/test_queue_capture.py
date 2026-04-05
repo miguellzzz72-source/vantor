@@ -1,8 +1,8 @@
 """Unit tests for VantorQueue offline record capture (enable_capture / disable_capture / drain)."""
 
 import pytest
+from vantor.agent import Prompt, Score
 from vantor.drift import AgentEvalProfile, ComparisonOperator, LLMJudgeTask
-from vantor.genai import Prompt, Score
 from vantor.mock import LLMTestServer, MockConfig
 from vantor.queue import EvalRecord, VantorQueue
 

@@ -1,17 +1,17 @@
 use crate::data_utils::DataConverterEnum;
 use crate::drifter::{
-    custom::CustomDrifter, genai::ClientGenAIDrifter, psi::PsiDrifter, spc::SpcDrifter,
+    agent::ClientGenAIDrifter, custom::CustomDrifter, psi::PsiDrifter, spc::SpcDrifter,
 };
 use pyo3::prelude::*;
 use pyo3::types::PyList;
 use pyo3::IntoPyObjectExt;
 use vantor_drift::error::DriftError;
 use vantor_drift::spc::SpcDriftMap;
-use vantor_types::genai::EvalResultSet;
+use vantor_types::agent::EvalResultSet;
 use vantor_types::spc::SpcDriftProfile;
 use vantor_types::{
+    agent::{AgentEvalConfig, AgentEvalProfile},
     custom::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig},
-    genai::{AgentEvalConfig, AgentEvalProfile},
     psi::{PsiDriftConfig, PsiDriftMap, PsiDriftProfile},
     spc::SpcDriftConfig,
     DataType, DriftProfile, DriftType, EvalRecord,

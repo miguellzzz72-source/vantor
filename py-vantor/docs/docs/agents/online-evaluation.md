@@ -18,7 +18,7 @@ Use the same `LLMJudgeTask` and `AssertionTask` patterns from offline evaluation
 
 ```python
 from vantor.evaluate import LLMJudgeTask, ComparisonOperator
-from vantor.genai import Prompt, Provider, Score
+from vantor.agent import Prompt, Provider, Score
 
 relevance_prompt = Prompt(
     messages=(
@@ -331,7 +331,7 @@ from vantor.evaluate import (
     AssertionTask,
     ComparisonOperator,
 )
-from vantor.genai import Prompt, Provider, Score
+from vantor.agent import Prompt, Provider, Score
 from vantor.queue import VantorQueue, EvalRecord
 
 # 1. Define category classification

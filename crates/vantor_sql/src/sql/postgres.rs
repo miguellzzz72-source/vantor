@@ -290,7 +290,7 @@ mod tests {
     use rand::Rng;
     use vantor_semver::VersionType;
     use vantor_settings::ObjectStorageSettings;
-    use vantor_types::genai::ExecutionPlan;
+    use vantor_types::agent::ExecutionPlan;
     use vantor_types::psi::{Bin, BinType, PsiDriftConfig, PsiFeatureDriftProfile};
     use vantor_types::spc::SpcDriftProfile;
     use vantor_types::*;
@@ -1482,11 +1482,11 @@ mod tests {
                     end_time: Utc::now() + chrono::Duration::seconds(1),
                     entity_id,
                     task_id: format!("task{i}"),
-                    task_type: vantor_types::genai::EvaluationTaskType::Assertion,
+                    task_type: vantor_types::agent::EvaluationTaskType::Assertion,
                     passed: true,
                     value: j as f64,
                     assertion: Assertion::FieldPath(Some(format!("field.path.{i}"))),
-                    operator: vantor_types::genai::ComparisonOperator::Contains,
+                    operator: vantor_types::agent::ComparisonOperator::Contains,
                     expected: Value::Null,
                     actual: Value::Null,
                     message: "All good".to_string(),

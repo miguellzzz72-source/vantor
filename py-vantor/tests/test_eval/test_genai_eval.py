@@ -1,6 +1,8 @@
 import pandas as pd
 import polars as pl
 from vantor._vantor import ComparisonOperator
+from vantor.agent import Embedder, Provider
+from vantor.agent.openai import OpenAIEmbeddingConfig
 from vantor.evaluate import (
     AssertionTask,
     EvalDataset,
@@ -8,8 +10,6 @@ from vantor.evaluate import (
     EvalResults,
     EvaluationConfig,
 )
-from vantor.genai import Embedder, Provider
-from vantor.genai.openai import OpenAIEmbeddingConfig
 from vantor.mock import LLMTestServer
 
 

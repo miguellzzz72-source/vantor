@@ -3,7 +3,7 @@ use chrono::{DateTime, Utc};
 use vantor_dispatch::AlertDispatcher;
 use vantor_sql::sql::traits::GenAIDriftSqlLogic;
 use vantor_sql::{sql::cache::entity_cache, PostgresClient};
-use vantor_types::{custom::ComparisonMetricAlert, genai::AgentEvalProfile};
+use vantor_types::{agent::AgentEvalProfile, custom::ComparisonMetricAlert};
 use vantor_types::{AlertMap, ProfileBaseArgs};
 use sqlx::{Pool, Postgres};
 use tracing::error;
@@ -143,8 +143,8 @@ impl GenAIDrifter {
 mod tests {
     use super::*;
     use potato_head::mock::create_score_prompt;
-    use vantor_types::genai::{ComparisonOperator, EvaluationTasks};
-    use vantor_types::genai::{AgentAlertConfig, AgentEvalConfig, AgentEvalProfile, LLMJudgeTask};
+    use vantor_types::agent::{AgentAlertConfig, AgentEvalConfig, AgentEvalProfile, LLMJudgeTask};
+    use vantor_types::agent::{ComparisonOperator, EvaluationTasks};
     use vantor_types::{
         AlertCondition, AlertDispatchConfig, AlertThreshold, ConsoleDispatchConfig,
     };

@@ -10,7 +10,7 @@ use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::service::{init_trace_span_service, TraceSpanService};
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
 use vantor_settings::{
-    polling::GenAIPollerSettings, DatabaseSettings, PollingSettings, VantorServerConfig,
+    polling::AgentPollerSettings, DatabaseSettings, PollingSettings, VantorServerConfig,
 };
 use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
@@ -467,7 +467,7 @@ impl VantorSetupComponents {
     #[instrument(skip_all)]
     async fn setup_background_genai_drift_workers(
         db_pool: &Pool<Postgres>,
-        poll_settings: &GenAIPollerSettings,
+        poll_settings: &AgentPollerSettings,
         shutdown_rx: tokio::sync::watch::Receiver<()>,
     ) -> AnyhowResult<()> {
         BackgroundGenAIDriftManager::start_workers(db_pool, poll_settings, shutdown_rx).await?;

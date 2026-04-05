@@ -1,7 +1,7 @@
 use crate::tasks::evaluator::AssertionEvaluator;
 use crate::{error::EvaluationError, tasks::traits::EvaluationTask};
-use vantor_types::genai::AssertionResult;
-use vantor_types::genai::AssertionTask;
+use vantor_types::agent::AssertionResult;
+use vantor_types::agent::AssertionTask;
 use serde_json::Value;
 
 impl EvaluationTask for AssertionTask {

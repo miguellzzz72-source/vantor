@@ -235,7 +235,7 @@ LLMJudgeTask(
 **Basic Quality Assessment:**
 
 ```python
-from vantor.genai import Score
+from vantor.agent import Score
 
 quality_prompt = Prompt(
     messages=(

@@ -1,4 +1,4 @@
-from vantor.genai.google import GeminiSettings
+from vantor.agent.google import GeminiSettings
 
 # just making sure imports work from potatohead
 

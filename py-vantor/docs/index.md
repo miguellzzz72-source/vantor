@@ -199,7 +199,7 @@ from vantor.evaluate import (
     EvalDataset,
     LLMJudgeTask,
 )
-from vantor.genai import Prompt, Provider, Score
+from vantor.agent import Prompt, Provider, Score
 from vantor.queue import EvalRecord
 
 quality_prompt = Prompt(

@@ -2,6 +2,7 @@ from typing import cast
 
 from pydantic import BaseModel
 from vantor._vantor import EvalResultSet
+from vantor.agent import Prompt, Score
 from vantor.alert import AlertCondition, AlertThreshold
 from vantor.drift import (
     AgentAlertConfig,
@@ -11,7 +12,6 @@ from vantor.drift import (
     Drifter,
     LLMJudgeTask,
 )
-from vantor.genai import Prompt, Score
 from vantor.mock import LLMTestServer, MockConfig
 from vantor.queue import EvalRecord, VantorQueue
 
