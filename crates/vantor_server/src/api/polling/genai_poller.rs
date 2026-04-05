@@ -7,23 +7,23 @@ use tokio::sync::watch;
 use tokio::task::JoinHandle;
 use tracing::{debug, error, info, span, Instrument, Level};
 
-pub struct BackgroundGenAIDriftManager {
+pub struct BackgroundAgentDriftManager {
     pub workers: Vec<JoinHandle<()>>,
 }
 
-impl BackgroundGenAIDriftManager {
+impl BackgroundAgentDriftManager {
     pub async fn start_workers(
         db_pool: &Pool<Postgres>,
         poll_settings: &AgentPollerSettings,
         shutdown_rx: watch::Receiver<()>,
     ) -> Result<(), ServerError> {
         let num_workers = poll_settings.genai_workers;
-        info!("Starting {} GenAI drift workers", num_workers);
+        info!("Starting {} agent eval workers", num_workers);
         let mut workers = Vec::with_capacity(num_workers);
 
         for id in 0..num_workers {
             let shutdown_rx = shutdown_rx.clone();
-            let genai_poller = AgentPoller::new(
+            let agent_poller = AgentPoller::new(
                 db_pool,
                 poll_settings.max_retries,
                 poll_settings.trace_wait_timeout,
@@ -34,7 +34,7 @@ impl BackgroundGenAIDriftManager {
 
             workers.push(tokio::spawn(Self::start_worker(
                 id,
-                genai_poller,
+                agent_poller,
                 worker_shutdown_rx,
             )));
 
@@ -55,10 +55,10 @@ impl BackgroundGenAIDriftManager {
         loop {
             tokio::select! {
                 _ = shutdown.changed() => {
-                    info!("GenAI evaluator {}: Shutting down", id);
+                    info!("Agent evaluator {}: Shutting down", id);
                     break;
                 }
-                result = poller.poll_for_tasks().instrument(span!(Level::INFO, "poll_for_genai_tasks")) => {
+                result = poller.poll_for_tasks().instrument(span!(Level::INFO, "poll_for_agent_tasks")) => {
                     if let Err(e) = result {
                         error!("Alert poller error: {:?}", e);
                     }
