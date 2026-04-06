@@ -1,7 +1,7 @@
 use vantor_drift::error::DriftError;
 use vantor_evaluate::evaluate::GenAIEvaluator;
 use vantor_state::app_state;
-use vantor_types::genai::{EvalSet, GenAIEvalProfile};
+use vantor_types::agent::{AgentEvalProfile, EvalSet};
 use vantor_types::EvalRecord;
 use std::sync::Arc;
 /// Using "ClientGenAIDrifter" to avoid confusion with the server-side GenAIDrifter
@@ -20,7 +20,7 @@ impl ClientGenAIDrifter {
 
     pub async fn compute_drift_single(
         record: EvalRecord,
-        profile: &GenAIEvalProfile,
+        profile: &AgentEvalProfile,
     ) -> Result<EvalSet, DriftError> {
         let profile = Arc::new(profile.clone());
         Ok(GenAIEvaluator::process_event_record(&record, profile, Arc::new(vec![])).await?)
@@ -29,7 +29,7 @@ impl ClientGenAIDrifter {
     pub fn compute_drift(
         &mut self,
         data: Vec<EvalRecord>,
-        profile: &GenAIEvalProfile,
+        profile: &AgentEvalProfile,
     ) -> Result<Vec<EvalSet>, DriftError> {
         let results = app_state().handle().block_on(async move {
             let mut results = Vec::new();

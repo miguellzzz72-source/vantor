@@ -1,7 +1,7 @@
 use crate::error::EventError;
 use crate::producer::RustVantorProducer;
+use crate::queue::agent::record_queue::EvalRecordQueue;
 use crate::queue::bus::{Event, TaskState};
-use crate::queue::genai::record_queue::EvalRecordQueue;
 use crate::queue::traits::BackgroundTask;
 use crate::queue::traits::QueueMethods;
 use crate::queue::types::QueueSettings;
@@ -9,7 +9,7 @@ use crate::queue::types::TransportConfig;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use crossbeam_queue::ArrayQueue;
-use vantor_types::genai::GenAIEvalProfile;
+use vantor_types::agent::AgentEvalProfile;
 use vantor_types::EvalRecord;
 use std::sync::Arc;
 use std::sync::RwLock;
@@ -42,7 +42,7 @@ pub struct GenAIQueue {
 
 impl GenAIQueue {
     pub async fn new(
-        drift_profile: GenAIEvalProfile,
+        drift_profile: AgentEvalProfile,
         config: TransportConfig,
         settings: Arc<RwLock<QueueSettings>>,
         task_state: &mut TaskState<Event>,

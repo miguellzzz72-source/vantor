@@ -2,16 +2,16 @@ from typing import cast
 
 from pydantic import BaseModel
 from vantor._vantor import EvalResultSet
+from vantor.agent import Prompt, Score
 from vantor.alert import AlertCondition, AlertThreshold
 from vantor.drift import (
+    AgentAlertConfig,
+    AgentEvalConfig,
+    AgentEvalProfile,
     ComparisonOperator,
     Drifter,
-    GenAIAlertConfig,
-    GenAIEvalConfig,
-    GenAIEvalProfile,
     LLMJudgeTask,
 )
-from vantor.genai import Prompt, Score
 from vantor.mock import LLMTestServer, MockConfig
 from vantor.queue import EvalRecord, VantorQueue
 
@@ -38,7 +38,7 @@ def test_genai_drift_profile_from_task():
             expected_value=3,
         )
 
-        profile = GenAIEvalProfile(tasks=[task], alias="test-profile")
+        profile = AgentEvalProfile(tasks=[task], alias="test-profile")
 
         # test vantorqueue from profile
         _queue = VantorQueue.from_profile(
@@ -67,9 +67,9 @@ def test_genai_drifter():
             expected_value=3,
         )
 
-        profile = GenAIEvalProfile(
-            config=GenAIEvalConfig(
-                alert_config=GenAIAlertConfig(
+        profile = AgentEvalProfile(
+            config=AgentEvalConfig(
+                alert_config=AgentAlertConfig(
                     alert_condition=AlertCondition(
                         baseline_value=0.80,
                         alert_threshold=AlertThreshold.Below,

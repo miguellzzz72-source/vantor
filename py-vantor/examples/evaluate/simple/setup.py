@@ -11,9 +11,9 @@ from pathlib import Path
 from typing import Union
 
 from pydantic import BaseModel, ConfigDict
-from vantor.drift import GenAIEvalProfile
+from vantor.agent import Prompt
+from vantor.drift import AgentEvalProfile
 from vantor.evaluate import TasksFile
-from vantor.genai import Prompt
 from vantor.queue import VantorQueue
 from vantor.tracing import VantorInstrumentor
 from vantor.transport import GrpcConfig, MockConfig
@@ -38,7 +38,7 @@ class Config(BaseModel):
 
 def _get_transport_config() -> Union[GrpcConfig, MockConfig]:
     app_env = os.getenv("APP_ENV", "local")
-    if app_env == "staging" or app_env == "production":
+    if app_env in ("staging", "production"):
         return GrpcConfig()
 
     return MockConfig()
@@ -50,7 +50,7 @@ def setup() -> Config:
     prompt = Prompt.from_path(_CWD / "prompt.yaml")
     tasks = TasksFile.from_path(_CWD / "task.yaml")
 
-    profile = GenAIEvalProfile(
+    profile = AgentEvalProfile(
         alias="qa_agent",
         tasks=tasks,
     )

@@ -1,7 +1,7 @@
 use crate::error::EvaluationError;
 use crate::tasks::evaluator::AssertionEvaluator;
 use crate::tasks::traits::EvaluationTask;
-use vantor_types::genai::{AssertionResult, LLMJudgeTask};
+use vantor_types::agent::{AssertionResult, LLMJudgeTask};
 use serde_json::Value;
 
 impl EvaluationTask for LLMJudgeTask {
