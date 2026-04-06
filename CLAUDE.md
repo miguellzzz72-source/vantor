@@ -110,7 +110,7 @@ vantor/
 | `vantor-sql` | PostgreSQL (sqlx), migrations, background workers (drift executor, Agent Poller) |
 | `vantor-drift` | PSI, SPC, custom metric drift algorithms + binning strategies |
 | `vantor-profile` | Data profiling (feature statistics, distributions) |
-| `vantor-evaluate` | GenAI eval: LLM judge tasks, assertion tasks, agent assertion tasks, comparison operators |
+| `vantor-evaluate` | Agent eval: LLM judge tasks, assertion tasks, agent assertion tasks, comparison operators |
 | `vantor-types` | Shared types/contracts across all crates |
 | `vantor-events` | Kafka, RabbitMQ, Redis event bus adapters (feature-gated) |
 | `vantor-tonic` | gRPC proto definitions |
@@ -165,11 +165,11 @@ Each profile type has a config + per-feature profile:
 
 - **Custom (`CustomMetricDriftProfile`)** — User-defined named metrics with `AlertThreshold` (Below, Above, Outside). `sample_size` (default 25) controls aggregation before threshold check.
 
-### GenAI Evaluation
+### Agent Evaluation
 
 Two evaluation modes:
 
-**Online** (`GenAIEvalProfile`): Real-time monitoring. `EvalRecord` objects are inserted into `VantorQueue` during inference. Server samples based on `sample_ratio`, runs evaluation tasks asynchronously, checks alert conditions on schedule.
+**Online** (`AgentEvalProfile`): Real-time monitoring. `EvalRecord` objects are inserted into `VantorQueue` during inference. Server samples based on `sample_ratio`, runs evaluation tasks asynchronously, checks alert conditions on schedule.
 
 **Offline** (`EvalDataset`): Batch evaluation. Records → Tasks → Dataset → Execute → Review results.
 
