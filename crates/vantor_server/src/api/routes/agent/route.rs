@@ -10,8 +10,8 @@ use vantor_auth::permission::UserPermissions;
 use vantor_sql::sql::traits::AgentDriftSqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_types::{
-    EvalRecordPaginationRequest, EvalRecordPaginationResponse, AgentEvalTaskRequest,
-    AgentEvalWorkflowPaginationResponse,
+    AgentEvalTaskRequest, AgentEvalWorkflowPaginationResponse, EvalRecordPaginationRequest,
+    EvalRecordPaginationResponse,
 };
 use vantor_types::{AgentEvalTaskResponse, VantorServerError};
 use std::panic::{catch_unwind, AssertUnwindSafe};
