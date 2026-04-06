@@ -12,7 +12,7 @@ use vantor_drift::psi::PsiDrifter;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::{
     cache::entity_cache,
-    traits::{CustomMetricSqlLogic, AgentDriftSqlLogic, ProfileSqlLogic, SpcSqlLogic},
+    traits::{AgentDriftSqlLogic, CustomMetricSqlLogic, ProfileSqlLogic, SpcSqlLogic},
 };
 use vantor_sql::PostgresClient;
 use vantor_types::{
@@ -285,7 +285,7 @@ pub async fn get_agent_workflow_metrics(
     match metrics {
         Ok(metrics) => Ok(Json(metrics)),
         Err(e) => {
-            error!("Failed to query genai eval workflow metrics: {:?}", e);
+            error!("Failed to query agent eval workflow metrics: {:?}", e);
 
             Err((
                 StatusCode::INTERNAL_SERVER_ERROR,
