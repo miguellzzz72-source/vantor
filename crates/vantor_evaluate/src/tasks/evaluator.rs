@@ -1,7 +1,7 @@
 use crate::error::EvaluationError;
 use regex::Regex;
-use vantor_types::genai::ValueExt;
-use vantor_types::genai::{traits::TaskAccessor, AssertionResult, ComparisonOperator};
+use vantor_types::agent::ValueExt;
+use vantor_types::agent::{traits::TaskAccessor, AssertionResult, ComparisonOperator};
 use serde_json::Value;
 use std::sync::OnceLock;
 use tracing::instrument;
@@ -797,8 +797,8 @@ impl AssertionEvaluator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use vantor_types::genai::AssertionTask;
-    use vantor_types::genai::EvaluationTaskType;
+    use vantor_types::agent::AssertionTask;
+    use vantor_types::agent::EvaluationTaskType;
     use serde_json::json;
 
     // Test data matching your StructuredTaskOutput example

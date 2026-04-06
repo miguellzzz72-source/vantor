@@ -24,7 +24,7 @@ from typing import List, Literal
 
 from pydantic import BaseModel
 from vantor.evaluate import AssertionTask, ComparisonOperator, EvalDataset, LLMJudgeTask
-from vantor.genai import Agent, Prompt, Provider
+from vantor.agent import Agent, Prompt, Provider
 from vantor.queue import EvalRecord
 
 categories = ["bath", "kitchen", "outdoor"]

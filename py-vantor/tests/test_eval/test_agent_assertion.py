@@ -1,3 +1,4 @@
+from vantor.agent import Provider
 from vantor.evaluate import (
     AgentAssertion,
     AgentAssertionTask,
@@ -6,7 +7,6 @@ from vantor.evaluate import (
     EvalRecord,
     execute_agent_assertion_tasks,
 )
-from vantor.genai import Provider
 
 
 def test_tool_called():

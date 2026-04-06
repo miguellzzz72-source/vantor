@@ -1,5 +1,5 @@
 use chrono::{DateTime, Utc};
-use vantor_types::genai::AssertionResult;
+use vantor_types::agent::AssertionResult;
 use std::{
     collections::{HashMap, HashSet},
     sync::Arc,
