@@ -8,11 +8,11 @@ use vantor_dataframe::parquet::BinnedMetricsExtractor;
 use vantor_dataframe::parquet::ParquetDataFrame;
 use vantor_settings::ObjectStorageSettings;
 use vantor_types::contracts::DriftRequest;
+use vantor_types::AgentEvalWorkflowPaginationResponse;
+use vantor_types::AgentEvalWorkflowResult;
 use vantor_types::BoxedEvalRecord;
 use vantor_types::EvalRecord;
 use vantor_types::EvalTaskResult;
-use vantor_types::AgentEvalWorkflowPaginationResponse;
-use vantor_types::AgentEvalWorkflowResult;
 use vantor_types::Status;
 use vantor_types::{
     BinnedMetrics, EvalRecordPaginationRequest, EvalRecordPaginationResponse, RecordCursor,
@@ -511,7 +511,10 @@ pub trait AgentDriftSqlLogic {
         storage_settings: &ObjectStorageSettings,
         entity_id: &i32,
     ) -> Result<BinnedMetrics, SqlError> {
-        debug!("Getting archived agent task metrics for params: {:?}", params);
+        debug!(
+            "Getting archived agent task metrics for params: {:?}",
+            params
+        );
         let path = format!("{}/{}", params.uid, RecordType::AgentTask);
         let bin = minutes as f64 / params.max_data_points as f64;
         let archived_df = ParquetDataFrame::new(storage_settings, &RecordType::AgentTask)?
@@ -601,7 +604,10 @@ pub trait AgentDriftSqlLogic {
         storage_settings: &ObjectStorageSettings,
         entity_id: &i32,
     ) -> Result<BinnedMetrics, SqlError> {
-        debug!("Getting binned agent workflow drift records for {:?}", params);
+        debug!(
+            "Getting binned agent workflow drift records for {:?}",
+            params
+        );
 
         if !params.has_custom_interval() {
             let (start_dt, end_dt) = params.time_interval.to_begin_end_times()?;

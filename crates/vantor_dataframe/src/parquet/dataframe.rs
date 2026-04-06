@@ -182,10 +182,10 @@ mod tests {
     use rand::Rng;
     use vantor_settings::ObjectStorageSettings;
     use vantor_types::Assertion;
+    use vantor_types::{AgentEvalWorkflowResult, CustomMetricRecord, EvalTaskResult};
     use vantor_types::{
         BoxedEvalRecord, EvalRecord, PsiRecord, ServerRecord, ServerRecords, SpcRecord, Status,
     };
-    use vantor_types::{CustomMetricRecord, EvalTaskResult, AgentEvalWorkflowResult};
     use serde_json::Map;
     use serde_json::Value;
 
