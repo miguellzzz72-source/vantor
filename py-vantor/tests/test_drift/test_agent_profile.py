@@ -1,5 +1,4 @@
 from pydantic import BaseModel
-from vantor._vantor import EvalResultSet
 from vantor.agent import Prompt, Score
 from vantor.alert import AlertCondition, AlertThreshold
 from vantor.drift import (
