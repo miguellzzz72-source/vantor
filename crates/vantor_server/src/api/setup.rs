@@ -9,6 +9,7 @@ use vantor_auth::util::generate_recovery_codes_with_hashes;
 use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::service::{init_trace_span_service, TraceSpanService};
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
+use vantor_dataframe::EvalScenarioService;
 use vantor_settings::{
     polling::AgentPollerSettings, DatabaseSettings, PollingSettings, VantorServerConfig,
 };
@@ -52,6 +53,7 @@ pub struct VantorSetupComponents {
     pub trace_service: Arc<TraceSpanService>,
     pub trace_summary_service: Arc<TraceSummaryService>,
     pub dataset_manager: Arc<DatasetEngineManager>,
+    pub eval_scenario_service: Arc<EvalScenarioService>,
 }
 
 impl VantorSetupComponents {
@@ -143,6 +145,8 @@ impl VantorSetupComponents {
             .spawn(dataset_manager.start_discovery_loop(task_manager.get_shutdown_receiver()));
         info!("✅ Started DatasetEngineManager");
 
+        let eval_scenario_service = Self::start_eval_scenario_service(&config).await?;
+
         Ok(Self {
             server_config: config,
             db_pool,
@@ -151,6 +155,7 @@ impl VantorSetupComponents {
             trace_service,
             trace_summary_service,
             dataset_manager,
+            eval_scenario_service,
         })
     }
 
@@ -189,6 +194,17 @@ impl VantorSetupComponents {
 
         Ok((trace_service, trace_summary_service))
     }
+    #[instrument(skip_all)]
+    async fn start_eval_scenario_service(
+        config: &Arc<VantorServerConfig>,
+    ) -> AnyhowResult<Arc<EvalScenarioService>> {
+        let service = EvalScenarioService::new(&config.storage_settings)
+            .await
+            .context("❌ Failed to initialize EvalScenarioService")?;
+        info!("✅ Started EvalScenarioService");
+        Ok(Arc::new(service))
+    }
+
     /// Setup logging for the application
     async fn setup_logging() -> AnyhowResult<()> {
         let log_level = LogLevel::from_str(
