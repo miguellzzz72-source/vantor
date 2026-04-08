@@ -63,7 +63,7 @@ def test_genai_api_kafka(kafka_vantor_openai_server):
     )
 
     assert len(workflow_results["workflow"].stats) == 1
-    task_results = vantor_client.get_genai_task_binned_drift(request)
+    task_results = vantor_client.get_agent_task_binned_drift(request)
     assert len(task_results["coherence"].stats) == 1
 
     drift_path.unlink()
