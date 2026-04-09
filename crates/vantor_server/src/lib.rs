@@ -47,6 +47,7 @@ pub async fn create_app_state() -> Result<Arc<AppState>, anyhow::Error> {
         trace_service: vantor_components.trace_service,
         trace_summary_service: vantor_components.trace_summary_service,
         dataset_manager: vantor_components.dataset_manager,
+        eval_scenario_service: vantor_components.eval_scenario_service,
     });
 
     Ok(app_state)
