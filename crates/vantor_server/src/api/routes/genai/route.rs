@@ -7,20 +7,20 @@ use axum::{
     Extension, Json, Router,
 };
 use vantor_auth::permission::UserPermissions;
-use vantor_sql::sql::traits::GenAIDriftSqlLogic;
+use vantor_sql::sql::traits::AgentDriftSqlLogic;
 use vantor_sql::PostgresClient;
 use vantor_types::{
-    EvalRecordPaginationRequest, EvalRecordPaginationResponse, GenAIEvalTaskRequest,
-    GenAIEvalWorkflowPaginationResponse,
+    EvalRecordPaginationRequest, EvalRecordPaginationResponse, AgentEvalTaskRequest,
+    AgentEvalWorkflowPaginationResponse,
 };
-use vantor_types::{GenAIEvalTaskResponse, VantorServerError};
+use vantor_types::{AgentEvalTaskResponse, VantorServerError};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::Arc;
 use tracing::{debug, error, instrument};
 
 /// This route is used to get the latest GenAI drift records by page
 #[instrument(skip_all)]
-pub async fn query_genai_eval_records(
+pub async fn query_agent_eval_records(
     State(data): State<Arc<AppState>>,
     Extension(perms): Extension<UserPermissions>,
     Json(params): Json<EvalRecordPaginationRequest>,
@@ -39,12 +39,12 @@ pub async fn query_genai_eval_records(
         .await?;
 
     debug!(
-        "Querying GenAI eval records for entity_id and request: {} {:?}",
+        "Querying agent eval records for entity_id and request: {} {:?}",
         entity_id, params
     );
 
     let metrics =
-        PostgresClient::get_paginated_genai_eval_records(&data.db_pool, &params, &entity_id).await;
+        PostgresClient::get_paginated_agent_eval_records(&data.db_pool, &params, &entity_id).await;
 
     match metrics {
         Ok(metrics) => Ok(Json(metrics)),
@@ -61,17 +61,17 @@ pub async fn query_genai_eval_records(
 
 /// This route is used to get the latest GenAI drift records by page
 #[instrument(skip_all)]
-pub async fn query_genai_eval_workflow(
+pub async fn query_agent_eval_workflow(
     State(data): State<Arc<AppState>>,
     Json(params): Json<EvalRecordPaginationRequest>,
-) -> Result<Json<GenAIEvalWorkflowPaginationResponse>, (StatusCode, Json<VantorServerError>)> {
+) -> Result<Json<AgentEvalWorkflowPaginationResponse>, (StatusCode, Json<VantorServerError>)> {
     // validate time window
 
     let entity_id = data
         .get_entity_id_for_request(&params.service_info.uid)
         .await?;
 
-    let metrics = PostgresClient::get_paginated_genai_eval_workflow_records(
+    let metrics = PostgresClient::get_paginated_agent_eval_workflow_records(
         &data.db_pool,
         &params,
         &entity_id,
@@ -92,18 +92,18 @@ pub async fn query_genai_eval_workflow(
 }
 
 #[instrument(skip_all)]
-pub async fn get_genai_tasks(
+pub async fn get_agent_tasks(
     State(data): State<Arc<AppState>>,
-    Query(params): Query<GenAIEvalTaskRequest>,
-) -> Result<Json<GenAIEvalTaskResponse>, (StatusCode, Json<VantorServerError>)> {
+    Query(params): Query<AgentEvalTaskRequest>,
+) -> Result<Json<AgentEvalTaskResponse>, (StatusCode, Json<VantorServerError>)> {
     // validate time window
 
-    let tasks = PostgresClient::get_genai_eval_task(&data.db_pool, &params.record_uid).await;
+    let tasks = PostgresClient::get_agent_eval_task(&data.db_pool, &params.record_uid).await;
 
     match tasks {
-        Ok(tasks) => Ok(Json(GenAIEvalTaskResponse { tasks })),
+        Ok(tasks) => Ok(Json(AgentEvalTaskResponse { tasks })),
         Err(e) => {
-            error!("Failed to query genai eval task metrics: {:?}", e);
+            error!("Failed to query agent eval task metrics: {:?}", e);
 
             Err((
                 StatusCode::INTERNAL_SERVER_ERROR,
@@ -113,17 +113,17 @@ pub async fn get_genai_tasks(
     }
 }
 
-pub async fn get_genai_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
+pub async fn get_agent_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
     let result = catch_unwind(AssertUnwindSafe(|| {
         Router::new()
-            .route(&format!("{prefix}/genai/task"), get(get_genai_tasks))
+            .route(&format!("{prefix}/agent/task"), get(get_agent_tasks))
             .route(
-                &format!("{prefix}/genai/page/workflow"),
-                post(query_genai_eval_workflow),
+                &format!("{prefix}/agent/page/workflow"),
+                post(query_agent_eval_workflow),
             )
             .route(
-                &format!("{prefix}/genai/page/record"),
-                post(query_genai_eval_records),
+                &format!("{prefix}/agent/page/record"),
+                post(query_agent_eval_records),
             )
     }));
 
@@ -131,7 +131,7 @@ pub async fn get_genai_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
         Ok(router) => Ok(router),
         Err(_) => {
             // panic
-            Err(anyhow::anyhow!("Failed to create genai router"))
+            Err(anyhow::anyhow!("Failed to create agent router"))
                 .context("Panic occurred while creating the router")
         }
     }

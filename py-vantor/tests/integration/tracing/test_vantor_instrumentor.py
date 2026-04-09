@@ -14,7 +14,7 @@ from opentelemetry import trace
 from vantor.client import VantorClient, TraceFilters
 from vantor.tracing import TracerProvider
 
-from .conftest import (  # type: ignore
+from .conftest import (
     DEFAULT_TEST_ATTRIBUTES,
     INSTRUMENTOR_ATTRS_SERVICE,
     INSTRUMENTOR_HTTP_SERVICE,

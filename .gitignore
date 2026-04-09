@@ -87,3 +87,6 @@ vantor_storage/
 
 # vantor_tonic build cache (stored next to generated file for cross-context stability)
 crates/vantor_tonic/src/generated/.proto_hash
+
+# debug symbols
+py-vantor/python/vantor/*.dSYM/
