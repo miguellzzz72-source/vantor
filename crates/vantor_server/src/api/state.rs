@@ -7,6 +7,7 @@ use vantor_auth::auth::AuthManager;
 use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::service::TraceSpanService;
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
+use vantor_dataframe::EvalScenarioService;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::aggregator::shutdown_trace_cache;
 use vantor_sql::sql::cache::entity_cache;
@@ -25,6 +26,7 @@ pub struct AppState {
     pub trace_service: Arc<TraceSpanService>,
     pub trace_summary_service: Arc<TraceSummaryService>,
     pub dataset_manager: Arc<DatasetEngineManager>,
+    pub eval_scenario_service: Arc<EvalScenarioService>,
 }
 
 impl AppState {
@@ -40,6 +42,7 @@ impl AppState {
         self.trace_service.signal_shutdown().await;
         self.trace_summary_service.signal_shutdown().await;
         self.dataset_manager.shutdown().await;
+        self.eval_scenario_service.signal_shutdown().await;
         self.db_pool.close().await;
     }
 
