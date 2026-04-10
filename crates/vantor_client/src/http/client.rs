@@ -349,7 +349,7 @@ impl VantorClient {
     }
 }
 
-#[pyclass(name = "VantorClient")]
+#[pyclass(skip_from_py_object, name = "VantorClient")]
 pub struct PyVantorClient {
     client: VantorClient,
 }

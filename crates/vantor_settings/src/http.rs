@@ -3,7 +3,7 @@ use vantor_types::PyHelperFuncs;
 use vantor_types::TransportType;
 use serde::Serialize;
 
-#[pyclass]
+#[pyclass(from_py_object)]
 #[derive(Debug, Clone, Serialize)]
 pub struct HttpConfig {
     #[pyo3(get, set)]
