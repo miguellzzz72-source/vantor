@@ -26,6 +26,19 @@ use vantor_sql::PostgresClient;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 /// Insert a drift profile into the database
+#[utoipa::path(
+    post,
+    path = "/vantor/profile",
+    request_body = ProfileRequest,
+    responses(
+        (status = 200, description = "Profile registered", body = RegisteredProfileResponse),
+        (status = 400, description = "Bad request", body = VantorServerError),
+        (status = 403, description = "Forbidden", body = VantorServerError),
+        (status = 500, description = "Internal server error", body = VantorServerError),
+    ),
+    tag = "profile",
+    security(("bearer_token" = []))
+)]
 #[instrument(skip_all)]
 pub async fn insert_drift_profile(
     State(data): State<Arc<AppState>>,
@@ -134,6 +147,19 @@ pub async fn insert_drift_profile(
 /// * `data` - Arc<AppState> - Application state
 /// * `body` - Json<ProfileRequest> - Profile request
 ///
+#[utoipa::path(
+    put,
+    path = "/vantor/profile",
+    request_body = ProfileRequest,
+    responses(
+        (status = 200, description = "Profile updated", body = VantorResponse),
+        (status = 400, description = "Bad request", body = VantorServerError),
+        (status = 403, description = "Forbidden", body = VantorServerError),
+        (status = 500, description = "Internal server error", body = VantorServerError),
+    ),
+    tag = "profile",
+    security(("bearer_token" = []))
+)]
 #[instrument(skip_all)]
 pub async fn update_drift_profile(
     State(data): State<Arc<AppState>>,
@@ -191,6 +217,19 @@ pub async fn update_drift_profile(
 /// # Returns
 ///
 /// * `Result<impl IntoResponse, (StatusCode, Json<serde_json::Value>)>` - Result of the request
+#[utoipa::path(
+    get,
+    path = "/vantor/profile",
+    params(GetProfileRequest),
+    responses(
+        (status = 200, description = "Drift profile", body = serde_json::Value),
+        (status = 403, description = "Forbidden", body = VantorServerError),
+        (status = 404, description = "Profile not found", body = VantorServerError),
+        (status = 500, description = "Internal server error", body = VantorServerError),
+    ),
+    tag = "profile",
+    security(("bearer_token" = []))
+)]
 #[instrument(skip_all)]
 pub async fn get_profile(
     State(data): State<Arc<AppState>>,
@@ -256,6 +295,19 @@ pub async fn get_profile(
 /// # Returns
 ///
 /// * `Result<impl IntoResponse, (StatusCode, Json<serde_json::Value>)>` - Result of the request
+#[utoipa::path(
+    post,
+    path = "/vantor/profiles",
+    request_body = ListProfilesRequest,
+    responses(
+        (status = 200, description = "List of drift profiles"),
+        (status = 403, description = "Forbidden", body = VantorServerError),
+        (status = 404, description = "No profiles found", body = VantorServerError),
+        (status = 500, description = "Internal server error", body = VantorServerError),
+    ),
+    tag = "profile",
+    security(("bearer_token" = []))
+)]
 #[instrument(skip_all)]
 #[axum::debug_handler]
 pub async fn list_profiles(
@@ -303,6 +355,18 @@ pub async fn list_profiles(
 /// # Returns
 ///
 /// * `Result<impl IntoResponse, (StatusCode, Json<serde_json::Value>)>` - Result of the request
+#[utoipa::path(
+    put,
+    path = "/vantor/profile/status",
+    request_body = ProfileStatusRequest,
+    responses(
+        (status = 200, description = "Profile status updated", body = VantorResponse),
+        (status = 403, description = "Forbidden", body = VantorServerError),
+        (status = 500, description = "Internal server error", body = VantorServerError),
+    ),
+    tag = "profile",
+    security(("bearer_token" = []))
+)]
 #[instrument(skip_all)]
 pub async fn update_drift_profile_status(
     State(data): State<Arc<AppState>>,

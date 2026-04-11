@@ -137,7 +137,6 @@ impl utoipa::Modify for SecurityAddon {
         vantor_types::contracts::BinnedMetric,
         vantor_types::contracts::BinnedMetricStats,
         vantor_types::JwtToken,
-        vantor_types::MessageRecord,
         vantor_types::trace::sql::TraceFilters,
         vantor_types::psi::BinnedPsiFeatureMetrics,
         vantor_types::spc::SpcDriftFeatures,
