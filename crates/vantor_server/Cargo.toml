@@ -14,7 +14,8 @@ description = "Vantor server logic"
 [dependencies]
 vantor-dataframe = { workspace = true }
 vantor-auth = { workspace = true }
-vantor-events = { workspace = true, features = ["kafka", "rabbitmq", "sql"], default-features = false } 
+vantor-evaluate = { workspace = true }
+vantor-events = { workspace = true, features = ["kafka", "rabbitmq", "sql"], default-features = false }
 vantor-types = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, features = ["sql"] }
