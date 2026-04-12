@@ -17,6 +17,17 @@ use vantor_sql::sql::traits::ObservabilitySqlLogic;
 use vantor_sql::PostgresClient;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
+#[utoipa::path(
+    get,
+    path = "/vantor/observability/metrics",
+    params(ObservabilityMetricRequest),
+    responses(
+        (status = 200, description = "Observability metrics"),
+        (status = 500, description = "Internal server error", body = VantorServerError),
+    ),
+    tag = "observability",
+    security(("bearer_token" = []))
+)]
 pub async fn get_observability_metrics(
     State(data): State<Arc<AppState>>,
     params: Query<ObservabilityMetricRequest>,
