@@ -13,6 +13,7 @@ STUB_FILES = [
     "mock.pyi",
     "vantor.pyi",
     "bifrost.pyi",
+    "service_map.pyi",
 ]
 
 
