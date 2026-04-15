@@ -11,8 +11,7 @@ use vantor_dataframe::EvalScenarioService;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::aggregator::shutdown_trace_cache;
 use vantor_sql::sql::cache::entity_cache;
-use vantor_types::MessageRecord;
-use vantor_types::{contracts::VantorServerError, DriftType};
+use vantor_types::{contracts::VantorServerError, DriftType, ServerRecords, TagRecord, TraceServerRecord};
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;
 use tracing::error;
@@ -22,7 +21,9 @@ pub struct AppState {
     pub auth_manager: AuthManager,
     pub task_manager: TaskManager,
     pub config: Arc<VantorServerConfig>,
-    pub http_consumer_tx: Sender<MessageRecord>,
+    pub server_record_tx: Sender<ServerRecords>,
+    pub trace_record_tx: Sender<TraceServerRecord>,
+    pub tag_record_tx: Sender<TagRecord>,
     pub trace_service: Arc<TraceSpanService>,
     pub trace_summary_service: Arc<TraceSummaryService>,
     pub dataset_manager: Arc<DatasetEngineManager>,
