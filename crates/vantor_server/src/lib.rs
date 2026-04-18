@@ -46,6 +46,7 @@ pub async fn create_app_state() -> Result<Arc<AppState>, anyhow::Error> {
         http_consumer_tx: vantor_components.http_consumer_tx,
         trace_service: vantor_components.trace_service,
         trace_summary_service: vantor_components.trace_summary_service,
+        genai_service: vantor_components.genai_service,
         dataset_manager: vantor_components.dataset_manager,
         eval_scenario_service: vantor_components.eval_scenario_service,
     });
