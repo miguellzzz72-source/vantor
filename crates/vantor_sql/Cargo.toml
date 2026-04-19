@@ -11,6 +11,9 @@ authors = [
 license = "MIT"
 description = "Sql library to use with vantor-server"
 
+[lib]
+doctest = false
+
 [dependencies]
 vantor-dataframe = { workspace = true }
 vantor-settings = { workspace = true }
