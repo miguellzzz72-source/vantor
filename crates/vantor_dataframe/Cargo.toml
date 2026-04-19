@@ -3,21 +3,18 @@ name = "vantor-dataframe"
 version = { workspace = true }
 edition = { workspace = true }
 repository = { workspace = true }
+authors = [
+  "João <miguellzzz72-source@users.noreply.github.com>"
+]
+license = "MIT"
+description = "DataFusion client for long-term storage of vantor data"
 
 [lib]
 doctest = false
 
-authors = [
-  "João <miguellzzz72-source@users.noreply.github.com>"
-]
-
-license = "MIT"
-description = "DataFusion client for long-term storage of vantor data"
-
 [dependencies]
 vantor-settings = { workspace = true }
 vantor-types = { workspace = true }
-
 ahash = "0.8"
 arrow = { workspace = true }
 hex = { workspace = true }
