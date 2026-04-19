@@ -15,6 +15,7 @@ description = "DataFusion client for long-term storage of vantor data"
 vantor-settings = { workspace = true }
 vantor-types = { workspace = true }
 
+ahash = "0.8"
 arrow = { workspace = true }
 hex = { workspace = true }
 arrow-array  = { workspace = true }
