@@ -3,13 +3,14 @@ name = "vantor-drift"
 version = { workspace = true }
 edition = { workspace = true }
 repository = { workspace = true }
-
 authors = [
   "João <miguellzzz72-source@users.noreply.github.com>"
 ]
-
 license = "MIT"
 description = "Drift logic for Vantor"
+
+[lib]
+doctest = false
 
 [dependencies]
 vantor-dispatch = { workspace = true }

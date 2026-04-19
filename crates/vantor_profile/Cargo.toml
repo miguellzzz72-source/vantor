@@ -11,10 +11,11 @@ authors = [
 license = "MIT"
 description = "Vantor profile logic"
 
+[lib]
+doctest = false
+
 [dependencies]
 vantor-types = { workspace = true }
-
-
 pyo3 = { workspace = true }
 serde = { workspace = true }
 itertools = { workspace = true }

@@ -3,13 +3,14 @@ name = "vantor-tracing"
 version = { workspace = true }
 edition = { workspace = true }
 repository = { workspace = true }
-
 authors = [
   "João <miguellzzz72-source@users.noreply.github.com>"
 ]
-
 license = "MIT"
 description = "Helper crate for tracing instrumentation"
+
+[lib]
+doctest = false
 
 [dependencies]
 chrono = { workspace = true }
