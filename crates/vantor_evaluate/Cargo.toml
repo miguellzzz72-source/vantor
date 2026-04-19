@@ -5,7 +5,6 @@ edition = { workspace = true }
 repository = { workspace = true }
 license = "MIT"
 description = "LLM Evaluation logic for Vantor"
-
 authors = [
   "João <miguellzzz72-source@users.noreply.github.com>"
 ]
