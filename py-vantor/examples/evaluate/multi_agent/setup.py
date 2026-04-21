@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 
 from openinference.instrumentation.crewai import CrewAIInstrumentor
+from opentelemetry.trace import get_tracer_provider
 from pydantic import BaseModel, ConfigDict
 from vantor.agent import Prompt
 from vantor.drift import AgentEvalProfile
@@ -22,7 +23,6 @@ from vantor.evaluate import TasksFile
 from vantor.queue import VantorQueue
 from vantor.tracing import VantorInstrumentor
 from vantor.transport import GrpcConfig, MockConfig
-from opentelemetry.sdk.trace import TracerProvider
 
 _DIR = Path(__file__).parent
 
@@ -66,7 +66,7 @@ def setup() -> Config:
     crewai_instrumentor = CrewAIInstrumentor()
     crewai_instrumentor.instrument(
         skip_dep_check=True,
-        tracer_provider=TracerProvider(),
+        tracer_provider=get_tracer_provider(),
     )
 
     return Config(
