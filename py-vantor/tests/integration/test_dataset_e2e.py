@@ -148,8 +148,8 @@ def dataset_server():
 
 
 @pytest.fixture()
-def vantor_server():
-    with VantorTestServer() as server:
+def vantor_server(isolated_server_config):
+    with VantorTestServer(**isolated_server_config) as server:
         yield server
 
 
