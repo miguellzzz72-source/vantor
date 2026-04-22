@@ -43,11 +43,11 @@ use vantor_settings::grpc::GrpcConfig;
 
 use vantor_types::VANTOR_QUEUE_RECORD;
 use vantor_types::{
-    pyobject_to_otel_value, pyobject_to_tracing_json, EntityType, TraceId as VantorTraceId,
-    TraceSpanRecord, BAGGAGE_PREFIX, EXCEPTION_TRACEBACK, VANTOR_ACTIVE_ENTITY_UID_BAGGAGE_KEY,
-    VANTOR_ENTITY, VANTOR_QUEUE_EVENT, VANTOR_SCOPE, VANTOR_SCOPE_DEFAULT, VANTOR_TAG_PREFIX,
-    VANTOR_TRACING_INPUT, VANTOR_TRACING_LABEL, VANTOR_TRACING_OUTPUT, SPAN_ERROR,
-    TRACE_START_TIME_KEY,
+    pyobject_to_otel_value, pyobject_to_tracing_json, EntityType, EvalRecord,
+    TraceId as VantorTraceId, TraceSpanRecord, BAGGAGE_PREFIX, EXCEPTION_TRACEBACK,
+    VANTOR_ACTIVE_ENTITY_UID_BAGGAGE_KEY, VANTOR_ENTITY, VANTOR_QUEUE_EVENT, VANTOR_SCOPE,
+    VANTOR_SCOPE_DEFAULT, VANTOR_TAG_PREFIX, VANTOR_TRACING_INPUT, VANTOR_TRACING_LABEL,
+    VANTOR_TRACING_OUTPUT, SPAN_ERROR, TRACE_START_TIME_KEY,
 };
 use std::borrow::Cow;
 use std::collections::{HashMap, HashSet};
@@ -459,6 +459,14 @@ impl ActiveSpan {
                 true => {
                     if let Some(queue) = &inner.queue {
                         let bound_queue = queue.bind(py).get_item(&alias)?;
+                        if let Ok(py_record) = item.cast::<EvalRecord>() {
+                            let mut borrowed = py_record.borrow_mut();
+                            if borrowed.trace_id.is_none() {
+                                borrowed.trace_id = Some(VantorTraceId::from_bytes(
+                                    inner.span.span_context().trace_id().to_bytes(),
+                                ));
+                            }
+                        }
 
                         // insert into queue
                         bound_queue.call_method1("insert", (item,))?;
