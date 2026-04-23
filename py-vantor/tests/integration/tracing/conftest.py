@@ -14,7 +14,7 @@ from vantor.tracing import (
     GrpcSpanExporter,
     HttpSpanExporter,
     VantorInstrumentor,
-    TracerProvider,
+    VantorTracerProvider,
     get_tracer,
     init_tracer,
     shutdown_tracer,
@@ -31,7 +31,7 @@ def _wait_for_export(seconds: float = 3.0) -> None:
 def setup_vantor_trace_provider(isolated_server_config):
     """Initialize tracer with grpc exporter for each test."""
     with VantorTestServer(**isolated_server_config) as server:
-        provider = TracerProvider(
+        provider = VantorTracerProvider(
             transport_config=GrpcConfig(),
             batch_config=BatchConfig(scheduled_delay_ms=200),
         )

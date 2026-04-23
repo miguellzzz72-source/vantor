@@ -49,7 +49,7 @@ from pydantic import BaseModel
 from vantor.tracing import (
     BatchConfig,
     VantorInstrumentor,
-    TracerProvider,
+    VantorTracerProvider,
     get_tracing_headers_from_current_span,
 )
 from vantor.transport import GrpcConfig
@@ -85,8 +85,8 @@ async def lifespan(app: FastAPI):
     # Any OTel-aware framework (Google ADK, StarletteInstrumentor, etc.) that calls
     # otel_trace.get_tracer_provider().get_tracer(...) will now get a Vantor Tracer.
     provider = otel_trace.get_tracer_provider()
-    assert isinstance(provider, TracerProvider), (
-        f"Expected Vantor TracerProvider, got {type(provider).__name__}. "
+    assert isinstance(provider, VantorTracerProvider), (
+        f"Expected VantorTracerProvider, got {type(provider).__name__}. "
         "instrument() must be called before acquiring tracers."
     )
     _tracer = provider.get_tracer("orchestrator-service")
