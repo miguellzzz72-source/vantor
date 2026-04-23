@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from opentelemetry import trace
 from pydantic import BaseModel
 from vantor.evaluate import EvalRecord
-from vantor.tracing import BaseTracer
+from vantor.tracing import VantorTracer
 
 from ..shared import get_shared_config, teardown_shared_config
 
@@ -26,7 +26,7 @@ class AgentResponse(BaseModel):
 
 
 def _emit_eval_record(query: str, response: str) -> None:
-    tracer = cast(BaseTracer, trace.get_tracer("evaluate.interactive.openai"))
+    tracer = cast(VantorTracer, trace.get_tracer("evaluate.interactive.openai"))
     with tracer.start_as_current_span("openai.callback") as span:
         span.add_queue_item(
             "interactive_support_agent",

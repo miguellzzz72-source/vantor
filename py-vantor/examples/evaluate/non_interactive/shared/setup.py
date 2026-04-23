@@ -1,11 +1,11 @@
 from __future__ import annotations
-from pydantic import BaseModel, ConfigDict
 
 import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Union
 
+from pydantic import BaseModel, ConfigDict
 from vantor.agent import Prompt
 from vantor.drift import AgentEvalProfile
 from vantor.evaluate import EvalScenarios, TasksFile
@@ -45,7 +45,10 @@ def get_shared_config() -> SharedConfig:
     )
 
     instrumentor = VantorInstrumentor()
-    instrumentor.instrument(vantor_queue=queue)
+    instrumentor.instrument(
+        transport_config=_transport_config(),
+        vantor_queue=queue,
+    )
 
     return SharedConfig(
         queue=queue,
