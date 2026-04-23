@@ -17,6 +17,7 @@ arrow-json = { workspace = true }
 chrono = { workspace = true }
 crossbeam-queue = { workspace = true }
 reqwest = { workspace = true}
+vantor-dataframe = { workspace = true }
 vantor-dispatch = { workspace = true }
 vantor-drift = { workspace = true, default-features = false }
 vantor-evaluate = { workspace = true }
