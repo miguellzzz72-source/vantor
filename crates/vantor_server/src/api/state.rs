@@ -13,7 +13,9 @@ use vantor_dataframe::EvalScenarioService;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::aggregator::shutdown_trace_cache;
 use vantor_sql::sql::cache::entity_cache;
-use vantor_types::{contracts::VantorServerError, DriftType, ServerRecords, TagRecord, TraceServerRecord};
+use vantor_types::{
+    contracts::VantorServerError, DriftType, ServerRecords, TagRecord, TraceServerRecord,
+};
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;
 use tracing::error;
