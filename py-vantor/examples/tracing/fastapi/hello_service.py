@@ -34,8 +34,8 @@ from opentelemetry import trace as otel_trace
 from vantor.tracing import (
     BatchConfig,
     VantorInstrumentor,
+    VantorTracerProvider,
     VantorTracingMiddleware,
-    TracerProvider,
 )
 from vantor.transport import GrpcConfig
 
@@ -77,7 +77,9 @@ async def lifespan(app: FastAPI):
     # method internally — so ADK spans automatically flow to Vantor with zero
     # ADK-specific configuration.
     provider = otel_trace.get_tracer_provider()
-    assert isinstance(provider, TracerProvider), f"Expected Vantor TracerProvider, got {type(provider).__name__}."
+    assert isinstance(
+        provider, VantorTracerProvider
+    ), f"Expected VantorTracerProvider, got {type(provider).__name__}."
     _tracer._inner = provider.get_tracer("hello-service")
 
     yield

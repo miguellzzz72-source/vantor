@@ -44,7 +44,10 @@ def get_shared_config() -> SharedConfig:
     )
 
     instrumentor = VantorInstrumentor()
-    instrumentor.instrument(vantor_queue=queue)
+    instrumentor.instrument(
+        transport_config=_transport_config(),
+        vantor_queue=queue,
+    )
 
     return SharedConfig(
         queue=queue,
