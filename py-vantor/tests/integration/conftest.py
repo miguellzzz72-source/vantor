@@ -1,8 +1,13 @@
+import uuid
+from contextlib import suppress
+from pathlib import Path
+
 import pytest
 from vantor.mock import VantorTestServer
 from vantor.tracing import (
     BatchConfig,
     GrpcSpanExporter,
+    VantorInstrumentor,
     get_tracer,
     init_tracer,
     shutdown_tracer,
@@ -11,32 +16,63 @@ from vantor.transport import GrpcConfig
 
 
 @pytest.fixture()
-def http_vantor_server():
-    with VantorTestServer() as server:
+def isolated_server_config(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+):
+    token = uuid.uuid4().hex[:12]
+    monkeypatch.setenv("KAFKA_TOPIC", f"vantor_monitoring_{token}")
+    monkeypatch.setenv("RABBITMQ_QUEUE", f"vantor_monitoring_{token}")
+    monkeypatch.setenv("REDIS_CHANNEL", f"vantor_monitoring_{token}")
+    return {"base_path": tmp_path / f"vantor_storage_{token}"}
+
+
+def _cleanup_tracing_state() -> None:
+    if VantorInstrumentor._provider is not None or VantorInstrumentor._instance is not None:
+        with suppress(Exception):
+            VantorInstrumentor().uninstrument()
+
+    with suppress(Exception):
+        shutdown_tracer()
+
+    VantorInstrumentor._instance = None
+    VantorInstrumentor._provider = None
+
+
+@pytest.fixture(autouse=True)
+def reset_vantor_tracing_state():
+    _cleanup_tracing_state()
+    yield
+    _cleanup_tracing_state()
+
+
+@pytest.fixture()
+def http_vantor_server(isolated_server_config):
+    with VantorTestServer(**isolated_server_config) as server:
         yield server
 
 
 @pytest.fixture()
-def kafka_vantor_server():
-    with VantorTestServer(kafka=True) as server:
+def kafka_vantor_server(isolated_server_config):
+    with VantorTestServer(kafka=True, **isolated_server_config) as server:
         yield server
 
 
 @pytest.fixture()
-def kafka_vantor_openai_server():
-    with VantorTestServer(kafka=True, openai=True) as server:
+def kafka_vantor_openai_server(isolated_server_config):
+    with VantorTestServer(kafka=True, openai=True, **isolated_server_config) as server:
         yield server
 
 
 @pytest.fixture()
-def rabbitmq_vantor_server():
-    with VantorTestServer(rabbit_mq=True) as server:
+def rabbitmq_vantor_server(isolated_server_config):
+    with VantorTestServer(rabbit_mq=True, **isolated_server_config) as server:
         yield server
 
 
 @pytest.fixture()
-def vantor_grpc_openai_server():
-    with VantorTestServer(openai=True) as server:
+def vantor_grpc_openai_server(isolated_server_config):
+    with VantorTestServer(openai=True, **isolated_server_config) as server:
         init_tracer(
             service_name="tracing-grpc",
             transport_config=GrpcConfig(),

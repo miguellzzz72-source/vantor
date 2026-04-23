@@ -34,8 +34,8 @@ from vantor.logging import LoggingConfig, LogLevel, RustyLogger
 from vantor.queue import EvalRecord
 from vantor.tracing import (
     BatchConfig,
+    VantorTracer,
     TestSpanExporter,
-    Tracer,
     get_tracer,
     init_tracer,
     shutdown_tracer,
@@ -354,7 +354,7 @@ def create_http_app(profile_path: Path) -> FastAPI:
     return app
 
 
-def create_tracing_agent_app(tracer: Tracer, profile_path: Path) -> FastAPI:
+def create_tracing_agent_app(tracer: VantorTracer, profile_path: Path) -> FastAPI:
     config = GrpcConfig()
 
     @asynccontextmanager

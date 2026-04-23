@@ -57,6 +57,7 @@ pub const VANTOR_EVAL_SCENARIO_ID_ATTR: &str = "vantor.eval.scenario_id";
 pub const VANTOR_QUEUE_RECORD: &str = "vantor.queue.record";
 pub const VANTOR_QUEUE_EVENT: &str = "vantor.queue.event";
 pub const VANTOR_ENTITY: &str = "vantor.entity";
+pub const VANTOR_ACTIVE_ENTITY_UID_BAGGAGE_KEY: &str = "vantor.active.entity_uid";
 
 // patterns for identifying baggage and tags
 pub const BAGGAGE_PATTERN: &str = "baggage.";
