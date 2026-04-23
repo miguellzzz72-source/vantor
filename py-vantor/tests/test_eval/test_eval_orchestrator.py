@@ -23,7 +23,12 @@ from vantor.evaluate import (
 )
 from vantor.mock import MockConfig
 from vantor.queue import VantorQueue
-from vantor.tracing import VantorInstrumentor, TestSpanExporter, active_profile, init_tracer
+from vantor.tracing import (
+    VantorInstrumentor,
+    TestSpanExporter,
+    active_profile,
+    init_tracer,
+)
 
 # ---------------------------------------------------------------------------
 # Helpers
