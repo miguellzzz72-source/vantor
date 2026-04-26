@@ -90,3 +90,6 @@ crates/vantor_tonic/src/generated/.proto_hash
 
 # debug symbols
 py-vantor/python/vantor/*.dSYM/
+/.playwright-mcp
+
+docs/node_modules
