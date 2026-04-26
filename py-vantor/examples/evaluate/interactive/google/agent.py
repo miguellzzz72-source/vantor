@@ -21,8 +21,8 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 from pydantic import BaseModel
-from vantor.evaluate import EvalRecord
 from vantor import trace
+from vantor.evaluate import EvalRecord
 
 from ..shared import get_shared_config, teardown_shared_config
 
