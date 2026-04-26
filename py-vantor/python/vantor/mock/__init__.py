@@ -4,6 +4,7 @@ from .._vantor import (
     BifrostTestServer,
     LLMTestServer,
     MockConfig,
+    VantorDataFrameTestServer,
     VantorTestServer,
     create_multi_service_trace,
     create_nested_trace,
@@ -15,6 +16,7 @@ from .._vantor import (
 
 __all__ = [
     "VantorTestServer",
+    "VantorDataFrameTestServer",
     "BifrostTestServer",
     "MockConfig",
     "LLMTestServer",
