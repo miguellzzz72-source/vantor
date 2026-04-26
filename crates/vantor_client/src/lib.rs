@@ -87,6 +87,7 @@ pub use vantor_http::error::ClientError;
 pub use vantor_profile::error::DataProfileError;
 pub use vantor_types::error::{ContractError, ProfileError, RecordError, TypeError, UtilError};
 
+pub use vantor_dataframe::{extract_trace_id, infer_schema, normalize_endpoint};
 pub use vantor_evaluate::{
     agent::EvalDataset,
     error::EvaluationError,
