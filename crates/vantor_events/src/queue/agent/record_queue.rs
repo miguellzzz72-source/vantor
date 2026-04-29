@@ -1,9 +1,9 @@
 use crate::error::FeatureQueueError;
 use crate::queue::traits::FeatureQueue;
 use core::result::Result::Ok;
-use vantor_types::agent::AgentEvalProfile;
 use vantor_types::BoxedEvalRecord;
 use vantor_types::QueueExt;
+use vantor_types::agent::AgentEvalProfile;
 use vantor_types::{MessageRecord, ServerRecord, ServerRecords};
 
 #[derive(Default)]

@@ -3,10 +3,10 @@ use chrono::{DateTime, Duration, Utc};
 use vantor_dataframe::parquet::tracing::dispatch::{
     DispatchCandidate, DispatchCursor, DispatchEventType, TraceDispatchRecord, TraceDispatchService,
 };
+use vantor_sql::PostgresClient;
 use vantor_sql::sql::aggregator::get_trace_dispatch_service;
 use vantor_sql::sql::traits::{AgentDriftSqlLogic, SyntheticInsertOutcome};
 use vantor_sql::sql::utils::UuidBytea;
-use vantor_sql::PostgresClient;
 use sqlx::{Pool, Postgres};
 use std::collections::{HashMap, HashSet};
 use tokio::sync::RwLock;

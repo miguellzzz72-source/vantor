@@ -9,13 +9,13 @@ pub mod psi_drifter {
     use vantor_dispatch::AlertDispatcher;
     use vantor_settings::ObjectStorageSettings;
     use vantor_sql::sql::traits::PsiSqlLogic;
-    use vantor_sql::{sql::cache::entity_cache, PostgresClient};
+    use vantor_sql::{PostgresClient, sql::cache::entity_cache};
+    use vantor_types::AlertMap;
     use vantor_types::psi::{
         BinnedPsiFeatureMetrics, BinnedPsiMetric, FeatureDistributions, PsiDriftProfile,
         PsiFeatureAlert, PsiFeatureAlerts, PsiFeatureDriftProfile,
     };
-    use vantor_types::AlertMap;
-    use vantor_types::{contracts::DriftRequest, ProfileBaseArgs};
+    use vantor_types::{ProfileBaseArgs, contracts::DriftRequest};
 
     use sqlx::{Pool, Postgres};
     use std::collections::{BTreeMap, HashMap};
@@ -322,8 +322,8 @@ pub mod psi_drifter {
     mod tests {
         use super::*;
         use ndarray::Array;
-        use ndarray_rand::rand_distr::Uniform;
         use ndarray_rand::RandomExt;
+        use ndarray_rand::rand_distr::Uniform;
         use vantor_types::psi::{Bin, BinType, PsiNormalThreshold, PsiThreshold};
         use vantor_types::psi::{
             DistributionData, FeatureDistributions, PsiAlertConfig, PsiDriftConfig,

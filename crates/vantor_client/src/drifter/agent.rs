@@ -1,8 +1,8 @@
 use vantor_drift::error::DriftError;
 use vantor_evaluate::evaluate::AgentEvaluator;
 use vantor_state::app_state;
-use vantor_types::agent::{AgentEvalProfile, EvalSet};
 use vantor_types::EvalRecord;
+use vantor_types::agent::{AgentEvalProfile, EvalSet};
 use std::sync::Arc;
 /// Using "ClientAgentDrifter" to avoid confusion with the server-side GenAIDrifter
 pub struct ClientAgentDrifter {}

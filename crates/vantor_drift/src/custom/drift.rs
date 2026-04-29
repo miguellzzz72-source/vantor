@@ -2,7 +2,7 @@ use crate::error::DriftError;
 use chrono::{DateTime, Utc};
 use vantor_dispatch::AlertDispatcher;
 use vantor_sql::sql::traits::CustomMetricSqlLogic;
-use vantor_sql::{sql::cache::entity_cache, PostgresClient};
+use vantor_sql::{PostgresClient, sql::cache::entity_cache};
 use vantor_types::custom::{ComparisonMetricAlert, CustomDriftProfile};
 use vantor_types::{AlertMap, ProfileBaseArgs};
 use sqlx::{Pool, Postgres};
@@ -162,8 +162,8 @@ impl CustomDrifter {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use vantor_types::custom::{CustomMetric, CustomMetricAlertConfig, CustomMetricDriftConfig};
     use vantor_types::AlertThreshold;
+    use vantor_types::custom::{CustomMetric, CustomMetricAlertConfig, CustomMetricDriftConfig};
 
     fn get_test_drifter() -> CustomDrifter {
         let custom_metrics = vec![

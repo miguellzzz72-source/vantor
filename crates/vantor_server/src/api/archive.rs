@@ -4,7 +4,7 @@ use vantor_dataframe::parquet::dataframe::ParquetDataFrame;
 /// Functionality for persisting data from postgres to long-term storage
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::traits::ArchiveSqlLogic;
-use vantor_sql::{sql::schema::Entity, PostgresClient};
+use vantor_sql::{PostgresClient, sql::schema::Entity};
 use vantor_types::{ArchiveRecord, DriftType, RecordType, ServerRecords};
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;

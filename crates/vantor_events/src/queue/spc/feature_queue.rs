@@ -1,11 +1,11 @@
 use crate::error::FeatureQueueError;
 use crate::queue::traits::FeatureQueue;
 use core::result::Result::Ok;
-use ndarray::prelude::*;
 use ndarray::Array2;
+use ndarray::prelude::*;
 use vantor_drift::spc::monitor::SpcMonitor;
-use vantor_types::spc::SpcDriftProfile;
 use vantor_types::QueueExt;
+use vantor_types::spc::SpcDriftProfile;
 use vantor_types::{Feature, MessageRecord, ServerRecords};
 use std::collections::HashMap;
 use tracing::instrument;
@@ -134,13 +134,13 @@ impl FeatureQueue for SpcFeatureQueue {
 #[cfg(test)]
 mod tests {
 
-    use vantor_types::spc::{SpcAlertConfig, SpcDriftConfig};
     use vantor_types::Features;
+    use vantor_types::spc::{SpcAlertConfig, SpcDriftConfig};
 
     use super::*;
     use ndarray::Array;
-    use ndarray_rand::rand_distr::Uniform;
     use ndarray_rand::RandomExt;
+    use ndarray_rand::rand_distr::Uniform;
 
     #[test]
     fn test_feature_queue_new() {

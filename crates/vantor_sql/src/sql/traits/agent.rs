@@ -8,20 +8,20 @@ use potato_head::create_uuid7;
 use vantor_dataframe::parquet::BinnedMetricsExtractor;
 use vantor_dataframe::parquet::ParquetDataFrame;
 use vantor_settings::ObjectStorageSettings;
-use vantor_types::agent::profile::AgentEvalProfile;
-use vantor_types::contracts::DriftRequest;
 use vantor_types::AgentEvalWorkflowPaginationResponse;
 use vantor_types::AgentEvalWorkflowResult;
 use vantor_types::BoxedEvalRecord;
 use vantor_types::EvalRecord;
 use vantor_types::EvalTaskResult;
 use vantor_types::Status;
+use vantor_types::agent::profile::AgentEvalProfile;
+use vantor_types::contracts::DriftRequest;
 use vantor_types::{
     BinnedMetrics, EvalRecordPaginationRequest, EvalRecordPaginationResponse, EvalRecordSource,
     RecordCursor, RecordType, TraceId,
 };
 use sqlx::types::Json;
-use sqlx::{postgres::PgQueryResult, Pool, Postgres, Row};
+use sqlx::{Pool, Postgres, Row, postgres::PgQueryResult};
 use std::collections::{HashMap, HashSet};
 use tracing::error;
 use tracing::{debug, instrument};

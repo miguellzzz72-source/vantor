@@ -1,10 +1,10 @@
-use vantor_types::{contracts::ObservabilityMetricRequest, VantorServerError};
+use vantor_types::{VantorServerError, contracts::ObservabilityMetricRequest};
 
 use axum::{
+    Json,
     extract::{Query, State},
     http::StatusCode,
     response::IntoResponse,
-    Json,
 };
 
 use std::sync::Arc;
@@ -12,10 +12,10 @@ use tracing::error;
 
 use crate::api::state::AppState;
 use anyhow::{Context, Result};
-use axum::{routing::get, Router};
-use vantor_sql::sql::traits::ObservabilitySqlLogic;
+use axum::{Router, routing::get};
 use vantor_sql::PostgresClient;
-use std::panic::{catch_unwind, AssertUnwindSafe};
+use vantor_sql::sql::traits::ObservabilitySqlLogic;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 
 #[utoipa::path(
     get,
