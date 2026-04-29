@@ -5,13 +5,13 @@ use crate::sql::utils::split_custom_interval;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use itertools::multiunzip;
-use vantor_dataframe::parquet::{dataframe_to_spc_drift_features, ParquetDataFrame};
+use vantor_dataframe::parquet::{ParquetDataFrame, dataframe_to_spc_drift_features};
 use vantor_settings::ObjectStorageSettings;
 use vantor_types::{
-    spc::{SpcDriftFeature, SpcDriftFeatures},
     DriftRequest, RecordType, SpcRecord,
+    spc::{SpcDriftFeature, SpcDriftFeatures},
 };
-use sqlx::{postgres::PgQueryResult, Pool, Postgres, Row};
+use sqlx::{Pool, Postgres, Row, postgres::PgQueryResult};
 use std::collections::BTreeMap;
 use tracing::{debug, error, instrument};
 

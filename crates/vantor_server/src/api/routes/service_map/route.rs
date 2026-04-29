@@ -1,13 +1,13 @@
 use crate::api::state::AppState;
 use axum::{
+    Json, Router,
     extract::{Query, State},
     http::StatusCode,
     routing::get,
-    Json, Router,
 };
 use chrono::Utc;
 use vantor_dataframe::error::DatasetEngineError;
-use vantor_dataframe::{batches_to_edges, build_topology_sql, ServiceGraphEdge};
+use vantor_dataframe::{ServiceGraphEdge, batches_to_edges, build_topology_sql};
 use vantor_types::contracts::VantorServerError;
 use std::sync::Arc;
 use tracing::{error, info, instrument};

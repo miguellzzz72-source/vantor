@@ -2,28 +2,28 @@ use crate::api::error::ServerError;
 use crate::api::state::AppState;
 use anyhow::{Context, Result};
 use axum::{
+    Extension, Json, Router,
     extract::{Query, State},
     http::StatusCode,
     routing::{get, post},
-    Extension, Json, Router,
 };
 use metrics::counter;
 use vantor_auth::permission::UserPermissions;
 use vantor_drift::psi::PsiDrifter;
 use vantor_settings::VantorServerConfig;
+use vantor_sql::PostgresClient;
 use vantor_sql::sql::{
     cache::entity_cache,
     traits::{AgentDriftSqlLogic, CustomMetricSqlLogic, ProfileSqlLogic, SpcSqlLogic},
 };
-use vantor_sql::PostgresClient;
 use vantor_types::{
+    BinnedMetrics, MessageRecord,
     psi::{BinnedPsiFeatureMetrics, PsiDriftProfile},
     spc::SpcDriftFeatures,
-    BinnedMetrics, MessageRecord,
 };
 use vantor_types::{DriftRequest, VantorResponse, VantorServerError};
 use sqlx::{Pool, Postgres};
-use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use tracing::{debug, error, instrument};
 

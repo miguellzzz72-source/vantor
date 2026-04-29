@@ -1,20 +1,20 @@
 use crate::api::{error::ServerError, task_manager::TaskManager};
 
-use axum::http::StatusCode;
 use axum::Json;
+use axum::http::StatusCode;
 use flume::Sender;
 use vantor_auth::auth::AuthManager;
+use vantor_dataframe::EvalScenarioService;
 use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::dispatch::TraceDispatchService;
 use vantor_dataframe::parquet::tracing::genai::GenAiSpanService;
 use vantor_dataframe::parquet::tracing::service::TraceSpanService;
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
-use vantor_dataframe::EvalScenarioService;
 use vantor_settings::VantorServerConfig;
 use vantor_sql::sql::aggregator::shutdown_trace_cache;
 use vantor_sql::sql::cache::entity_cache;
 use vantor_types::{
-    contracts::VantorServerError, DriftType, ServerRecords, TagRecord, TraceServerRecord,
+    DriftType, ServerRecords, TagRecord, TraceServerRecord, contracts::VantorServerError,
 };
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;
@@ -120,8 +120,8 @@ impl AppState {
                 Err((
                     StatusCode::INTERNAL_SERVER_ERROR,
                     Json(VantorServerError::new(format!(
-                    "Failed to get entity ID from space, name, version, drift_type: {error_msg}"
-                ))),
+                        "Failed to get entity ID from space, name, version, drift_type: {error_msg}"
+                    ))),
                 ))
             }
         }

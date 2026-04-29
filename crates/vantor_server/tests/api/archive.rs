@@ -1,4 +1,4 @@
-use crate::common::{setup_test, TestHelper, NAME, SPACE, VERSION};
+use crate::common::{NAME, SPACE, TestHelper, VERSION, setup_test};
 
 use axum::{
     body::Body,
@@ -12,14 +12,14 @@ use vantor_drift::spc::SpcMonitor;
 use vantor_mocks::init_tracing;
 use vantor_server::api::archive::archive_old_data;
 use vantor_sql::MessageHandler;
+use vantor_types::MessageRecord;
 use vantor_types::contracts::DriftRequest;
 use vantor_types::custom::CustomMetricAlertConfig;
-use vantor_types::MessageRecord;
 use vantor_types::{
+    AlertThreshold, BinnedMetrics, RecordType,
     custom::{CustomDriftProfile, CustomMetric, CustomMetricDriftConfig},
     psi::{BinnedPsiFeatureMetrics, PsiAlertConfig, PsiDriftConfig},
     spc::{SpcAlertConfig, SpcDriftConfig, SpcDriftFeatures},
-    AlertThreshold, BinnedMetrics, RecordType,
 };
 use sqlx::types::chrono::Utc;
 use test_utils::{retry_flaky_test, retry_flaky_test_with_runtime};

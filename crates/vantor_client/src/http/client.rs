@@ -1,5 +1,5 @@
 #![allow(clippy::useless_conversion)]
-use pyo3::{prelude::*, IntoPyObjectExt};
+use pyo3::{IntoPyObjectExt, prelude::*};
 use vantor_evaluate::scenario::EvalScenarios;
 use vantor_http::error::ClientError;
 use vantor_settings::{grpc::GrpcConfig, http::HttpConfig};
@@ -19,8 +19,8 @@ use vantor_types::{
 
 use vantor_http::HttpClient;
 use vantor_types::{
-    psi::BinnedPsiFeatureMetrics, spc::SpcDriftFeatures, BinnedMetrics, DriftProfile, DriftType,
-    PyHelperFuncs,
+    BinnedMetrics, DriftProfile, DriftType, PyHelperFuncs, psi::BinnedPsiFeatureMetrics,
+    spc::SpcDriftFeatures,
 };
 use std::path::PathBuf;
 use tracing::{debug, error};

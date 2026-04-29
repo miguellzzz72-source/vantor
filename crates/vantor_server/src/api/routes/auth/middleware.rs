@@ -2,7 +2,7 @@ use crate::api::routes::auth::middleware::header::HeaderValue;
 use crate::api::routes::auth::schema::AuthError;
 use crate::api::routes::user::utils::get_user;
 use crate::api::state::AppState;
-use axum::http::{header, StatusCode};
+use axum::http::{StatusCode, header};
 use axum::response::IntoResponse;
 use axum::{
     extract::{Request, State},
@@ -11,8 +11,8 @@ use axum::{
 };
 use axum_extra::extract::cookie::CookieJar;
 use vantor_auth::permission::UserPermissions;
-use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
+use vantor_sql::sql::traits::UserSqlLogic;
 use serde::Serialize;
 use std::sync::Arc;
 use tracing::{info, instrument};

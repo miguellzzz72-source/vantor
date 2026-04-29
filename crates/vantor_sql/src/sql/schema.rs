@@ -1,11 +1,11 @@
 use crate::sql::error::SqlError;
 use chrono::{DateTime, Utc};
-use vantor_types::psi::DistributionData;
 use vantor_types::DriftType;
-use vantor_types::{get_utc_datetime, BinnedMetric, BinnedMetricStats, RecordType};
+use vantor_types::psi::DistributionData;
+use vantor_types::{BinnedMetric, BinnedMetricStats, RecordType, get_utc_datetime};
 use semver::{BuildMetadata, Prerelease, Version};
 use serde::{Deserialize, Serialize};
-use sqlx::{postgres::PgRow, Error, FromRow, Row};
+use sqlx::{Error, FromRow, Row, postgres::PgRow};
 use std::collections::BTreeMap;
 use std::collections::HashMap;
 use std::str::FromStr;
