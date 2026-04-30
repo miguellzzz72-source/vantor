@@ -16,7 +16,7 @@ use vantor_state::app_state;
 use vantor_types::{MessageRecord, TraceServerRecord};
 use std::fmt;
 use std::sync::{Arc, OnceLock};
-use tracing::{error, instrument, warn};
+use tracing::{debug, error, instrument, warn};
 
 pub struct VantorSpanExporter {
     transport_config: TransportConfig,
@@ -50,7 +50,7 @@ impl SpanExporter for VantorSpanExporter {
         // Local capture buffer — dev/test only. While active, spans are routed to the
         // in-process buffer and NOT forwarded to the Vantor backend.
         if CAPTURING.load(Ordering::Acquire) {
-            warn!(
+            debug!(
                 "VantorSpanExporter: local capture active — spans buffered locally, not sent to Vantor backend"
             );
             let resource_spans = group_spans_by_resource_and_scope(
