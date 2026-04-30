@@ -2,13 +2,13 @@ use crate::api::routes::user::utils::get_user;
 use crate::api::state::AppState;
 use jsonwebtoken::errors::ErrorKind;
 use vantor_auth::permission::UserPermissions;
-use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
+use vantor_sql::sql::traits::UserSqlLogic;
 use std::sync::Arc;
 use tonic::body::Body;
 use tonic::codegen::http::{HeaderValue, Request};
 use tonic::metadata::MetadataMap;
-use tonic::{async_trait, Status};
+use tonic::{Status, async_trait};
 use tonic_middleware::RequestInterceptor;
 use tracing::{error, info, instrument};
 

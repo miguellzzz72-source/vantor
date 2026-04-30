@@ -1,5 +1,5 @@
-use pyo3::exceptions::PyRuntimeError;
 use pyo3::PyErr;
+use pyo3::exceptions::PyRuntimeError;
 use vantor_drift::error::DriftError;
 use vantor_profile::DataProfileError;
 use thiserror::Error;
@@ -18,7 +18,9 @@ pub enum DataError {
     #[error("Column names must be strings")]
     ColumnNamesMustBeStrings,
 
-    #[error("Detected missing, Nan, or infinite values in the data. Vantor does not currently support these value types")]
+    #[error(
+        "Detected missing, Nan, or infinite values in the data. Vantor does not currently support these value types"
+    )]
     MissingNanOrInfiniteValues,
 
     #[error("{0}")]

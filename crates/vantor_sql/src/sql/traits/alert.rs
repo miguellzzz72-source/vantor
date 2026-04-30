@@ -6,10 +6,10 @@ use vantor_types::contracts::{
 };
 
 use crate::sql::error::SqlError;
-use vantor_types::{alert::Alert, AlertMap, RecordCursor};
+use vantor_types::{AlertMap, RecordCursor, alert::Alert};
 
 use async_trait::async_trait;
-use sqlx::{postgres::PgQueryResult, Pool, Postgres};
+use sqlx::{Pool, Postgres, postgres::PgQueryResult};
 use std::result::Result::Ok;
 
 #[async_trait]

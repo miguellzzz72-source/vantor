@@ -1,4 +1,4 @@
-use crate::agent::{evaluate_genai_dataset, EvalDataset};
+use crate::agent::{EvalDataset, evaluate_genai_dataset};
 use crate::error::EvaluationError;
 use crate::evaluate::evaluator::AgentEvaluator;
 use crate::evaluate::scenario_results::{
@@ -8,16 +8,16 @@ use crate::evaluate::types::{EvalResults, EvaluationConfig};
 use crate::scenario::EvalScenarios;
 use pyo3::prelude::*;
 use vantor_state::app_state;
+use vantor_types::TraceId as VantorTraceId;
 use vantor_types::agent::EvalScenario;
 use vantor_types::agent::{AgentEvalConfig, AgentEvalProfile};
 use vantor_types::depythonize_object_to_value;
 use vantor_types::trace::sql::TraceSpan;
 use vantor_types::trace::{
-    build_trace_spans, TraceSpanRecord, VANTOR_ENTITY, VANTOR_QUEUE_RECORD,
+    VANTOR_ENTITY, VANTOR_QUEUE_RECORD, TraceSpanRecord, build_trace_spans,
 };
-use vantor_types::TraceId as VantorTraceId;
 use vantor_types::{EvalRecord, EvalRecordSource};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::sync::Arc;
 use tracing::{debug, error};
@@ -140,10 +140,10 @@ impl EvalRunner {
     fn extract_entity_uids(span: &TraceSpanRecord) -> HashSet<String> {
         let mut uids = HashSet::new();
         let collect_uid = |key: &str, value: &Value, out: &mut HashSet<String>| {
-            if key.starts_with(VANTOR_ENTITY) {
-                if let Some(entity_uid) = value.as_str() {
-                    out.insert(entity_uid.to_string());
-                }
+            if key.starts_with(VANTOR_ENTITY)
+                && let Some(entity_uid) = value.as_str()
+            {
+                out.insert(entity_uid.to_string());
             }
         };
 
@@ -660,15 +660,15 @@ fn compute_pass_rate(results: &EvalResults) -> (bool, f64) {
 mod tests {
     use super::*;
     use chrono::Utc;
-    use vantor_types::agent::utils::AssertionTasks;
     use vantor_types::agent::EvalScenario;
+    use vantor_types::agent::utils::AssertionTasks;
     use vantor_types::agent::{
         AgentEvalConfig, ComparisonOperator, EvaluationTaskType, SpanFilter, TraceAssertion,
         TraceAssertionTask,
     };
-    use vantor_types::span_capture::{drain_captured_spans, CAPTURE_BUFFER};
+    use vantor_types::span_capture::{CAPTURE_BUFFER, drain_captured_spans};
     use vantor_types::trace::{
-        Attribute, SpanEvent, SpanId, TraceId, VANTOR_EVAL_SCENARIO_ID_ATTR, VANTOR_QUEUE_EVENT,
+        Attribute, VANTOR_EVAL_SCENARIO_ID_ATTR, VANTOR_QUEUE_EVENT, SpanEvent, SpanId, TraceId,
     };
 
     fn empty_tasks() -> AssertionTasks {
@@ -868,9 +868,11 @@ mod tests {
         assert!(datasets.contains_key("agent_a"));
         assert_eq!(datasets["agent_a"].records.len(), 1);
 
-        assert!(datasets["agent_a"].records[0]
-            .tags
-            .contains(&"vantor.eval.scenario_id=s1".to_string()));
+        assert!(
+            datasets["agent_a"].records[0]
+                .tags
+                .contains(&"vantor.eval.scenario_id=s1".to_string())
+        );
 
         assert!(runner.scenarios.scenario_contexts.contains_key("s1"));
         let ctx = &runner.scenarios.scenario_contexts["s1"];

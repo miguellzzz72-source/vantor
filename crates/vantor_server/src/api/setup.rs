@@ -6,37 +6,37 @@ use anyhow::{Context, Result as AnyhowResult};
 use flume::Sender;
 use password_auth::generate_hash;
 use vantor_auth::util::generate_recovery_codes_with_hashes;
+use vantor_dataframe::EvalScenarioService;
 use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::dispatch::TraceDispatchService;
 use vantor_dataframe::parquet::tracing::genai::GenAiSpanService;
-use vantor_dataframe::parquet::tracing::service::{init_trace_span_service, TraceSpanService};
+use vantor_dataframe::parquet::tracing::service::{TraceSpanService, init_trace_span_service};
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
-use vantor_dataframe::EvalScenarioService;
 use vantor_settings::{
-    polling::AgentPollerSettings, DatabaseSettings, PollingSettings, VantorServerConfig,
-    TraceEvalPollerSettings,
+    DatabaseSettings, PollingSettings, VantorServerConfig, TraceEvalPollerSettings,
+    polling::AgentPollerSettings,
 };
+use vantor_sql::PostgresClient;
 use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
-use vantor_sql::PostgresClient;
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;
 use tracing::{debug, info, instrument};
 use tracing_subscriber::fmt::time::UtcTime;
 use tracing_subscriber::prelude::*;
-use tracing_subscriber::{fmt, EnvFilter};
+use tracing_subscriber::{EnvFilter, fmt};
 
 #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
 use vantor_settings::KafkaSettings;
 
 #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
 use vantor_events::consumer::kafka::{
-    consumer::kafka_consumer::create_kafka_consumer, KafkaConsumerManager,
+    KafkaConsumerManager, consumer::kafka_consumer::create_kafka_consumer,
 };
 
 #[cfg(feature = "rabbitmq")]
 use vantor_events::consumer::rabbitmq::{
-    consumer::rabbitmq_consumer::create_rabbitmq_consumer, RabbitMQConsumerManager,
+    RabbitMQConsumerManager, consumer::rabbitmq_consumer::create_rabbitmq_consumer,
 };
 
 #[cfg(feature = "rabbitmq")]

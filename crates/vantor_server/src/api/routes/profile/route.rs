@@ -1,14 +1,14 @@
+use vantor_types::ListedProfile;
 use vantor_types::contracts::{
     GetProfileRequest, ProfileRequest, ProfileStatusRequest, RegisteredProfileResponse,
     VantorResponse, VantorServerError,
 };
-use vantor_types::ListedProfile;
 use vantor_types::{DriftProfile, ListProfilesRequest};
 
 use axum::{
+    Extension, Json,
     extract::{Query, State},
     http::StatusCode,
-    Extension, Json,
 };
 
 use std::sync::Arc;
@@ -17,13 +17,13 @@ use tracing::{debug, error, info, instrument};
 use crate::api::state::AppState;
 use anyhow::{Context, Result};
 use axum::{
-    routing::{post, put},
     Router,
+    routing::{post, put},
 };
 use vantor_auth::permission::UserPermissions;
-use vantor_sql::sql::traits::ProfileSqlLogic;
 use vantor_sql::PostgresClient;
-use std::panic::{catch_unwind, AssertUnwindSafe};
+use vantor_sql::sql::traits::ProfileSqlLogic;
+use std::panic::{AssertUnwindSafe, catch_unwind};
 
 /// Insert a drift profile into the database
 #[utoipa::path(
@@ -272,7 +272,7 @@ pub async fn get_profile(
                 Json(VantorServerError::new(
                     "Drift profile not found".to_string(),
                 )),
-            ))
+            ));
         }
         Err(e) => {
             error!("Failed to query drift profile: {:?}", e);

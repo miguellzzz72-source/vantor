@@ -69,6 +69,7 @@ from ._vantor import (  # dataset; genai
     RustyLogger,
     Scott,
     VantorClient,
+    VantorEnv,
     VantorQueue,
     SpanFilter,
     SpanStatus,
@@ -174,6 +175,7 @@ __all__ = [
     "SpanStatus",
     "AggregationType",
     "SpanFilter",
+    "VantorEnv",
     # service map
     "service_map",
     "ServiceConnectionRecord",

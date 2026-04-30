@@ -4,7 +4,7 @@ use core::result::Result::Ok;
 use vantor_types::MessageRecord;
 use vantor_types::Metric;
 use vantor_types::QueueExt;
-use vantor_types::{custom::CustomDriftProfile, CustomMetricRecord, ServerRecord, ServerRecords};
+use vantor_types::{CustomMetricRecord, ServerRecord, ServerRecords, custom::CustomDriftProfile};
 use std::collections::HashMap;
 use tracing::{error, instrument};
 pub struct CustomMetricFeatureQueue {
