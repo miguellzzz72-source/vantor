@@ -21,12 +21,16 @@ from .._vantor import (  # Prompt interface types; Workflow types; Agent types; 
     WorkflowTask,
 )
 from . import anthropic, google, openai
+from .mock import MockTool, VantorMockAgent
 
 __all__ = [
     # Submodules
     "google",
     "openai",
     "anthropic",
+    # Mock / testing
+    "MockTool",
+    "VantorMockAgent",
     # Prompt interface
     "Prompt",
     "Role",

@@ -1,24 +1,13 @@
-"""Interactive evaluation entrypoint for the Google ADK example.
-
-This keeps the ADK runtime on one event loop for the full evaluation and
-reuses the same service object that powers the FastAPI example.
-"""
-
-# need to turin of E402 - we need to call set_offline before importing the shared config and service builder
-# ruff: noqa: E402
 # pylint: disable=wrong-import-position
 from __future__ import annotations
 
 import asyncio
+import contextvars
 from typing import Any
-
-from vantor import VantorEnv
-
-VantorEnv.set_offline()
 
 from vantor.evaluate import EvalOrchestrator, EvalScenario
 
-from ..shared import get_shared_config, teardown_shared_config
+from ..shared import get_shared_config, teardown
 from .agent import GoogleAgentService, build_agent_service
 
 
@@ -27,7 +16,6 @@ def simulated_user_turn(
     agent_response: Any,
     history: list[dict[str, Any]],
 ) -> str:
-    """Drive a short interactive conversation for the shared interactive scenarios."""
     del initial_query
 
     if len(history) >= 2:
@@ -39,7 +27,7 @@ def simulated_user_turn(
     return "Add one risk to watch for and then return DONE."
 
 
-class GoogleInteractiveEvalOrchestrator(EvalOrchestrator):
+class GoogleEvalOrchestrator(EvalOrchestrator):
     """Bridge the sync eval runner to one persistent ADK async runtime."""
 
     def __init__(self) -> None:
@@ -55,7 +43,7 @@ class GoogleInteractiveEvalOrchestrator(EvalOrchestrator):
     def execute_agent_turn(self, scenario: EvalScenario, message: str) -> str:
         """Run each interactive turn on the same event loop and service instance."""
         del scenario
-        return self._runner.run(self._service.run(message))
+        return self._runner.run(self._service.run(message), context=contextvars.copy_context())
 
     def close(self) -> None:
         """Close the loop after evaluation completes."""
@@ -63,13 +51,12 @@ class GoogleInteractiveEvalOrchestrator(EvalOrchestrator):
 
 
 def main() -> None:
-    """Run the shared interactive scenarios against the Google example."""
-    orchestrator = GoogleInteractiveEvalOrchestrator()
+    orchestrator = GoogleEvalOrchestrator()
     try:
         results = orchestrator.run()
     finally:
         orchestrator.close()
-        teardown_shared_config()
+        teardown()
 
     print(
         f"\nScenarios : {results.metrics.total_scenarios}  "
@@ -77,6 +64,19 @@ def main() -> None:
         f"Pass rate : {results.metrics.overall_pass_rate:.0%}"
     )
     results.as_table(show_workflow=True)
+    results.agent_summary_table()
+
+    print("\nDetail for 'plan_weeknight_dinner':")
+    detail = results.get_scenario_detail("plan_weeknight_dinner")
+    detail.traces_as_table()
+    detail.tasks_as_table()
+    detail.agent_results_as_table(show_tasks=True)
+
+    print("\nDetail for 'debug_api_timeout':")
+    detail = results.get_scenario_detail("debug_api_timeout")
+    detail.traces_as_table()
+    detail.tasks_as_table()
+    detail.agent_results_as_table(show_tasks=True)
 
 
 if __name__ == "__main__":
