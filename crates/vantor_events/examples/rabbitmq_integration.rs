@@ -4,13 +4,13 @@ use crate::utils::setup_logging;
 
 #[cfg(feature = "rabbitmq")]
 use lapin::{
+    BasicProperties, Connection, ConnectionProperties,
     options::{BasicPublishOptions, QueueDeclareOptions},
     types::FieldTable,
-    BasicProperties, Connection, ConnectionProperties,
 };
+use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::EntitySqlLogic;
 use vantor_sql::sql::traits::SpcSqlLogic;
-use vantor_sql::PostgresClient;
 use vantor_types::{ServerRecord, ServerRecords, SpcRecord};
 use std::time::{Duration, Instant};
 use utils::TestHelper;

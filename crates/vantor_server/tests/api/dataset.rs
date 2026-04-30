@@ -11,12 +11,12 @@ use chrono::Datelike;
 use http_body_util::BodyExt;
 use vantor_dataframe::parquet::bifrost::ipc::{batches_to_ipc_bytes, ipc_bytes_to_batches};
 use vantor_types::dataset::schema::{
-    inject_system_columns, json_schema_to_arrow, VANTOR_BATCH_ID, VANTOR_CREATED_AT,
-    VANTOR_PARTITION_DATE,
+    VANTOR_BATCH_ID, VANTOR_CREATED_AT, VANTOR_PARTITION_DATE, inject_system_columns,
+    json_schema_to_arrow,
 };
 use serde_json::Value;
 use std::sync::Arc;
-use tokio::time::{sleep, Duration};
+use tokio::time::{Duration, sleep};
 
 const CAT: &str = "testcat";
 const SCH: &str = "testschema";

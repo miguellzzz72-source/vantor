@@ -1,22 +1,22 @@
-use crate::common::{setup_test, NAME, SPACE};
+use crate::common::{NAME, SPACE, setup_test};
 
 use axum::{
     body::Body,
-    http::{header, Request, StatusCode},
+    http::{Request, StatusCode, header},
 };
 
 use crate::common::VERSION;
 use http_body_util::BodyExt;
 use vantor_drift::spc::SpcMonitor;
 use vantor_types::custom::CustomMetricDriftConfig;
-use vantor_types::{
-    contracts::{GetProfileRequest, ProfileStatusRequest},
-    ListProfilesRequest,
-};
-use vantor_types::{custom::CustomDriftProfile, spc::SpcAlertConfig};
-use vantor_types::{custom::CustomMetric, spc::SpcDriftConfig, AlertThreshold};
-use vantor_types::{custom::CustomMetricAlertConfig, ListedProfile};
+use vantor_types::{AlertThreshold, custom::CustomMetric, spc::SpcDriftConfig};
 use vantor_types::{DriftType, RegisteredProfileResponse};
+use vantor_types::{
+    ListProfilesRequest,
+    contracts::{GetProfileRequest, ProfileStatusRequest},
+};
+use vantor_types::{ListedProfile, custom::CustomMetricAlertConfig};
+use vantor_types::{custom::CustomDriftProfile, spc::SpcAlertConfig};
 #[tokio::test]
 async fn test_create_spc_profile() {
     let helper = setup_test().await;

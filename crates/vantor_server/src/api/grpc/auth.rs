@@ -1,7 +1,7 @@
 use crate::api::routes::user::utils::get_user;
 use crate::api::state::AppState;
-use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_sql::PostgresClient;
+use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_tonic::{
     AuthServiceServer, LoginRequest, LoginResponse, RefreshTokenRequest, RefreshTokenResponse,
     ValidateTokenRequest, ValidateTokenResponse,

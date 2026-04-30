@@ -2,10 +2,10 @@ pub mod utils;
 
 use crate::utils::setup_logging;
 
-use vantor_events::producer::redis::{producer::redis_producer::RedisProducer, RedisConfig};
+use vantor_events::producer::redis::{RedisConfig, producer::redis_producer::RedisProducer};
+use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::EntitySqlLogic;
 use vantor_sql::sql::traits::SpcSqlLogic;
-use vantor_sql::PostgresClient;
 use vantor_types::{MessageRecord, ServerRecord, ServerRecords, SpcRecord};
 use std::time::{Duration, Instant};
 use utils::TestHelper;

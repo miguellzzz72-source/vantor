@@ -2,19 +2,19 @@ use crate::api::state::AppState;
 
 use anyhow::{Context, Result};
 use axum::{
+    Json, Router,
     extract::{Query, State},
     http::StatusCode,
     routing::{get, post},
-    Json, Router,
 };
-use vantor_sql::sql::traits::TagSqlLogic;
 use vantor_sql::PostgresClient;
-use vantor_types::{
-    contracts::VantorServerError, EntityIdTagsResponse, InsertTagsRequest, VantorResponse,
-    TagsResponse,
-};
+use vantor_sql::sql::traits::TagSqlLogic;
 use vantor_types::{EntityIdTagsRequest, TagsRequest};
-use std::panic::{catch_unwind, AssertUnwindSafe};
+use vantor_types::{
+    EntityIdTagsResponse, InsertTagsRequest, VantorResponse, TagsResponse,
+    contracts::VantorServerError,
+};
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use tracing::{debug, error, instrument};
 

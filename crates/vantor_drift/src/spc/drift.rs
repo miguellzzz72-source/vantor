@@ -8,10 +8,10 @@ pub mod spc_drifter {
     use ndarray::ArrayView2;
     use vantor_dispatch::AlertDispatcher;
     use vantor_sql::sql::traits::SpcSqlLogic;
-    use vantor_sql::{sql::cache::entity_cache, PostgresClient};
-    use vantor_types::spc::{SpcDriftFeatures, SpcDriftProfile, TaskAlerts};
+    use vantor_sql::{PostgresClient, sql::cache::entity_cache};
     use vantor_types::AlertMap;
     use vantor_types::ProfileBaseArgs;
+    use vantor_types::spc::{SpcDriftFeatures, SpcDriftProfile, TaskAlerts};
     use sqlx::{Pool, Postgres};
     use tracing::error;
     use tracing::info;

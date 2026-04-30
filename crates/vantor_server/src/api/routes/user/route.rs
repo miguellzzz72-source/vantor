@@ -6,19 +6,19 @@ use crate::api::state::AppState;
 use anyhow::{Context, Result};
 use axum::extract::Path;
 use axum::{
+    Extension, Json, Router,
     extract::State,
     http::StatusCode,
     routing::{delete, get, post, put},
-    Extension, Json, Router,
 };
 use password_auth::generate_hash;
 use vantor_auth::permission::UserPermissions;
 use vantor_auth::util::generate_recovery_codes_with_hashes;
+use vantor_sql::PostgresClient;
 use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
-use vantor_sql::PostgresClient;
 use vantor_types::contracts::{VantorResponse, VantorServerError};
-use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use tracing::{error, info, instrument};
 
