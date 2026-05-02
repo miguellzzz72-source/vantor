@@ -106,6 +106,7 @@ impl utoipa::Modify for SecurityAddon {
         crate::api::routes::trace::genai::get_agent_dashboard,
         crate::api::routes::trace::genai::get_tool_dashboard,
         crate::api::routes::trace::genai::get_genai_trace_metrics,
+        crate::api::routes::trace::genai::get_genai_dashboard,
         // service map
         crate::api::routes::service_map::route::get_service_graph,
         // eval scenarios
@@ -208,6 +209,11 @@ impl utoipa::Modify for SecurityAddon {
         vantor_types::trace::genai::ToolDashboardResponse,
         vantor_types::trace::genai::GenAiTraceMetricsRequest,
         vantor_types::trace::genai::GenAiTraceMetricsResponse,
+        vantor_types::trace::genai::GenAiDashboardRequest,
+        vantor_types::trace::genai::GenAiDashboardResponse,
+        vantor_types::trace::genai::AppliedFilters,
+        vantor_types::trace::genai::AvailableFilters,
+        vantor_types::trace::genai::DashboardMetadata,
     )),
     tags(
         (name = "health", description = "Health check endpoints"),
