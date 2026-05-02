@@ -38,6 +38,16 @@ def _cleanup_tracing_state() -> None:
     VantorInstrumentor._instance = None
     VantorInstrumentor._provider = None
 
+    # Reset the OTel global tracer provider so that fixtures which call
+    # `trace.set_tracer_provider(...)` directly (e.g. setup_vantor_trace_provider)
+    # do not leak a stale VantorTracerProvider — and its cached tracers — into
+    # subsequent tests.
+    from opentelemetry import trace
+
+    with suppress(AttributeError):
+        trace._TRACER_PROVIDER = None  # pylint: disable=protected-access
+        trace._TRACER_PROVIDER_SET_ONCE._done = False  # pylint: disable=protected-access
+
 
 @pytest.fixture(autouse=True)
 def reset_vantor_tracing_state():
