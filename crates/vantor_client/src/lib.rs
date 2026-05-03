@@ -125,6 +125,7 @@ pub use vantor_tracing::exporter::{
     GrpcSpanExporter, HttpSpanExporter, StdoutSpanExporter, TestSpanExporter,
     processor::BatchConfig,
 };
+pub use vantor_tracing::resource::VantorResourceConfig;
 pub use vantor_tracing::tracer::*;
 pub use vantor_tracing::utils::{
     FunctionType, OtelExportConfig, OtelProtocol, SpanKind, get_current_active_span,
