@@ -9,7 +9,6 @@ from vantor.tracing import (
     GrpcSpanExporter,
     VantorInstrumentor,
     get_tracer,
-    init_tracer,
     shutdown_tracer,
 )
 from vantor.transport import GrpcConfig
@@ -83,7 +82,7 @@ def rabbitmq_vantor_server(isolated_server_config):
 @pytest.fixture()
 def vantor_grpc_openai_server(isolated_server_config):
     with VantorTestServer(openai=True, **isolated_server_config) as server:
-        init_tracer(
+        VantorInstrumentor().instrument(
             service_name="tracing-grpc",
             transport_config=GrpcConfig(),
             exporter=GrpcSpanExporter(),

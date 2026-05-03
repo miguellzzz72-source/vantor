@@ -3,7 +3,7 @@ from vantor.agent import Prompt, Provider, Role, Score
 from vantor.agent.openai import ChatMessage
 from vantor.evaluate import AssertionTask, ComparisonOperator, EvalRecord, LLMJudgeTask
 from vantor.mock import MockConfig
-from vantor.tracing import TestSpanExporter, get_tracer, init_tracer
+from vantor.tracing import VantorInstrumentor, TestSpanExporter, get_tracer
 
 
 @pytest.fixture
@@ -256,7 +256,7 @@ def span_exporter():
 
 @pytest.fixture(scope="session")
 def tracer(span_exporter):
-    init_tracer(
+    VantorInstrumentor().instrument(
         service_name="test-eval-service",
         transport_config=MockConfig(),
         exporter=span_exporter,
