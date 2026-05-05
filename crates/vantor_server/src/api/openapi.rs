@@ -74,6 +74,7 @@ impl utoipa::Modify for SecurityAddon {
         crate::api::routes::trace::route::trace_metrics,
         crate::api::routes::trace::route::query_spans_from_filters,
         crate::api::routes::trace::route::v1_otel_traces,
+        crate::api::routes::trace::route::search_traces,
         // message
         crate::api::routes::message::route::insert_message,
         // agent
@@ -151,6 +152,7 @@ impl utoipa::Modify for SecurityAddon {
         vantor_types::contracts::TraceMetricsResponse,
         vantor_types::contracts::TraceReceivedResponse,
         vantor_types::contracts::TraceCursor,
+        vantor_types::trace::query::FilterClause,
         vantor_types::contracts::BinnedMetrics,
         vantor_types::contracts::BinnedMetric,
         vantor_types::contracts::BinnedMetricStats,
