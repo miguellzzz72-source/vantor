@@ -3,9 +3,8 @@ from pydantic import BaseModel
 from vantor.mock import MockConfig
 from vantor.tracing import (
     VantorInstrumentor,
-    VantorTracer,
     TestSpanExporter,
-    init_tracer,
+    get_tracer,
     shutdown_tracer,
 )
 
@@ -45,12 +44,12 @@ def span_exporter():
 def tracer(span_exporter):
     """Initialize an isolated low-level tracer for each test."""
     _reset_tracing_state()
-    base_tracer = init_tracer(
+    VantorInstrumentor().instrument(
         service_name="test-service",
         transport_config=MockConfig(),
         exporter=span_exporter,
     )
-    tracer = VantorTracer(base_tracer)
+    tracer = get_tracer("test-service")
     try:
         yield tracer
     finally:
