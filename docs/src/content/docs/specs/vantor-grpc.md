@@ -120,7 +120,7 @@ class GrpcConfig:
         """
 ```
 
-When passed as a transport configuration to a `VantorQueue` or `init_tracer`, the `GrpcConfig` will be used to initialize a gRPC client and producer that sends monitoring data to the Vantor server over gRPC.
+When passed as a transport configuration to a `VantorQueue` or `VantorInstrumentor`, the `GrpcConfig` will be used to initialize a gRPC client and producer that sends monitoring data to the Vantor server over gRPC.
 
 ```python
 from vantor import VantorQueue, Features, Feature
