@@ -151,6 +151,7 @@ impl utoipa::Modify for SecurityAddon {
         vantor_types::contracts::TraceMetricsResponse,
         vantor_types::contracts::TraceReceivedResponse,
         vantor_types::contracts::TraceCursor,
+        vantor_types::trace::query::FilterClause,
         vantor_types::contracts::BinnedMetrics,
         vantor_types::contracts::BinnedMetric,
         vantor_types::contracts::BinnedMetricStats,
