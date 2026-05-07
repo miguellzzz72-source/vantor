@@ -13,6 +13,7 @@ description = "DataFusion client for long-term storage of vantor data"
 doctest = false
 
 [dependencies]
+vantor-macro = { workspace = true }
 vantor-settings = { workspace = true }
 vantor-types = { workspace = true }
 ahash = "0.8"
