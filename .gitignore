@@ -81,7 +81,7 @@ postgres-data/
 # Dont want to show auto-generated doc files
 py-vantor/python/vantor/stubs.pyi
 /.github/instructions
-dev/
+.dev/
 
 vantor_storage/
 
