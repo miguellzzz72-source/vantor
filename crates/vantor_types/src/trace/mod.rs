@@ -67,6 +67,8 @@ pub const SPAN_ERROR: &str = "span.error";
 pub const EXCEPTION_TRACEBACK: &str = "exception.traceback";
 pub const VANTOR_EVAL_SCENARIO_ID_ATTR: &str = "vantor.eval.scenario_id";
 pub const VANTOR_EVAL_RUN_ID_ATTR: &str = "vantor.eval.run_id";
+pub const VANTOR_EVAL_RECORD_UID: &str = "vantor.eval.record_uid";
+pub const VANTOR_EVAL_PROFILE_UID: &str = "vantor.eval.profile_uid";
 pub const VANTOR_QUEUE_RECORD: &str = "vantor.queue.record";
 pub const VANTOR_QUEUE_EVENT: &str = "vantor.queue.event";
 pub const VANTOR_ENTITY: &str = "vantor.entity";
@@ -1402,6 +1404,18 @@ mod tests {
             duration_ms: 100,
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn span_id_round_trips_hex_bytes_and_slice() {
+        let bytes = [0xCD; 8];
+        let span_id = SpanId::from_bytes(bytes);
+        let hex = span_id.to_hex();
+
+        assert_eq!(hex, "cdcdcdcdcdcdcdcd");
+        assert_eq!(SpanId::from_hex(&hex).unwrap(), span_id);
+        assert_eq!(SpanId::from_slice(&bytes).unwrap(), span_id);
+        assert_eq!(span_id.as_bytes(), &bytes);
     }
 
     #[test]

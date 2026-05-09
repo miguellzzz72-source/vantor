@@ -93,6 +93,9 @@ pub async fn cleanup_tables(pool: &Pool<Postgres>) -> Result<(), anyhow::Error> 
         FROM vantor.agent_eval_task;
 
         DELETE
+        FROM vantor.trace_commit_event;
+
+        DELETE
         FROM vantor.spans;
 
         DELETE
