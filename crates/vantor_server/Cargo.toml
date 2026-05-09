@@ -81,6 +81,7 @@ url = { workspace = true }
 vantor-tonic = { workspace = true, features = ["client"] }
 vantor-mocks = { workspace = true, features = ["server"] }
 test-utils = { workspace = true }
+vantor-drift = { workspace = true, features = ["test-helpers"] }
 
 [features]
 default = []
