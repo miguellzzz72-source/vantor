@@ -69,10 +69,6 @@ pub const VANTOR_EVAL_SCENARIO_ID_ATTR: &str = "vantor.eval.scenario_id";
 pub const VANTOR_EVAL_RUN_ID_ATTR: &str = "vantor.eval.run_id";
 pub const VANTOR_EVAL_RECORD_UID: &str = "vantor.eval.record_uid";
 pub const VANTOR_EVAL_PROFILE_UID: &str = "vantor.eval.profile_uid";
-pub const VANTOR_QUEUE_RECORD: &str = "vantor.queue.record";
-pub const VANTOR_QUEUE_EVENT: &str = "vantor.queue.event";
-pub const VANTOR_ENTITY: &str = "vantor.entity";
-pub const VANTOR_ACTIVE_ENTITY_UID_BAGGAGE_KEY: &str = "vantor.active.entity_uid";
 
 // patterns for identifying baggage and tags
 pub const BAGGAGE_PATTERN: &str = "baggage.";
@@ -1359,7 +1355,7 @@ fn record_to_trace_span(
 /// Lightweight trace summary record written to the Delta Lake `trace_summaries` table.
 ///
 /// Produced by converting a `TraceAggregator` (in `vantor_sql`) after the in-memory
-/// aggregation phase. Entity tags are written separately to Postgres and are not included here.
+/// aggregation phase. Eval/profile associations are not carried by trace summaries.
 #[derive(Clone, Debug)]
 pub struct TraceSummaryRecord {
     pub trace_id: TraceId,
@@ -1374,10 +1370,6 @@ pub struct TraceSummaryRecord {
     pub span_count: i64,
     pub error_count: i64,
     pub resource_attributes: Vec<Attribute>,
-    /// Entity UIDs associated with this trace (from `vantor.entity` attributes).
-    pub entity_ids: Vec<String>,
-    /// Queue record UIDs associated with this trace (from `vantor.queue.record` attributes).
-    pub queue_ids: Vec<String>,
     pub service_namespace: Option<String>,
     pub service_version: Option<String>,
     pub service_instance_id: Option<String>,
