@@ -16,6 +16,7 @@ from google.genai import types
 from vantor.mock import VantorDataFrameTestServer
 from vantor.tracing import BatchConfig, VantorInstrumentor, shutdown_tracer
 from vantor.transport import GrpcConfig
+
 from tests.integration.tracing.adk_helpers import refresh_google_adk_cached_tracers
 
 POLL_TIMEOUT_SECS = 30
