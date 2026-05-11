@@ -19,6 +19,7 @@ from vantor.queue import VantorQueue
 from vantor.tracing import VantorInstrumentor
 from vantor.tracing import TestSpanExporter as _TestSpanExporter
 from vantor.tracing import get_tracer, shutdown_tracer
+
 from tests.integration.tracing.adk_helpers import refresh_google_adk_cached_tracers
 
 MODEL_NAME = "gemini-2.0-flash"
