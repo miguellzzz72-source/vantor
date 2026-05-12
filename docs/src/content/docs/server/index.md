@@ -112,7 +112,7 @@ There are a few different ways to deploy the Vantor server in production.
 
 ### Prerequisites
 
-Vantor requires a **PostgreSQL 16.3+** database with the `pg_partman` and `pg_cron` extensions. See the [PostgreSQL setup guide](/server/postgres/) for details.
+Vantor requires a **PostgreSQL 16.3+** database with the `pg_partman` and `pg_cron` extensions. See the [PostgreSQL setup guide](/vantor/server/postgres/) for details.
 
 Set the following environment variable before starting the server:
 
