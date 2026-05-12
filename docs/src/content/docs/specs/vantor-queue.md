@@ -7,7 +7,7 @@ The Vantor Queue is the primary interface for sending real-time data to the Vant
 
 ## Component Architecture
 
-<img src="/images/specs/vantor-queue.png" alt="Vantor Queue Architecture" style="display: block; margin: 0 auto;" width="500"/>
+<img src="/vantor/images/specs/vantor-queue.png" alt="Vantor Queue Architecture" style="display: block; margin: 0 auto;" width="500"/>
 
 ## How it works
 
