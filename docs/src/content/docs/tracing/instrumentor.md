@@ -4,7 +4,7 @@ description: "Reference for the OpenTelemetry-compatible Vantor instrumentor."
 ---
 `VantorInstrumentor` implements the standard OpenTelemetry `BaseInstrumentor` interface. Once instrumented, it registers Vantor's `TracerProvider` as the global OTEL provider, so any library that calls `opentelemetry.trace.get_tracer()` routes spans through Vantor automatically.
 
-See the [overview](/tracing/overview/#vantorinstrumentor-lifecycle) for details on the `VantorInstrumentor` lifecycle.
+See the [overview](/vantor/tracing/overview/#vantorinstrumentor-lifecycle) for details on the `VantorInstrumentor` lifecycle.
 
 For normal application code, this is the recommended tracing entrypoint. Call `instrument()` once at startup, get tracers from `opentelemetry.trace`, and shut the provider down once at process exit.
 
