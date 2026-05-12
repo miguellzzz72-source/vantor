@@ -6,7 +6,7 @@ description: "How Vantor compares to the surrounding evaluation tool landscape."
 
 This page compares Vantor's evaluation platform against five alternatives: LangSmith, Langfuse, MLflow, Datadog LLM Observability, and Google ADK. We focus on architectural differences and trade-offs rather than feature checklists. Every platform on this list does something well; the question is which set of trade-offs matches your requirements.
 
-For the problem Vantor's evaluation platform solves and how it works, see the [evaluation platform overview](/vantor/evaluation-platform/).
+For the problem Vantor's evaluation platform solves and how it works, see the [evaluation platform overview](/evaluation-platform/).
 
 ---
 

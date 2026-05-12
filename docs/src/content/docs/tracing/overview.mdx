@@ -6,7 +6,7 @@ import { Tabs, TabItem } from "@astrojs/starlight/components";
 
 Vantor provides OpenTelemetry-compatible distributed tracing built on a Rust core with Python OTEL wrappers. The recommended setup is to install Vantor as the process-wide OpenTelemetry `TracerProvider` with `VantorInstrumentor()`, then get tracers from `opentelemetry.trace`.
 
-Traces captured by Vantor can be evaluated offline or in production using [`TraceAssertionTask`](/vantor/agents/tasks/#traceassertiontask) — validating span execution order, latency SLAs, token budgets, and more.
+Traces captured by Vantor can be evaluated offline or in production using [`TraceAssertionTask`](/agents/tasks/#traceassertiontask) — validating span execution order, latency SLAs, token budgets, and more.
 
 ## Architecture
 
@@ -161,7 +161,7 @@ Vantor's tracing layer is built on top of the OpenTelemetry SDK. You can use Van
 
 `VantorInstrumentor` is a singleton — calling it multiple times returns the same instance.
 
-Full API reference, framework integration examples (OpenAI Agents SDK, LangChain, LlamaIndex, CrewAI, FastAPI), default attributes, and local span capture patterns are covered in the [VantorInstrumentor guide](/vantor/tracing/instrumentor/).
+Full API reference, framework integration examples (OpenAI Agents SDK, LangChain, LlamaIndex, CrewAI, FastAPI), default attributes, and local span capture patterns are covered in the [VantorInstrumentor guide](/tracing/instrumentor/).
 
 ```python
 from vantor.tracing import VantorInstrumentor
