@@ -120,27 +120,6 @@ test.dataframe.cloud.azure:
 	cargo test -p vantor-dataframe test_trace_service_azure_integration \
 	  --all-features -- --nocapture --test-threads=1
 
-.PHONY: bench.core
-bench.core:
-	VANTOR_BENCH_TIER=0 cargo bench -p vantor-dataframe \
-		--bench trace_service_benchmark -- "$$(cargo run -q -p vantor-dataframe --bin bench_tier_filter -- --tier 0 --bench trace_service_benchmark)"
-	VANTOR_BENCH_TIER=0 cargo bench -p vantor-dataframe \
-		--bench hot_path_bench -- "$$(cargo run -q -p vantor-dataframe --bin bench_tier_filter -- --tier 0 --bench hot_path_bench)"
-	VANTOR_BENCH_TIER=0 cargo bench -p vantor-dataframe \
-		--bench dataset_benchmark -- "$$(cargo run -q -p vantor-dataframe --bin bench_tier_filter -- --tier 0 --bench dataset_benchmark)"
-	cargo run -q -p vantor-dataframe --bin bench_compare -- --tier 0
-
-.PHONY: bench.extended
-bench.extended:
-	VANTOR_BENCH_TIER=1 cargo bench -p vantor-dataframe
-	cargo run -q -p vantor-dataframe --bin bench_compare -- --tier 1
-
-.PHONY: bench.certification
-bench.certification:
-	VANTOR_BENCH_TIER=2 VANTOR_BENCH_STORAGE_PROFILE=$${VANTOR_BENCH_STORAGE_PROFILE:-P2_object_warm} \
-		cargo bench -p vantor-dataframe --bench stress_test --bench trace_service_benchmark
-	cargo run -q -p vantor-dataframe --bin bench_compare -- --tier 2
-
 
 .PHONY: test
 test: build.all_backends test.needs_sql test.unit build.shutdown
