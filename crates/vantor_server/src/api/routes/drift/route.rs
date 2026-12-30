@@ -7,7 +7,6 @@ use axum::{
     http::StatusCode,
     routing::{get, post},
 };
-use metrics::counter;
 use sqlx::{Pool, Postgres};
 use std::sync::Arc;
 use tracing::{debug, error, instrument};
@@ -397,44 +396,12 @@ pub async fn insert_drift(
     State(data): State<Arc<AppState>>,
     Json(body): Json<MessageRecord>,
 ) -> Result<Json<VantorResponse>, (StatusCode, Json<VantorServerError>)> {
-    let enqueue_result: Result<(), bool> = match body {
-        MessageRecord::ServerRecords(r) => data
-            .server_record_tx
-            .try_send(r)
-            .map_err(|e| matches!(e, flume::TrySendError::Full(_))),
-        MessageRecord::TraceServerRecord(r) => data
-            .trace_record_tx
-            .try_send(r)
-            .map_err(|e| matches!(e, flume::TrySendError::Full(_))),
-        MessageRecord::TagServerRecord(r) => data
-            .tag_record_tx
-            .try_send(r)
-            .map_err(|e| matches!(e, flume::TrySendError::Full(_))),
-    };
-    match enqueue_result {
-        Ok(_) => Ok(Json(VantorResponse {
-            status: "success".to_string(),
-            message: "Drift records queued for processing".to_string(),
-        })),
-        Err(true) => {
-            counter!("channel_full").increment(1);
-            Err((
-                StatusCode::TOO_MANY_REQUESTS,
-                Json(VantorServerError::new(
-                    "Service busy, retry later".to_string(),
-                )),
-            ))
-        }
-        Err(false) => {
-            error!("Channel disconnected while enqueuing drift records");
-            Err((
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(VantorServerError::new(
-                    "Failed to enqueue drift records".to_string(),
-                )),
-            ))
-        }
-    }
+    data.enqueue(body)
+        .map_err(|err| crate::api::ingest::http_error(err, "Failed to enqueue drift records"))?;
+    Ok(Json(VantorResponse {
+        status: "success".to_string(),
+        message: "Drift records queued for processing".to_string(),
+    }))
 }
 
 pub async fn get_drift_router(prefix: &str) -> Result<Router<Arc<AppState>>> {

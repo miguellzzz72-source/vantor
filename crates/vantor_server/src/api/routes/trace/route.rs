@@ -640,21 +640,24 @@ pub async fn v1_otel_traces(
         )
     })?;
 
-    data.trace_record_tx
-        .try_send(TraceServerRecord { request })
-        .map_err(|e| {
-            let status = match e {
-                flume::TrySendError::Full(_) => StatusCode::TOO_MANY_REQUESTS,
-                flume::TrySendError::Disconnected(_) => StatusCode::INTERNAL_SERVER_ERROR,
-            };
-            error!("Failed to enqueue OTLP trace spans: {:?}", e);
-            (
-                status,
-                Json(VantorServerError::new(
-                    "Failed to enqueue trace spans".to_string(),
-                )),
-            )
-        })?;
+    data.enqueue(vantor_types::MessageRecord::TraceServerRecord(
+        TraceServerRecord { request },
+    ))
+    .map_err(|e| {
+        let status = match e {
+            vantor_runtime::channel::EnqueueError::Full => StatusCode::TOO_MANY_REQUESTS,
+            vantor_runtime::channel::EnqueueError::Disconnected => {
+                StatusCode::INTERNAL_SERVER_ERROR
+            }
+        };
+        error!("Failed to enqueue OTLP trace spans: {:?}", e);
+        (
+            status,
+            Json(VantorServerError::new(
+                "Failed to enqueue trace spans".to_string(),
+            )),
+        )
+    })?;
 
     let response_bytes = ExportTraceServiceResponse::default().encode_to_vec();
     Ok((

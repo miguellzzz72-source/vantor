@@ -1,14 +1,14 @@
 use crate::api::state::AppState;
 use anyhow::Result;
-use metrics::counter;
-use vantor_tonic::{
-    InsertMessageRequest, InsertMessageResponse, MessageService, MessageServiceServer,
-};
-use vantor_types::MessageRecord;
 use std::sync::Arc;
 use tonic::metadata::MetadataMap;
 use tonic::{Request, Response, Status};
 use tracing::{debug, error, info, instrument};
+use vantor_runtime::channel::EnqueueError;
+use vantor_tonic::{
+    InsertMessageRequest, InsertMessageResponse, MessageService, MessageServiceServer,
+};
+use vantor_types::MessageRecord;
 
 #[derive(Clone)]
 pub struct MessageGrpcService {
@@ -42,49 +42,12 @@ impl MessageService for MessageGrpcService {
             Status::invalid_argument(format!("Invalid message format: {e}"))
         })?;
 
-        let enqueue_result: Result<(), Status> = match message_record {
-            MessageRecord::ServerRecords(r) => {
-                self.state
-                    .server_record_tx
-                    .try_send(r)
-                    .map_err(|e| match e {
-                        flume::TrySendError::Full(_) => {
-                            Status::resource_exhausted("Service busy, retry later")
-                        }
-                        flume::TrySendError::Disconnected(_) => {
-                            Status::internal("Failed to enqueue message")
-                        }
-                    })
-            }
-            MessageRecord::TraceServerRecord(r) => {
-                self.state.trace_record_tx.try_send(r).map_err(|e| match e {
-                    flume::TrySendError::Full(_) => {
-                        Status::resource_exhausted("Service busy, retry later")
-                    }
-                    flume::TrySendError::Disconnected(_) => {
-                        Status::internal("Failed to enqueue message")
-                    }
-                })
-            }
-            MessageRecord::TagServerRecord(r) => {
-                self.state.tag_record_tx.try_send(r).map_err(|e| match e {
-                    flume::TrySendError::Full(_) => {
-                        Status::resource_exhausted("Service busy, retry later")
-                    }
-                    flume::TrySendError::Disconnected(_) => {
-                        Status::internal("Failed to enqueue message")
-                    }
-                })
-            }
-        };
-        if let Err(ref status) = enqueue_result {
-            if status.code() == tonic::Code::ResourceExhausted {
-                counter!("channel_full").increment(1);
-            } else {
-                error!("Failed to enqueue message");
-            }
-            return Err(enqueue_result.unwrap_err());
-        }
+        self.state
+            .enqueue(message_record)
+            .map_err(|err| match err {
+                EnqueueError::Full => Status::resource_exhausted("Service busy, retry later"),
+                EnqueueError::Disconnected => Status::internal("Failed to enqueue message"),
+            })?;
 
         debug!("Message successfully queued for processing");
 

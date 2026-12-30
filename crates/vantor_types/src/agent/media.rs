@@ -8,13 +8,18 @@ use std::path::PathBuf;
 
 // PyO3 generates Clone calls for Python extraction, including Copy enums.
 #[allow(clippy::clone_on_copy)]
-#[pyclass(from_py_object, eq, eq_int)]
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
-#[serde(rename_all = "snake_case")]
-pub enum EvalMediaKind {
-    Image,
-    Document,
+mod python_enum {
+    use super::*;
+
+    #[pyclass(from_py_object, eq, eq_int)]
+    #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
+    #[serde(rename_all = "snake_case")]
+    pub enum EvalMediaKind {
+        Image,
+        Document,
+    }
 }
+pub use python_enum::EvalMediaKind;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(tag = "type", rename_all = "snake_case")]

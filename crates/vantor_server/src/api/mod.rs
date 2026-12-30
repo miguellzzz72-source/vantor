@@ -1,6 +1,7 @@
 pub mod archive;
 pub mod error;
 pub mod grpc;
+mod ingest;
 pub mod middleware;
 pub mod openapi;
 pub mod polling;

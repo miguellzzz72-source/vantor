@@ -168,16 +168,21 @@ impl Default for SpcAlertConfig {
 
 // PyO3 generates Clone calls for Python extraction, including Copy enums.
 #[allow(clippy::clone_on_copy)]
-#[pyclass(from_py_object, eq)]
-#[derive(Debug, Eq, Hash, PartialEq, Serialize, Deserialize, Default, Clone, Copy)]
-pub enum SpcAlertType {
-    #[default]
-    OutOfBounds,
-    Consecutive,
-    Alternating,
-    AllGood,
-    Trend,
+mod python_enum {
+    use super::*;
+
+    #[pyclass(from_py_object, eq)]
+    #[derive(Debug, Eq, Hash, PartialEq, Serialize, Deserialize, Default, Clone, Copy)]
+    pub enum SpcAlertType {
+        #[default]
+        OutOfBounds,
+        Consecutive,
+        Alternating,
+        AllGood,
+        Trend,
+    }
 }
+pub use python_enum::SpcAlertType;
 
 impl Display for SpcAlertType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
