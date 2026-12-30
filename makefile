@@ -1,4 +1,4 @@
-.PHONY: build
+.PHONY: format
 format:
 	cargo fmt --all
 
@@ -25,13 +25,13 @@ lints:
 # build for kafka
 .PHONY: build.kafka
 build.kafka:
-	docker compose down -v
+	docker compose down
 	docker compose up -d --build init-kafka --wait
 
 # For tests that need postgres
 .PHONY: build.sql
 build.sql:
-	docker compose down -v
+	docker compose down
 	docker compose up --build postgres --wait
 
 .PHONY: test.sql
@@ -98,7 +98,8 @@ test.rabbitmq_events:
 .PHONY: test.events
 test.events: test.kafka_events test.rabbitmq_events
 
-test.evaluate: test.evaluate
+.PHONY: test.evaluate
+test.evaluate:
 	cargo test -p vantor-evaluate -- --nocapture --test-threads=1
 
 .PHONY: test.dataframe
@@ -127,41 +128,27 @@ test: build.all_backends test.needs_sql test.unit build.shutdown
 ###### Server tests
 .PHONY: build.all_backends
 build.all_backends:
-	docker compose down -v
+	docker compose down
 	docker compose up --build server-backends --wait
 
-.PHONE: start.server
-start.server: stop.server build.all_backends
-	export KAFKA_BROKERS=localhost:9092 && \
-	export RABBITMQ_ADDR=amqp://guest:guest@127.0.0.1:5672/%2f && \
-	export REDIS_ADDR=redis://127.0.0.1:6379 && \
-	cargo build -p vantor-server --all-features && \
-	./target/debug/vantor-server &
 
-.PHONY: build.shutdown_backends
-build.shutdown:
+.PHONY: start.server start.server.http start.server.grpc stop.server build.shutdown
+start.server: SERVER_MODE = both
+start.server.http: SERVER_MODE = http
+start.server.grpc: SERVER_MODE = grpc
+
+start.server start.server.http start.server.grpc: stop.server build.all_backends
+	cargo build --locked -p vantor-server --all-features
+	@KAFKA_BROKERS=localhost:9092 \
+	RABBITMQ_ADDR=amqp://guest:guest@127.0.0.1:5672/%2f \
+	REDIS_ADDR=redis://127.0.0.1:6379 \
+	./target/debug/vantor-server --mode $(SERVER_MODE) & echo $$! > target/vantor-server.pid
+
+build.shutdown: stop.server
 	docker compose down -v
 
-.PHONY: start.server.http
-start.server.http: stop.server build.all_backends
-	export KAFKA_BROKERS=localhost:9092 && \
-	export RABBITMQ_ADDR=amqp://guest:guest@127.0.0.1:5672/%2f && \
-	export REDIS_ADDR=redis://127.0.0.1:6379 && \
-	cargo build -p vantor-server --all-features && \
-	./target/debug/vantor-server --mode http &
-
-.PHONY: start.server.grpc
-start.server.grpc: stop.server build.all_backends
-	export KAFKA_BROKERS=localhost:9092 && \
-	export RABBITMQ_ADDR=amqp://guest:guest@127.0.0.1:5672/%2f && \
-	export REDIS_ADDR=redis://127.0.0.1:6379 && \
-	cargo build -p vantor-server --all-features && \
-	./target/debug/vantor-server --mode grpc &
-
-.PHONE: stop.server
 stop.server:
-	-lsof -ti:8000 | xargs kill -9 2>/dev/null || true
-	-lsof -ti:50051 | xargs kill -9 2>/dev/null || true
+	@sh setup/stop-server.sh
 
 .PHONY: changelog
 prepend.changelog:

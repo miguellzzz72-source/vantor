@@ -30,6 +30,23 @@ impl TaskManager {
         self.tasks.get_mut().spawn(future);
     }
 
+    /// All consumers share one bounded queue and the application's shutdown signal.
+    pub(crate) fn channel<T, F>(
+        &mut self,
+        capacity: usize,
+        workers: usize,
+        worker: impl Fn(usize, flume::Receiver<T>, watch::Receiver<()>) -> F,
+    ) -> flume::Sender<T>
+    where
+        F: Future<Output = ()> + Send + 'static,
+    {
+        let (sender, receiver) = flume::bounded(capacity);
+        for id in 0..workers {
+            self.spawn(worker(id, receiver.clone(), self.get_shutdown_receiver()));
+        }
+        sender
+    }
+
     pub async fn shutdown(&self) {
         let mut tasks = self.tasks.lock().await;
         let _ = self.shutdown_tx.send(());
@@ -59,6 +76,21 @@ impl Default for TaskManager {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[tokio::test]
+    async fn worker_pool_respects_capacity_and_closes_on_shutdown() {
+        let mut manager = TaskManager::new();
+        let tx = manager.channel(2, 3, |_, rx, mut stop| async move {
+            let _ = stop.changed().await;
+            drop(rx);
+        });
+        assert_eq!(tx.receiver_count(), 3);
+        tx.try_send(1).unwrap();
+        tx.try_send(2).unwrap();
+        assert!(matches!(tx.try_send(3), Err(flume::TrySendError::Full(3))));
+        manager.shutdown().await;
+        assert!(tx.is_disconnected());
+    }
 
     #[tokio::test]
     async fn shutdown_returns_as_soon_as_workers_finish() {

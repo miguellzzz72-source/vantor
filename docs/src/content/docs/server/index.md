@@ -51,8 +51,8 @@ make start.server
 
 This will:
 
-1. Kill any existing process on port 8000
-2. Start all backend services (if not already running)
+1. Stop the previous Vantor process tracked in this checkout by sending SIGTERM
+2. Recreate the development backend containers
 3. Build the server binary with all event bus features enabled
 4. Start the server in the background with Kafka, RabbitMQ, and Redis configured
 
@@ -61,7 +61,7 @@ The server will be available at `http://localhost:8000`.
 ### 4. Verify the server is running
 
 ```bash
-curl http://localhost:8000/healthcheck
+curl http://localhost:8000/vantor/healthcheck
 ```
 
 ### 5. (Optional) Set up the Python client
