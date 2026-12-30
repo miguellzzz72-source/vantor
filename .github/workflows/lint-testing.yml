@@ -17,6 +17,12 @@ env:
   TRACE_FLUSH_INTERVAL_SECONDS: "1"
 
 jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test.runtime
+
   rust-lints-test:
     runs-on: ubuntu-latest
     steps:

@@ -6,6 +6,8 @@ use pyo3::types::PyBytes;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
+// PyO3 generates Clone calls for Python extraction, including Copy enums.
+#[allow(clippy::clone_on_copy)]
 #[pyclass(from_py_object, eq, eq_int)]
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]

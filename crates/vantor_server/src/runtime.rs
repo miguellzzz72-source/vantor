@@ -2,46 +2,17 @@ use crate::api::grpc::serve_grpc;
 use crate::api::middleware::metrics::metrics_app;
 use crate::api::shutdown::{shutdown_metric_signal, termination_signal};
 use crate::api::state::AppState;
-use crate::lifecycle::supervise;
 use crate::{ServeMode, create_app_state, create_http_router};
 use anyhow::{Context, Result};
 use axum::Router;
 use futures::{FutureExt, stream::FuturesUnordered};
-use std::env::{self, VarError};
 use std::future::Future;
-use std::net::{Ipv4Addr, SocketAddr};
+use std::net::SocketAddr;
 use std::sync::Arc;
 use tokio::net::TcpListener;
 use tracing::info;
-
-fn port(name: &str, default: u16) -> Result<u16> {
-    match env::var(name) {
-        Ok(value) => value
-            .parse()
-            .with_context(|| format!("Invalid port in {name}: {value}")),
-        Err(VarError::NotPresent) => Ok(default),
-        Err(error) => Err(error).with_context(|| format!("Cannot read {name}")),
-    }
-}
-
-fn http_port() -> Result<u16> {
-    port("VANTOR_SERVER_PORT", 8000)
-}
-
-fn address(port: u16) -> SocketAddr {
-    (Ipv4Addr::UNSPECIFIED, port).into()
-}
-
-pub(crate) fn grpc_address() -> Result<SocketAddr> {
-    port("VANTOR_GRPC_PORT", 50051).map(address)
-}
-
-fn metrics_address(http_port: u16) -> Result<SocketAddr> {
-    http_port
-        .checked_add(1)
-        .map(address)
-        .context("VANTOR_SERVER_PORT must be below 65535 to leave a port for metrics")
-}
+use vantor_runtime::listeners::{Listeners, address, http_port};
+use vantor_runtime::supervise;
 
 async fn serve_router(
     name: &str,
@@ -84,23 +55,26 @@ pub async fn start_server_with_mode(mode: ServeMode) -> Result<()> {
 }
 
 async fn serve(mode: ServeMode, metrics: bool) -> Result<()> {
-    let http = matches!(mode, ServeMode::Http | ServeMode::Both);
-    let grpc = matches!(mode, ServeMode::Grpc | ServeMode::Both)
-        .then(grpc_address)
-        .transpose()?;
-    let port = if http || metrics { http_port()? } else { 0 };
-    let metrics = metrics.then(|| metrics_address(port)).transpose()?;
+    let Listeners {
+        http,
+        grpc,
+        metrics,
+    } = Listeners::from_env(
+        matches!(mode, ServeMode::Http | ServeMode::Both),
+        matches!(mode, ServeMode::Grpc | ServeMode::Both),
+        metrics,
+    )?;
     let state = create_app_state().await?;
 
     let result = supervise(termination_signal(), |stop| {
         let listeners = FuturesUnordered::new();
-        if http {
+        if let Some(address) = http {
             let state = state.clone();
             let stop = stop.clone();
             listeners.push(
                 async move {
                     let router = create_http_router(state).await?;
-                    serve_router("HTTP", address(port), router, stop).await
+                    serve_router("HTTP", address, router, stop).await
                 }
                 .boxed(),
             );
@@ -140,12 +114,5 @@ mod tests {
             error.downcast_ref::<std::io::Error>().unwrap().kind(),
             std::io::ErrorKind::AddrInUse
         );
-    }
-
-    #[test]
-    fn metrics_port_cannot_overflow() {
-        assert_eq!(metrics_address(8000).unwrap().port(), 8001);
-        assert_eq!(metrics_address(65534).unwrap().port(), 65535);
-        assert!(metrics_address(65535).is_err());
     }
 }

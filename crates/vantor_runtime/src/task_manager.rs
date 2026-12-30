@@ -31,7 +31,7 @@ impl TaskManager {
     }
 
     /// All consumers share one bounded queue and the application's shutdown signal.
-    pub(crate) fn channel<T, F>(
+    pub fn channel<T, F>(
         &mut self,
         capacity: usize,
         workers: usize,

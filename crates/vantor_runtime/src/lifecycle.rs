@@ -5,9 +5,9 @@ use futures::future::{BoxFuture, FutureExt, Shared};
 use futures::stream::{FuturesUnordered, StreamExt};
 use std::future::Future;
 
-pub(crate) type Shutdown = Shared<BoxFuture<'static, ()>>;
+pub type Shutdown = Shared<BoxFuture<'static, ()>>;
 
-pub(crate) async fn supervise(
+pub async fn supervise(
     signal: impl Future<Output = Result<()>>,
     listeners: impl FnOnce(Shutdown) -> FuturesUnordered<BoxFuture<'static, Result<()>>>,
 ) -> Result<()> {

@@ -6874,6 +6874,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "vantor-runtime"
+version = "0.26.0"
+dependencies = [
+ "anyhow",
+ "flume",
+ "futures",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "vantor-semver"
 version = "0.26.0"
 dependencies = [
@@ -6921,6 +6932,7 @@ dependencies = [
  "vantor-events",
  "vantor-mocks",
  "vantor-observability",
+ "vantor-runtime",
  "vantor-settings",
  "vantor-sql",
  "vantor-tonic",

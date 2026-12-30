@@ -1,0 +1,14 @@
+[package]
+name = "vantor-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Listener supervision and bounded worker pools for Vantor"
+
+[dependencies]
+anyhow.workspace = true
+flume.workspace = true
+futures.workspace = true
+tokio = { workspace = true, features = ["time", "sync"] }
+tracing.workspace = true

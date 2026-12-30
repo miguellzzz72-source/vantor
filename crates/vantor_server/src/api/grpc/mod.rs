@@ -24,7 +24,7 @@ use vantor_tonic::MessageServiceServer;
 pub async fn start_grpc_server(state: Arc<AppState>) -> Result<()> {
     serve_grpc(
         state,
-        crate::runtime::grpc_address()?,
+        vantor_runtime::listeners::grpc_address()?,
         crate::api::shutdown::shutdown_metric_signal(),
     )
     .await

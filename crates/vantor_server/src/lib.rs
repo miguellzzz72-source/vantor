@@ -1,5 +1,4 @@
 pub mod api;
-mod lifecycle;
 mod runtime;
 use crate::api::setup::VantorSetupComponents;
 use crate::api::state::AppState;

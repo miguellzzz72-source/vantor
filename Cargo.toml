@@ -30,6 +30,7 @@ vantor-events = { path = "crates/vantor_events", version = "0.26.0", default-fea
 vantor-http = { path = "crates/vantor_http", version = "0.26.0" }
 vantor-observability = { path = "crates/vantor_observability", version = "0.26.0" }
 vantor-profile = { path = "crates/vantor_profile", version = "0.26.0" }
+vantor-runtime = { path = "crates/vantor_runtime", version = "0.26.0" }
 vantor-server = { path = "crates/vantor_server", version = "0.26.0" }
 vantor-semver = { path = "crates/vantor_semver", version = "0.26.0" }
 vantor-settings = { path = "crates/vantor_settings", version = "0.26.0" }

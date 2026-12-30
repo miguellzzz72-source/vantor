@@ -80,8 +80,12 @@ test.drift:
 test.profile:
 	cargo test -p vantor-profile -- --nocapture --test-threads=1
 
+.PHONY: test.runtime
+test.runtime:
+	cargo test --locked -p vantor-runtime
+
 .PHONY: test.unit
-test.unit: test.types test.dispatch test.drift test.profile
+test.unit: test.runtime test.types test.dispatch test.drift test.profile
 
 .PHONY: test.kafka_events
 test.kafka_events:

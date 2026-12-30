@@ -166,6 +166,8 @@ impl Default for SpcAlertConfig {
     }
 }
 
+// PyO3 generates Clone calls for Python extraction, including Copy enums.
+#[allow(clippy::clone_on_copy)]
 #[pyclass(from_py_object, eq)]
 #[derive(Debug, Eq, Hash, PartialEq, Serialize, Deserialize, Default, Clone, Copy)]
 pub enum SpcAlertType {
@@ -294,24 +296,24 @@ impl DispatchAlertDescription for SpcFeatureAlerts {
 
             let feature_name = match dispatch_type {
                 AlertDispatchType::Console | AlertDispatchType::OpsGenie => {
-                    format!("{:indent$}{}: \n", "", &feature_alert.feature, indent = 4)
+                    format!("{:indent$}{}: \n", "", feature_alert.feature, indent = 4)
                 }
-                AlertDispatchType::Slack => format!("{}: \n", &feature_alert.feature),
+                AlertDispatchType::Slack => format!("{}: \n", feature_alert.feature),
             };
 
             alert_description = format!("{alert_description}{feature_name}");
             feature_alert.alerts.iter().for_each(|alert| {
                 let alert_details = match dispatch_type {
                     AlertDispatchType::Console | AlertDispatchType::OpsGenie => {
-                        let kind = format!("{:indent$}Kind: {}\n", "", &alert.kind, indent = 8);
-                        let zone = format!("{:indent$}Zone: {}\n", "", &alert.zone, indent = 8);
+                        let kind = format!("{:indent$}Kind: {}\n", "", alert.kind, indent = 8);
+                        let zone = format!("{:indent$}Zone: {}\n", "", alert.zone, indent = 8);
                         format!("{kind}{zone}")
                     }
                     AlertDispatchType::Slack => format!(
                         "{:indent$}{} error in {}\n",
                         "",
-                        &alert.kind,
-                        &alert.zone,
+                        alert.kind,
+                        alert.zone,
                         indent = 4
                     ),
                 };

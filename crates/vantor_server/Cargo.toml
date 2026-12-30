@@ -12,6 +12,7 @@ license = "MIT"
 description = "Vantor server logic"
 
 [dependencies]
+vantor-runtime.workspace = true
 vantor-dataframe = { workspace = true }
 vantor-auth = { workspace = true }
 vantor-evaluate = { workspace = true }
