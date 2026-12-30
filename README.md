@@ -1,98 +1,51 @@
-<p align="center">
-<img src="./images/banner.jpg" alt="Vantor — observability and evaluation for AI applications">
-</p>
-
 # Vantor
 
-[Vantor](https://github.com/miguellzzz72-source/vantor) is quality control for AI. It is an observability and evaluation platform for machine-learning and GenAI systems — monitoring, distributed tracing, and agent evaluation in one place.
+Vantor helps teams track how machine-learning models and AI agents behave after deployment. Use a baseline dataset to detect feature drift, follow a request across OpenTelemetry spans, or run the same evaluation tasks against a test dataset and sampled production traffic.
 
-- [x] Drift detection. Versioned profiles evaluated on a schedule — PSI for distribution shift, SPC control limits with WECO rules, and custom metrics. Alerts via Slack, OpsGenie, or console.
-- [x] Distributed tracing. A drop-in OpenTelemetry tracer provider; send spans to Vantor, forward to an external collector, or both. Stored in Delta Lake for analytical queries.
-- [x] Agent evaluation. Deterministic assertions, LLM judge tasks, and agent-specific checks. The same task graph runs offline before a release or online against sampled production traffic.
-- [x] Bifrost data bridge. High-throughput transport between Python and Rust — sub-microsecond record insertion over gRPC or HTTP, with configurable queue backends.
-- [x] Python client. A small `vantor-ml` package backed by Rust types through PyO3, keeping the API simple and the hot path fast.
-- [x] Self-hostable. Run the server locally with Docker or deploy it to production.
-- [x] MIT licensed.
+| I want to… | Start here |
+| --- | --- |
+| Compare live feature distributions with a baseline | [PSI quickstart](docs/src/content/docs/monitoring/psi/quickstart.md) |
+| Alert when a process moves outside its control limits | [SPC quickstart](docs/src/content/docs/monitoring/spc/quickstart.md) |
+| Trace a request through an application | [Tracing guide](docs/src/content/docs/tracing/overview.mdx) |
+| Evaluate agent responses and tool calls | [Agent evaluation](docs/src/content/docs/agents/overview.md) |
 
-![Vantor — offline evaluation](./images/offline_evaluation.png)
+## Run the server locally
 
-Watch "releases" of this repo to get notified of major updates.
+From the repository root, start the development PostgreSQL service. Its image includes the extensions used by the server. You need Docker Compose, a current stable Rust toolchain and the native build tools for the workspace, including CMake and the Protocol Buffers compiler.
 
-## Documentation
-
-For full documentation, visit [docs.vantor.dev/vantor](https://docs.vantor.dev/vantor/).
-
-- [Installation](https://docs.vantor.dev/vantor/installation/) — install the Python client and connect to a server.
-- [Server setup](https://docs.vantor.dev/vantor/server/) — run Vantor locally with Docker or deploy it.
-- [Monitoring](https://docs.vantor.dev/vantor/monitoring/) — drift detection for traditional ML.
-- [Tracing](https://docs.vantor.dev/vantor/tracing/overview/) — OpenTelemetry-compatible distributed tracing.
-- [Agent evaluation](https://docs.vantor.dev/vantor/agents/overview/) — end-to-end evaluation for agentic systems.
-- [Architecture](https://docs.vantor.dev/vantor/architecture/overview/) — components, data flow, and diagrams.
-
-To contribute, read [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## Community & Support
-
-- [GitHub Issues](https://github.com/miguellzzz72-source/vantor/issues). Best for: bugs and feature requests.
-- [GitHub Discussions](https://github.com/miguellzzz72-source/vantor/discussions). Best for: questions and discussion.
-- [Documentation](https://docs.vantor.dev/vantor/). Best for: guides, API reference, and specs.
-
-## How it works
-
-The server is written in Rust. PostgreSQL holds recent operational data, while DataFusion reads long-term archives stored in Delta Lake for analytics. The Python package wraps Rust types through PyO3, so the public API stays small and the ingestion path stays fast. You instrument your application with the Python client; Vantor receives events over the Bifrost bridge, evaluates them against versioned profiles or evaluation tasks, and surfaces results through the server API and dashboards.
-
-![Vantor — regression testing](./images/regression_testing.png)
-
-**Architecture**
-
-Vantor is a Cargo workspace of focused crates. A few of the core pieces:
-
-- [vantor_server](./crates/vantor_server) — the HTTP and gRPC server that clients talk to.
-- [vantor_client](./crates/vantor_client) — client integration used by the server and tooling.
-- [vantor_observability](./crates/vantor_observability) — metrics and traces, with OpenTelemetry export.
-- [vantor_tracing](./crates/vantor_tracing) — distributed trace storage and querying.
-- [vantor_drift](./crates/vantor_drift) — drift profiles, PSI, SPC, and WECO rules.
-- [vantor_evaluate](./crates/vantor_evaluate) — evaluation tasks, assertions, and LLM judges.
-- [vantor_events](./crates/vantor_events) — event ingestion and processing.
-- [vantor_dispatch](./crates/vantor_dispatch) — queue backends and task dispatch.
-- [vantor_dataframe](./crates/vantor_dataframe) — Arrow/DataFusion-backed data frames.
-- [vantor_sql](./crates/vantor_sql) / [vantor_state](./crates/vantor_state) — persistence and state management.
-- [vantor_auth](./crates/vantor_auth) / [vantor_settings](./crates/vantor_settings) — authentication and configuration.
-- [py-vantor](./py-vantor) — the PyO3 Python bindings published as `vantor-ml`.
-
-#### Client libraries
-
-| Language | Package | Install |
-| --- | --- | --- |
-| Python | [`vantor-ml`](./py-vantor) | `uv add vantor-ml` or `pip install vantor-ml` |
-| Rust | [`vantor-client`](./crates/vantor_client) | `vantor-client = "0.26"` |
-
-#### Getting started
-
-Install the Python client and point it at a running server:
-
-```bash
-uv add vantor-ml
-# or: pip install vantor-ml
-
-export VANTOR_SERVER_URI=your_VANTOR_SERVER_URI
+```sh
+docker compose up -d --build --wait postgres
+cargo run --locked -p vantor-server -- --mode both
 ```
 
-```python
-import vantor
-from vantor import Drifter
+In a second terminal, check that the HTTP API is responding.
+
+```sh
+curl --fail http://localhost:8000/vantor/healthcheck
 ```
 
-See the [installation guide](https://docs.vantor.dev/vantor/installation/) and [server setup](https://docs.vantor.dev/vantor/server/) for the full walkthrough.
+The response contains `alive` and the server version. The default listeners are HTTP on `8000`, gRPC on `50051`, and Prometheus at `http://localhost:8001/metrics`. Use `--mode http` or `--mode grpc` to run a single transport. The CLI serves metrics in all three modes, one port above `VANTOR_SERVER_PORT`. Set `VANTOR_GRPC_PORT` to change the gRPC port.
 
-## Badges
+## Work with the Python client
 
-```md
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Rust](https://img.shields.io/badge/Rust-2024-orange)](https://www.rust-lang.org/)
-[![Python](https://img.shields.io/badge/Python-vantor--ml-blue)](./py-vantor)
+The [Python package](py-vantor/) exposes the Rust profiling, drift and evaluation types through PyO3. When developing against this checkout, build the extension from source with Python 3.10 or later and the Rust toolchain.
+
+```sh
+cd py-vantor
+python -m pip install .
+python -c "from vantor import Drifter; print(Drifter.__name__)"
 ```
 
-## License
+The HTTP client defaults to `http://localhost:8000`. Set `VANTOR_SERVER_URI` to connect to another instance. The [Python examples](py-vantor/examples/) include profiling a pandas DataFrame and submitting monitoring records.
 
-[Vantor](./LICENSE.md) is released under the MIT License.
+## How the pieces fit together
+
+The [server](crates/vantor_server/) accepts HTTP and gRPC requests. Both transports share application state and the same background workers. [PostgreSQL](crates/vantor_sql/) holds operational records. The [analytics layer](crates/vantor_dataframe/) uses Arrow, DataFusion and object storage for archived data and trace queries.
+
+The [drift algorithms](crates/vantor_drift/) and [evaluation engine](crates/vantor_evaluate/) live outside the transport code. Start there to change how Vantor scores observations. For ingestion, start with the [event consumers](crates/vantor_events/). The [architecture guide](docs/src/content/docs/architecture/overview.mdx) follows the data through these modules.
+
+## Development
+
+Run `make test.unit` for the core Rust unit tests. Server integration tests need the development backends. See the [contribution guide](CONTRIBUTING.md) and the [server setup guide](docs/src/content/docs/server/index.md) for the full development workflow.
+
+Vantor is distributed under the [MIT license](LICENSE.md).

@@ -39,15 +39,11 @@ export default defineConfig({
       title: "Vantor",
       description:
         "Vantor monitors production ML and GenAI systems with drift detection, tracing, and agent evaluation.",
-      logo: {
-        src: "./src/assets/vantor-icon.svg",
-        alt: "Vantor",
-      },
       social: [
         {
           icon: "github",
           label: "GitHub",
-          href: "https://github.com/vantor/vantor",
+          href: "https://github.com/miguellzzz72-source/vantor",
         },
       ],
       customCss: [

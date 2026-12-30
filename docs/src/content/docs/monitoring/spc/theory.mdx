@@ -55,11 +55,7 @@ Where $k$ is the number of standard deviations from the grand mean. Typically, $
 
 ## Control Limits
 
-Out of the box, `Vantor` will calculate the center line and control limits for 3 zones ($\pm{1}$, $\pm{2}$ and $\pm{3}$). This is based on the 3 sigma rule in process control. The resulting chart and zones would appear as follows if plotted:
-
-<img src="/vantor/images/control_chart.png" width="700" alt="SPC control chart"/>
-
-Each dot on the chart represents the mean of a sample from the process being monitored
+Out of the box, `Vantor` will calculate the center line and control limits for 3 zones ($\pm{1}$, $\pm{2}$ and $\pm{3}$). This is based on the 3 sigma rule in process control. Each observation is the mean of a sample from the process being monitored.
 
 Zone specifications are as follows:
 
@@ -104,7 +100,7 @@ In addition to the 8 digit rule, `Vantor` will also check for a consecutive tren
 
 ### Example Alert
 
-<img src="/vantor/images/control_chart_alert.png" width="700" alt="SPC control chart alert example"/>
+With the default rules, a sample mean more than three standard deviations above the center line triggers an alert even when the preceding sample means were within the limits.
 
 ### Custom Alerts
 

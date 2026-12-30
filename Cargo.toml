@@ -16,7 +16,7 @@ authors = [
 ]
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/vantor/vantor"
+repository = "https://github.com/miguellzzz72-source/vantor"
 autoexamples = false
 
 
@@ -89,7 +89,7 @@ opentelemetry-otlp = { version = "0.31.0", features = ["grpc-tonic", "trace"] }
 owo-colors = "4.*"
 parquet = { version = ">=55.*", features = ["arrow"] }
 password-auth = "1.*"
-potato-head = { git = "https://github.com/vantor/potatohead", tag = "v0.25.0" }
+potato-head = { git = "https://github.com/demml/potatohead", tag = "v0.25.0" }
 pyo3 = { version = "0.28.3", features = ["abi3-py310", "chrono", "anyhow", "extension-module"] }
 pyo3-async-runtimes = { version = "0.*", features = ["tokio-runtime"] }
 pythonize = "0.*"

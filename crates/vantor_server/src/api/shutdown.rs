@@ -1,91 +1,32 @@
 use crate::api::state::AppState;
+use anyhow::{Context, Result};
 use std::sync::Arc;
 use tokio::signal;
-use tracing::{info, instrument, warn};
+use tracing::error;
 
-#[instrument(skip_all)]
-pub async fn shutdown_signal(app_state: Arc<AppState>) {
-    // Wait for a shutdown signal
-
-    let ctrl_c = async {
-        signal::ctrl_c()
-            .await
-            .expect("failed to install Ctrl+C handler");
-    };
+pub(crate) async fn termination_signal() -> Result<()> {
+    #[cfg(unix)]
+    let mut terminate = signal::unix::signal(signal::unix::SignalKind::terminate())
+        .context("Failed to install SIGTERM handler")?;
 
     #[cfg(unix)]
-    let terminate = async {
-        signal::unix::signal(signal::unix::SignalKind::terminate())
-            .expect("failed to install signal handler")
-            .recv()
-            .await;
-    };
-
+    let terminate = terminate.recv();
     #[cfg(not(unix))]
     let terminate = std::future::pending::<()>();
 
     tokio::select! {
-        _ = ctrl_c => {},
-        _ = terminate => {},
+        signal = signal::ctrl_c() => signal.context("Failed to receive Ctrl+C"),
+        _ = terminate => Ok(()),
     }
-
-    info!("Shutdown signal received, shutting down gracefully...");
-
-    app_state.shutdown().await;
-    info!("Application shutdown complete.");
 }
 
 pub async fn shutdown_metric_signal() {
-    let ctrl_c = async {
-        signal::ctrl_c()
-            .await
-            .expect("failed to install Ctrl+C handler");
-    };
-
-    #[cfg(unix)]
-    let terminate = async {
-        signal::unix::signal(signal::unix::SignalKind::terminate())
-            .expect("failed to install signal handler")
-            .recv()
-            .await;
-    };
-
-    #[cfg(not(unix))]
-    let terminate = std::future::pending::<()>();
-
-    tokio::select! {
-        _ = ctrl_c => {},
-        _ = terminate => {},
+    if let Err(error) = termination_signal().await {
+        error!(%error, "Failed to wait for shutdown");
     }
 }
 
-/// Graceful shutdown signal handler for gRPC server
-pub(crate) async fn grpc_shutdown_signal() {
-    let ctrl_c = async {
-        signal::ctrl_c()
-            .await
-            .expect("Failed to install Ctrl+C handler");
-    };
-
-    #[cfg(unix)]
-    let terminate = async {
-        signal::unix::signal(signal::unix::SignalKind::terminate())
-            .expect("Failed to install SIGTERM handler")
-            .recv()
-            .await;
-    };
-
-    #[cfg(not(unix))]
-    let terminate = std::future::pending::<()>();
-
-    tokio::select! {
-        _ = ctrl_c => {
-            info!("Received Ctrl+C signal, initiating gRPC graceful shutdown");
-        },
-        _ = terminate => {
-            info!("Received SIGTERM signal, initiating gRPC graceful shutdown");
-        },
-    }
-
-    warn!("gRPC server shutting down gracefully...");
+pub async fn shutdown_signal(app_state: Arc<AppState>) {
+    shutdown_metric_signal().await;
+    app_state.shutdown().await;
 }

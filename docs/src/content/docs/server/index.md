@@ -29,7 +29,7 @@ This section is for **developers** who want to run Vantor locally for developmen
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/vantor/vantor.git
+git clone https://github.com/miguellzzz72-source/vantor.git
 cd vantor
 ```
 

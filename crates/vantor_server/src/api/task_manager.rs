@@ -1,10 +1,12 @@
-use futures::Future;
-use tokio::sync::watch;
-use tokio::task::JoinHandle;
-use tokio::time::Duration;
+use std::future::Future;
+use std::time::Duration;
+use tokio::sync::{Mutex, watch};
+use tokio::task::JoinSet;
+use tokio::time::timeout;
+use tracing::warn;
 
 pub struct TaskManager {
-    tasks: Vec<JoinHandle<()>>,
+    tasks: Mutex<JoinSet<()>>,
     shutdown_tx: watch::Sender<()>,
 }
 
@@ -12,7 +14,7 @@ impl TaskManager {
     pub fn new() -> Self {
         let (shutdown_tx, _) = watch::channel(());
         Self {
-            tasks: Vec::new(),
+            tasks: Mutex::new(JoinSet::new()),
             shutdown_tx,
         }
     }
@@ -25,17 +27,25 @@ impl TaskManager {
     where
         F: Future<Output = ()> + Send + 'static,
     {
-        self.tasks.push(tokio::spawn(future));
+        self.tasks.get_mut().spawn(future);
     }
 
     pub async fn shutdown(&self) {
+        let mut tasks = self.tasks.lock().await;
         let _ = self.shutdown_tx.send(());
-        // Allow workers time to drain in-flight and queued messages before aborting.
-        // Workers drain their local channel queue on shutdown, so 5s covers all but
-        // pathologically slow DB inserts.
-        tokio::time::sleep(Duration::from_secs(5)).await;
-        for task in &self.tasks {
-            task.abort();
+        let drain = async {
+            while let Some(result) = tasks.join_next().await {
+                if let Err(error) = result {
+                    warn!(%error, "Background worker exited unexpectedly");
+                }
+            }
+        };
+        if timeout(Duration::from_secs(5), drain).await.is_err() {
+            warn!(
+                remaining = tasks.len(),
+                "Stopping workers after drain timeout"
+            );
+            tasks.shutdown().await;
         }
     }
 }
@@ -43,5 +53,25 @@ impl TaskManager {
 impl Default for TaskManager {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn shutdown_returns_as_soon_as_workers_finish() {
+        let mut manager = TaskManager::new();
+        let mut shutdown = manager.get_shutdown_receiver();
+        let (done, finished) = tokio::sync::oneshot::channel();
+        manager.spawn(async move {
+            shutdown.changed().await.unwrap();
+            done.send(()).unwrap();
+        });
+        timeout(Duration::from_secs(2), manager.shutdown())
+            .await
+            .unwrap();
+        finished.await.unwrap();
     }
 }

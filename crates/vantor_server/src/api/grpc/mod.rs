@@ -4,30 +4,37 @@ pub mod eval_scenario;
 pub mod interceptor;
 pub mod message;
 use crate::api::state::AppState;
-use anyhow::Result;
+use anyhow::{Context, Result};
 pub use auth::*;
 pub use dataset::*;
 pub use eval_scenario::*;
 pub use message::*;
-use vantor_tonic::AuthServiceServer;
-use vantor_tonic::DatasetServiceServer;
-use vantor_tonic::EvalScenarioServiceServer;
-use vantor_tonic::MessageServiceServer;
 use std::sync::Arc;
 use tonic::transport::Server;
 use tonic_health::server::health_reporter;
 use tonic_middleware::InterceptorFor;
 use tonic_reflection::server::Builder;
 use tracing::{info, instrument};
+use vantor_tonic::AuthServiceServer;
+use vantor_tonic::DatasetServiceServer;
+use vantor_tonic::EvalScenarioServiceServer;
+use vantor_tonic::MessageServiceServer;
 
 #[instrument(skip_all)]
 pub async fn start_grpc_server(state: Arc<AppState>) -> Result<()> {
-    let grpc_port = std::env::var("VANTOR_GRPC_PORT").unwrap_or_else(|_| "50051".to_string());
+    serve_grpc(
+        state,
+        crate::runtime::grpc_address()?,
+        crate::api::shutdown::shutdown_metric_signal(),
+    )
+    .await
+}
 
-    let addr = format!("0.0.0.0:{grpc_port}")
-        .parse()
-        .expect("Invalid gRPC address");
-
+pub(crate) async fn serve_grpc(
+    state: Arc<AppState>,
+    addr: std::net::SocketAddr,
+    stop: impl std::future::Future<Output = ()> + Send + 'static,
+) -> Result<()> {
     // Create health reporter
     let (health_reporter, health_service) = health_reporter();
 
@@ -58,9 +65,9 @@ pub async fn start_grpc_server(state: Arc<AppState>) -> Result<()> {
         .register_encoded_file_descriptor_set(vantor_tonic::FILE_DESCRIPTOR_SET)
         .register_encoded_file_descriptor_set(tonic_health::pb::FILE_DESCRIPTOR_SET)
         .build_v1()
-        .expect("Failed to build gRPC reflection service");
+        .context("Failed to build gRPC reflection service")?;
 
-    info!("🚀 gRPC server started successfully on {}", addr);
+    info!(%addr, "Starting gRPC server");
 
     Server::builder()
         .add_service(health_service)
@@ -78,8 +85,9 @@ pub async fn start_grpc_server(state: Arc<AppState>) -> Result<()> {
             eval_scenario_service,
             auth_interceptor.clone(),
         ))
-        .serve_with_shutdown(addr, crate::api::shutdown::grpc_shutdown_signal())
-        .await?;
+        .serve_with_shutdown(addr, stop)
+        .await
+        .with_context(|| format!("gRPC listener failed on {addr}"))?;
 
     Ok(())
 }

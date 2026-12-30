@@ -5,10 +5,6 @@ description: "Design notes for the queue ingestion path."
 ## Overview
 The Vantor Queue is the primary interface for sending real-time data to the Vantor server from a python application. The Vantor Queue is built to be a lightweight, high-performance and transient interface for publishing data so that it doesn't get in the way of the application. To achieve this the Vantor Queue leverages a channel system to send and receive messages, which are then passed to the background producer independent of the running python application.
 
-## Component Architecture
-
-<img src="/vantor/images/specs/vantor-queue.png" alt="Vantor Queue Architecture" style="display: block; margin: 0 auto;" width="500"/>
-
 ## How it works
 
 (1) **Vantor Queue**: The user creates a `VantorQueue` by using the `from_path` operation which accepts a hashmap of paths to the queue files. The VantorQueue will create a new queue for each path and start a background worker that will read from the queue and send the data to the Vantor server. The `from_path` operation also accepts a transport configuration that is used to setup the specific transport producer for the queue (kafka, rabbitmq, etc.).
