@@ -3,7 +3,7 @@ use crate::api::routes::user::schema::{
 };
 use crate::api::routes::user::utils::get_user as get_user_from_db;
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::extract::Path;
 use axum::{
     Extension, Json, Router,
@@ -12,15 +12,14 @@ use axum::{
     routing::{delete, get, post, put},
 };
 use password_auth::generate_hash;
+use std::sync::Arc;
+use tracing::{error, info, instrument};
 use vantor_auth::permission::UserPermissions;
 use vantor_auth::util::generate_recovery_codes_with_hashes;
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::schema::User;
 use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_types::contracts::{VantorResponse, VantorServerError};
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
-use tracing::{error, info, instrument};
 
 use super::schema::CreateUserResponse;
 
@@ -382,21 +381,12 @@ pub async fn delete_user(
 }
 
 pub async fn get_user_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("user", || {
         Router::new()
             .route(&format!("{prefix}/user"), post(create_user))
             .route(&format!("{prefix}/user"), get(list_users))
             .route(&format!("{prefix}/user/{{username}}"), get(get_user))
             .route(&format!("{prefix}/user/{{username}}"), put(update_user))
             .route(&format!("{prefix}/user/{{username}}"), delete(delete_user))
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            error!("Failed to create user router");
-            Err(anyhow::anyhow!("Failed to create user router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

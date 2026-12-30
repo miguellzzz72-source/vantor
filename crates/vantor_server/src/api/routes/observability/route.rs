@@ -11,11 +11,10 @@ use std::sync::Arc;
 use tracing::error;
 
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{Router, routing::get};
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::ObservabilitySqlLogic;
-use std::panic::{AssertUnwindSafe, catch_unwind};
 
 #[utoipa::path(
     get,
@@ -57,19 +56,10 @@ pub async fn get_observability_metrics(
 }
 
 pub async fn get_observability_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("observability", || {
         Router::new().route(
             &format!("{prefix}/observability/metrics"),
             get(get_observability_metrics),
         )
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create observability router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

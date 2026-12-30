@@ -1,6 +1,6 @@
 use crate::api::state::AppState;
 
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{
     Json, Router,
     extract::{Extension, Query, State},
@@ -16,6 +16,10 @@ use opentelemetry_proto::tonic::collector::trace::v1::{
     ExportTraceServiceRequest, ExportTraceServiceResponse,
 };
 use prost::Message;
+use std::collections::HashSet;
+use std::sync::Arc;
+use tracing::instrument;
+use tracing::{debug, error};
 use vantor_auth::permission::UserPermissions;
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::{TagSqlLogic, TraceSqlLogic};
@@ -28,11 +32,6 @@ use vantor_types::{
     sql::{TraceFilters, TraceSpan},
     trace::query::{FilterClause, parse_search_query, validate_filter_clause},
 };
-use std::collections::HashSet;
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
-use tracing::instrument;
-use tracing::{debug, error};
 
 fn invalid_search_query(err: impl std::fmt::Display) -> (StatusCode, Json<VantorServerError>) {
     (
@@ -713,7 +712,7 @@ pub async fn debug_recent_traces(
 }
 
 pub async fn get_trace_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("trace", || {
         let router = Router::new()
             .route(&format!("{prefix}/trace/baggage"), get(get_trace_baggage))
             .route(&format!("{prefix}/trace/paginated"), post(paginated_traces))
@@ -741,16 +740,7 @@ pub async fn get_trace_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
         );
 
         router
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create tag router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }
 
 #[cfg(test)]

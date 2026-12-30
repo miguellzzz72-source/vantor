@@ -1,6 +1,6 @@
 use crate::api::error::ServerError;
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{
     Extension, Json, Router,
     extract::{Query, State},
@@ -8,6 +8,9 @@ use axum::{
     routing::{get, post},
 };
 use metrics::counter;
+use sqlx::{Pool, Postgres};
+use std::sync::Arc;
+use tracing::{debug, error, instrument};
 use vantor_auth::permission::UserPermissions;
 use vantor_drift::psi::PsiDrifter;
 use vantor_settings::VantorServerConfig;
@@ -22,10 +25,6 @@ use vantor_types::{
     spc::SpcDriftFeatures,
 };
 use vantor_types::{DriftRequest, VantorResponse, VantorServerError};
-use sqlx::{Pool, Postgres};
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
-use tracing::{debug, error, instrument};
 
 #[utoipa::path(
     get,
@@ -439,7 +438,7 @@ pub async fn insert_drift(
 }
 
 pub async fn get_drift_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("drift", || {
         Router::new()
             .route(&format!("{prefix}/drift"), post(insert_drift))
             .route(&format!("{prefix}/drift/spc"), get(get_spc_drift))
@@ -453,14 +452,5 @@ pub async fn get_drift_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
                 &format!("{prefix}/drift/agent/workflow"),
                 get(get_agent_workflow_metrics),
             )
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create drift router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

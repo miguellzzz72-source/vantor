@@ -1,22 +1,21 @@
 use crate::api::state::AppState;
 
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{
     Json, Router,
     extract::{Query, State},
     http::StatusCode,
     routing::{get, post},
 };
+use std::sync::Arc;
+use tracing::{debug, error, instrument};
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::TagSqlLogic;
 use vantor_types::{EntityIdTagsRequest, TagsRequest};
 use vantor_types::{
-    EntityIdTagsResponse, InsertTagsRequest, VantorResponse, TagsResponse,
+    EntityIdTagsResponse, InsertTagsRequest, TagsResponse, VantorResponse,
     contracts::VantorServerError,
 };
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
-use tracing::{debug, error, instrument};
 
 #[utoipa::path(
     get,
@@ -128,18 +127,9 @@ pub async fn entity_id_from_tags(
 
 #[instrument(skip_all)]
 pub async fn get_tag_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("tags", || {
         Router::new()
             .route(&format!("{prefix}/tags"), get(get_tags).post(insert_tags))
             .route(&format!("{prefix}/tags/entity"), post(entity_id_from_tags))
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create tag router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

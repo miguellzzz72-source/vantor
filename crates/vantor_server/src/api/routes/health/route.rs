@@ -1,11 +1,10 @@
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::Json;
 use axum::response::IntoResponse;
 use axum::{Router, routing::get};
 /// file containing schema for health module
 use serde::{Deserialize, Serialize};
-use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 
 #[derive(Serialize, Deserialize, utoipa::ToSchema)]
@@ -43,16 +42,7 @@ pub async fn health_check() -> Alive {
 }
 
 pub async fn get_health_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("health", || {
         Router::new().route(&format!("{prefix}/healthcheck"), get(health_check))
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create health router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

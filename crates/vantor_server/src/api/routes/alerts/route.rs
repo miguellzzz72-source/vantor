@@ -1,16 +1,15 @@
 use crate::api::state::AppState;
 
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{Json, Router, extract::State, http::StatusCode, routing::post};
+use std::sync::Arc;
+use tracing::error;
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::AlertSqlLogic;
 use vantor_types::contracts::{
-    DriftAlertPaginationRequest, DriftAlertPaginationResponse, VantorServerError,
-    UpdateAlertResponse, UpdateAlertStatus,
+    DriftAlertPaginationRequest, DriftAlertPaginationResponse, UpdateAlertResponse,
+    UpdateAlertStatus, VantorServerError,
 };
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
-use tracing::error;
 /// Retrieve drift alerts from the database
 ///
 /// # Arguments
@@ -93,19 +92,10 @@ pub async fn update_alert_status(
 }
 
 pub async fn get_alert_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("alerts", || {
         Router::new().route(
             &format!("{prefix}/alerts"),
             post(drift_alerts).put(update_alert_status),
         )
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create drift router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

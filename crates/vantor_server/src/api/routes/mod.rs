@@ -32,3 +32,6 @@ pub use tags::get_tag_router;
 pub use trace::genai::get_genai_router;
 pub use trace::get_trace_router;
 pub use user::get_user_router;
+
+mod build;
+pub(crate) use build::build_routes;

@@ -1,11 +1,13 @@
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{
     Extension, Json, Router,
     extract::{Query, State},
     http::StatusCode,
     routing::{get, post},
 };
+use std::sync::Arc;
+use tracing::{debug, error, instrument};
 use vantor_auth::permission::UserPermissions;
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::AgentDriftSqlLogic;
@@ -14,9 +16,6 @@ use vantor_types::{
     EvalRecordPaginationResponse,
 };
 use vantor_types::{AgentEvalTaskResponse, VantorServerError};
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
-use tracing::{debug, error, instrument};
 
 /// This route is used to get the latest GenAI drift records by page
 #[utoipa::path(
@@ -149,7 +148,7 @@ pub async fn get_agent_tasks(
 }
 
 pub async fn get_agent_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("agent", || {
         Router::new()
             .route(&format!("{prefix}/agent/task"), get(get_agent_tasks))
             .route(
@@ -160,14 +159,5 @@ pub async fn get_agent_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
                 &format!("{prefix}/agent/page/record"),
                 post(query_agent_eval_records),
             )
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create agent router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

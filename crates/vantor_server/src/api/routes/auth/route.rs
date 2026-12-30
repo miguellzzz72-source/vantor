@@ -1,18 +1,17 @@
 use crate::api::routes::auth::schema::Authenticated;
 use crate::api::routes::user::utils::get_user;
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 /// Route for debugging information
 use axum::extract::State;
 use axum::{Json, Router, http::StatusCode, http::header, http::header::HeaderMap, routing::get};
 
+use std::sync::Arc;
+use tracing::{debug, error, instrument};
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::UserSqlLogic;
 use vantor_types::JwtToken;
 use vantor_types::contracts::VantorServerError;
-use std::panic::{AssertUnwindSafe, catch_unwind};
-use std::sync::Arc;
-use tracing::{debug, error, instrument};
 
 /// Route for the login endpoint when using the API
 ///
@@ -247,7 +246,7 @@ pub async fn validate_jwt_token(
 }
 
 pub async fn get_auth_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("auth", || {
         Router::new()
             .route(&format!("{prefix}/auth/login"), get(api_login_handler))
             .route(
@@ -255,15 +254,5 @@ pub async fn get_auth_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
                 get(api_refresh_token_handler),
             )
             .route(&format!("{prefix}/auth/validate"), get(validate_jwt_token))
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            error!("Failed to create auth router");
-            // panic
-            Err(anyhow::anyhow!("Failed to create auth router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

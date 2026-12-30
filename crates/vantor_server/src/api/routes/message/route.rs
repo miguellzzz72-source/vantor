@@ -1,11 +1,10 @@
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{Json, Router, extract::State, http::StatusCode, routing::post};
 use metrics::counter;
-use vantor_types::{MessageRecord, VantorResponse, VantorServerError};
-use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use tracing::{error, instrument};
+use vantor_types::{MessageRecord, VantorResponse, VantorServerError};
 
 #[utoipa::path(
     post,
@@ -66,16 +65,7 @@ pub async fn insert_message(
 }
 
 pub async fn get_message_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("message", || {
         Router::new().route(&format!("{prefix}/message"), post(insert_message))
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create message router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

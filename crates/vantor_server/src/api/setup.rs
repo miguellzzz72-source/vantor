@@ -1,28 +1,20 @@
+mod database;
+mod logging;
 use crate::api::archive::DataArchiver;
 use crate::api::polling::agent_poller::BackgroundAgentDriftManager;
 use crate::api::polling::drift_poller::BackgroundDriftManager;
 use anyhow::{Context, Result as AnyhowResult};
 use flume::Sender;
-use password_auth::generate_hash;
-use vantor_auth::util::generate_recovery_codes_with_hashes;
+use sqlx::{Pool, Postgres};
+use std::sync::Arc;
+use tracing::{info, instrument};
 use vantor_dataframe::EvalScenarioService;
 use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
 use vantor_dataframe::parquet::tracing::dispatch::TraceDispatchService;
 use vantor_dataframe::parquet::tracing::genai::GenAiSpanService;
 use vantor_dataframe::parquet::tracing::service::{TraceSpanService, init_trace_span_service};
 use vantor_dataframe::parquet::tracing::summary::TraceSummaryService;
-use vantor_settings::{
-    DatabaseSettings, PollingSettings, VantorServerConfig, polling::AgentPollerSettings,
-};
-use vantor_sql::PostgresClient;
-use vantor_sql::sql::schema::User;
-use vantor_sql::sql::traits::UserSqlLogic;
-use sqlx::{Pool, Postgres};
-use std::sync::Arc;
-use tracing::{debug, info, instrument};
-use tracing_subscriber::fmt::time::UtcTime;
-use tracing_subscriber::prelude::*;
-use tracing_subscriber::{EnvFilter, fmt};
+use vantor_settings::{PollingSettings, VantorServerConfig, polling::AgentPollerSettings};
 
 #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
 use vantor_settings::KafkaSettings;
@@ -71,71 +63,12 @@ pub struct VantorSetupComponents {
     pub eval_scenario_service: Arc<EvalScenarioService>,
 }
 
-fn build_filter(log_level: &str) -> EnvFilter {
-    EnvFilter::try_new(format!(
-        "{log_level},delta_kernel=warn,deltalake=warn,object_store=warn,buoyant_kernel=warn"
-    ))
-    .unwrap_or_else(|_| {
-        EnvFilter::new(
-            "info,delta_kernel=warn,deltalake=warn,object_store=warn,buoyant_kernel=warn",
-        )
-    })
-}
-
-fn build_tracer(filter: EnvFilter) -> AnyhowResult<()> {
-    let timer = UtcTime::new(
-        time::format_description::parse(
-            "[year]-[month]-[day]T[hour repr:24]:[minute]:[second]::[subsecond digits:4]",
-        )
-        .context("Failed to parse time format")?,
-    );
-
-    tracing_subscriber::registry()
-        .with(filter)
-        .with(
-            fmt::layer()
-                .with_target(false)
-                .with_thread_ids(true)
-                .with_timer(timer),
-        )
-        .try_init()
-        .ok();
-
-    Ok(())
-}
-
-fn build_json_tracer(filter: EnvFilter) -> AnyhowResult<()> {
-    let timer = UtcTime::new(
-        time::format_description::parse(
-            "[year]-[month]-[day]T[hour repr:24]:[minute]:[second]::[subsecond digits:4]",
-        )
-        .context("Failed to parse time format")?,
-    );
-
-    tracing_subscriber::registry()
-        .with(filter)
-        .with(
-            fmt::layer()
-                .json()
-                .with_target(false)
-                .flatten_event(true)
-                .with_thread_ids(true)
-                .with_timer(timer),
-        )
-        .try_init()
-        .ok();
-
-    Ok(())
-}
-
 impl VantorSetupComponents {
     pub async fn new() -> AnyhowResult<Self> {
         let config = Arc::new(VantorServerConfig::new().await);
 
-        // start logging
-        let logging = Self::setup_logging().await;
-        if logging.is_err() {
-            debug!("Failed to setup logging. {:?}", logging.err());
+        if let Err(error) = logging::initialize() {
+            tracing::warn!(%error, "Logging setup failed");
         }
 
         let db_pool = Self::setup_database(&config.database_settings).await?;
@@ -150,37 +83,19 @@ impl VantorSetupComponents {
         )
         .await?;
 
-        // If kafka is enabled, set up the kafka consumer
-        if config.kafka_enabled() {
-            #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
-            Self::setup_kafka(
-                config.kafka_settings.as_ref().unwrap(),
-                &db_pool,
-                &mut task_manager,
-            )
-            .await?;
+        #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
+        if let Some(settings) = &config.kafka_settings {
+            Self::setup_kafka(settings, &db_pool, &mut task_manager).await?;
         }
 
-        // If rabbitmq is enabled, set up the rabbitmq consumer
-        if config.rabbitmq_enabled() {
-            #[cfg(feature = "rabbitmq")]
-            Self::setup_rabbitmq(
-                config.rabbitmq_settings.as_ref().unwrap(),
-                &db_pool,
-                &mut task_manager,
-            )
-            .await?;
+        #[cfg(feature = "rabbitmq")]
+        if let Some(settings) = &config.rabbitmq_settings {
+            Self::setup_rabbitmq(settings, &db_pool, &mut task_manager).await?;
         }
 
-        // If redis is enabled, set up the redis consumer
-        if config.redis_enabled() {
-            #[cfg(feature = "redis_events")]
-            Self::setup_redis(
-                config.redis_settings.as_ref().unwrap(),
-                &db_pool,
-                tokio_shutdown_rx.clone(),
-            )
-            .await?;
+        #[cfg(feature = "redis_events")]
+        if let Some(settings) = &config.redis_settings {
+            Self::setup_redis(settings, &db_pool, tokio_shutdown_rx.clone()).await?;
         }
 
         // Initialize Delta Lake trace services (retention is now handled inside the actor)
@@ -242,9 +157,7 @@ impl VantorSetupComponents {
     }
 
     #[instrument(skip_all)]
-    async fn start_trace_services(
-        config: &Arc<VantorServerConfig>,
-    ) -> AnyhowResult<TraceServices> {
+    async fn start_trace_services(config: &Arc<VantorServerConfig>) -> AnyhowResult<TraceServices> {
         let compaction_hours = config.storage_settings.trace_compaction_interval_hours;
         let flush_secs = config.storage_settings.trace_flush_interval_secs;
         let refresh_secs = config.storage_settings.trace_refresh_interval_secs;
@@ -319,107 +232,6 @@ impl VantorSetupComponents {
         Ok(Arc::new(service))
     }
 
-    async fn setup_logging() -> AnyhowResult<()> {
-        let log_level = std::env::var("LOG_LEVEL").unwrap_or_else(|_| "info".to_string());
-        let use_json = std::env::var("LOG_JSON")
-            .unwrap_or_else(|_| "false".to_string())
-            .parse::<bool>()?;
-
-        let filter = build_filter(&log_level);
-
-        if use_json {
-            build_json_tracer(filter)?;
-        } else {
-            build_tracer(filter)?;
-        }
-
-        info!("Logging setup successfully");
-        Ok(())
-    }
-
-    // setup default users
-    /// This function is intended to be called the first time the server is started.
-    /// If there are no users in the database, it will create defaults.
-    /// It is recommended to change the password on first login for these default users.
-    /// The default users are:
-    /// * admin: admin/admin
-    /// * guest: guest/guest
-    async fn initialize_default_user(db_pool: &Pool<Postgres>) -> AnyhowResult<()> {
-        // Check if any users exist
-        let users = PostgresClient::get_users(db_pool)
-            .await
-            .context("❌ Failed to check existing users")?;
-
-        // If users already exist, don't create a default user
-        if !users.is_empty() {
-            return Ok(());
-        }
-
-        // Create default admin user
-        info!("Creating default admin user...");
-        let default_username =
-            std::env::var("VANTOR_DEFAULT_USERNAME").unwrap_or("admin".to_string());
-        let default_password =
-            std::env::var("VANTOR_DEFAULT_PASSWORD").unwrap_or("admin".to_string());
-        let password_hash = password_auth::generate_hash(&default_password);
-
-        let (_, hashed_recovery_codes) = generate_recovery_codes_with_hashes(1);
-
-        // Create admin user with admin permissions
-        let admin_user = User::new(
-            default_username.clone(),
-            password_hash,
-            "admin".to_string(),
-            hashed_recovery_codes, // recovery codes
-            Some(vec!["read:all".to_string(), "write:all".to_string()]), // permissions
-            Some(vec!["admin".to_string()]), // group_permissions
-            Some("admin".to_string()), // role
-            None,
-        );
-
-        // Insert the user
-        PostgresClient::insert_user(db_pool, &admin_user)
-            .await
-            .context("❌ Failed to create default admin user")?;
-
-        let (_, hashed_recovery_codes) = generate_recovery_codes_with_hashes(1);
-
-        // create guest user
-        let guest_user = User::new(
-            "guest".to_string(),
-            generate_hash("guest"),
-            "default".to_string(),
-            hashed_recovery_codes,
-            Some(vec![
-                "read:all".to_string(),
-                "write:all".to_string(),
-                "delete:all".to_string(),
-            ]),
-            Some(vec!["user".to_string()]),
-            Some("guest".to_string()),
-            None,
-        );
-        // Insert the user
-        PostgresClient::insert_user(db_pool, &guest_user)
-            .await
-            .context("❌ Failed to create default guest user")?;
-
-        info!("✅ Created default admin and guest user (change password on first login)",);
-
-        Ok(())
-    }
-
-    /// Helper to setup the data archiver
-    /// This worker will continually run and check for expired data based on the retention period
-    ///
-    /// Arguments:
-    /// * `db_client` - The database client to use for the worker
-    /// * `db_settings` - The database settings to use for the worker
-    /// * `storage_settings` - The storage settings to use for the worker
-    /// * `shutdown_rx` - The shutdown receiver to use for the worker
-    ///
-    /// Returns:
-    /// * `AnyhowResult<()>` - The result of the setup
     async fn setup_background_data_archive_worker(
         db_pool: &Pool<Postgres>,
         config: &Arc<VantorServerConfig>,
@@ -441,29 +253,6 @@ impl VantorSetupComponents {
         info!("✅ Started data archive workers");
         Ok(())
     }
-
-    /// Get that database going!
-    #[instrument(skip_all)]
-    async fn setup_database(db_settings: &DatabaseSettings) -> AnyhowResult<Pool<Postgres>> {
-        let db_pool = PostgresClient::create_db_pool(db_settings)
-            .await
-            .with_context(|| "Failed to create Postgres client")?;
-
-        Self::initialize_default_user(&db_pool).await?;
-
-        Ok(db_pool)
-    }
-
-    /// Helper to setup the kafka consumer
-    ///
-    /// Arguments:
-    /// * `settings` - The kafka settings to use for the consumer
-    /// * `db_settings` - The database settings to use for the consumer
-    /// * `db_client` - The database client to use for the consumer
-    /// * `task_manager` - The task manager to use for the consumer
-    ///
-    /// Returns:
-    /// * `AnyhowResult<()>` - The result of the setup
     #[cfg(any(feature = "kafka", feature = "kafka-vendored"))]
     #[instrument(skip_all)]
     async fn setup_kafka(
@@ -483,7 +272,7 @@ impl VantorSetupComponents {
             });
         }
 
-        debug!("✅ Started {} Kafka workers", num_consumers);
+        tracing::debug!("✅ Started {} Kafka workers", num_consumers);
 
         Ok(())
     }

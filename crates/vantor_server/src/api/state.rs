@@ -3,6 +3,9 @@ use crate::api::{error::ServerError, task_manager::TaskManager};
 use axum::Json;
 use axum::http::StatusCode;
 use flume::Sender;
+use sqlx::{Pool, Postgres};
+use std::sync::Arc;
+use tracing::error;
 use vantor_auth::auth::AuthManager;
 use vantor_dataframe::EvalScenarioService;
 use vantor_dataframe::parquet::bifrost::manager::DatasetEngineManager;
@@ -16,9 +19,6 @@ use vantor_sql::sql::cache::entity_cache;
 use vantor_types::{
     DriftType, ServerRecords, TagRecord, TraceServerRecord, contracts::VantorServerError,
 };
-use sqlx::{Pool, Postgres};
-use std::sync::Arc;
-use tracing::error;
 
 pub struct AppState {
     pub db_pool: Pool<Postgres>,
@@ -34,6 +34,29 @@ pub struct AppState {
     pub genai_service: Arc<GenAiSpanService>,
     pub dataset_manager: Arc<DatasetEngineManager>,
     pub eval_scenario_service: Arc<EvalScenarioService>,
+}
+
+impl From<super::setup::VantorSetupComponents> for AppState {
+    fn from(components: super::setup::VantorSetupComponents) -> Self {
+        Self {
+            db_pool: components.db_pool,
+            task_manager: components.task_manager,
+            auth_manager: AuthManager::new(
+                &components.server_config.auth_settings.jwt_secret,
+                &components.server_config.auth_settings.refresh_secret,
+            ),
+            config: components.server_config,
+            server_record_tx: components.server_record_tx,
+            trace_record_tx: components.trace_record_tx,
+            tag_record_tx: components.tag_record_tx,
+            trace_service: components.trace_service,
+            trace_summary_service: components.trace_summary_service,
+            trace_dispatch_service: components.trace_dispatch_service,
+            genai_service: components.genai_service,
+            dataset_manager: components.dataset_manager,
+            eval_scenario_service: components.eval_scenario_service,
+        }
+    }
 }
 
 impl AppState {

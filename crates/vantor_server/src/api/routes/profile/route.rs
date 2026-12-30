@@ -15,7 +15,7 @@ use std::sync::Arc;
 use tracing::{debug, error, info, instrument};
 
 use crate::api::state::AppState;
-use anyhow::{Context, Result};
+use anyhow::Result;
 use axum::{
     Router,
     routing::{post, put},
@@ -23,7 +23,6 @@ use axum::{
 use vantor_auth::permission::UserPermissions;
 use vantor_sql::PostgresClient;
 use vantor_sql::sql::traits::ProfileSqlLogic;
-use std::panic::{AssertUnwindSafe, catch_unwind};
 
 /// Insert a drift profile into the database
 #[utoipa::path(
@@ -431,7 +430,7 @@ pub async fn update_drift_profile_status(
 }
 
 pub async fn get_profile_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
-    let result = catch_unwind(AssertUnwindSafe(|| {
+    super::super::build_routes("profile", || {
         Router::new()
             .route(
                 &format!("{prefix}/profile"),
@@ -444,14 +443,5 @@ pub async fn get_profile_router(prefix: &str) -> Result<Router<Arc<AppState>>> {
                 put(update_drift_profile_status),
             )
             .route(&format!("{prefix}/profiles"), post(list_profiles))
-    }));
-
-    match result {
-        Ok(router) => Ok(router),
-        Err(_) => {
-            // panic
-            Err(anyhow::anyhow!("Failed to create profile router"))
-                .context("Panic occurred while creating the router")
-        }
-    }
+    })
 }

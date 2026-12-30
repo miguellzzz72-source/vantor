@@ -12,7 +12,6 @@ use std::sync::Arc;
 use tokio::sync::Mutex;
 use tokio::task::JoinHandle;
 use tracing::{error, info, instrument, warn};
-use vantor_auth::auth::AuthManager;
 
 #[derive(Clone, Debug, Default, ValueEnum)]
 pub enum ServeMode {
@@ -31,28 +30,8 @@ pub enum ServeMode {
 /// that both HTTP and gRPC servers will use
 #[instrument(skip_all)]
 pub async fn create_app_state() -> Result<Arc<AppState>, anyhow::Error> {
-    let vantor_components = VantorSetupComponents::new().await?;
-
-    let app_state = Arc::new(AppState {
-        db_pool: vantor_components.db_pool,
-        task_manager: vantor_components.task_manager,
-        auth_manager: AuthManager::new(
-            &vantor_components.server_config.auth_settings.jwt_secret,
-            &vantor_components.server_config.auth_settings.refresh_secret,
-        ),
-        config: vantor_components.server_config,
-        server_record_tx: vantor_components.server_record_tx,
-        trace_record_tx: vantor_components.trace_record_tx,
-        tag_record_tx: vantor_components.tag_record_tx,
-        trace_service: vantor_components.trace_service,
-        trace_summary_service: vantor_components.trace_summary_service,
-        trace_dispatch_service: vantor_components.trace_dispatch_service,
-        genai_service: vantor_components.genai_service,
-        dataset_manager: vantor_components.dataset_manager,
-        eval_scenario_service: vantor_components.eval_scenario_service,
-    });
-
-    Ok(app_state)
+    let components = VantorSetupComponents::new().await?;
+    Ok(Arc::new(components.into()))
 }
 
 /// Create the HTTP router with provided app state
